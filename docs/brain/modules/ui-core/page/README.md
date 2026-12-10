@@ -64,7 +64,7 @@ Decisions only this module is affected by. A repo-wide decision goes in [`produc
 
 <h3 id="d-001">🧾 D-001 · Named Operations, applied as JSON Patch inside</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old ADR 0005)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old D-0005)
 
 **Context.** Agents and editors need a small, safe vocabulary for changing a page, and undo needs exact inverses.
 
