@@ -57,7 +57,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] move keeps Node ids and rejects cycles; Node ids survive any sequence of moves (property test).
 - [ ] setStyle accepts only allowed keys with Token names.

@@ -55,7 +55,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] A fixture Dialog Definition passes the generated dialog conformance tests, and one without a title is reported.
 - [ ] Escape closing it carries the `user` Origin, and a cancelled close keeps it open (in the generated suite).
