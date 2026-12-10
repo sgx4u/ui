@@ -1,0 +1,122 @@
+---
+id: repo
+type: module
+code:
+    [
+        package.json,
+        pnpm-workspace.yaml,
+        turbo.json,
+        apps/,
+        packages/eslint-config/,
+        packages/typescript-config/,
+        .github/,
+    ]
+graph: [dir:apps, dir:packages]
+updated: 2026-12-10
+---
+
+<div align="center">
+<h1 align="center">🏗️ Repository 🏗️</h1>
+
+<h3 align="center">The workspace around the two packages: reshaping the starter, checks, CI, community files, dependency upkeep, and the gates that wait for the toolkit and for a ready library.</h3>
+
+<p align="center">
+    <img src="https://img.shields.io/badge/MODULE-2563eb?style=for-the-badge&labelColor=353535" alt="Module" />
+    <img src="https://img.shields.io/badge/WORKSPACE-ea580c?style=for-the-badge&labelColor=353535" alt="Workspace" />
+</p>
+</div>
+
+<br />
+
+<h2 id="goal">🎯 Goal</h2>
+
+1. One `pnpm install`, then build, lint, typecheck, test (Node and Chromium browser mode), format check and the package checks all pass locally and in CI, on both packages.
+2. The repository holds exactly two library packages, the framework-free core `@sgx4u/ui` (folder `packages/ui-core`, module [`ui-core`](../ui-core/README.md)) and the React layer `@sgx4u/ui-react` (module [`ui-react`](../ui-react/README.md)), each `"private": true`, `"license": "UNLICENSED"`, `"sideEffects": false`, with types-first `exports`.
+3. A check fails when the core imports React, touches the DOM at module load, or imports `@sgx4u/ui-react`.
+4. The repository is ready to go public one day: standard community files, no secrets, no private links, no personal or business details ([D-005](../../product.md#d-005)).
+5. Open Dependabot pull requests are triaged against the reshaped lockfile, and nothing outdated lingers.
+6. Once the toolkit is published, the hand-copied settings give way to the toolkit's config packages and to `@sgx4u/codemap`.
+7. A gate task declares the first milestone's library ready, which unlocks the public-entry tests and the Eval.
+
+**Out of scope:** any library code (the package modules own it); installing `@sgx4u/contrast`, `@sgx4u/tool-schema` or other unpublished toolkit packages before the toolkit is published ([D-007](../../product.md#d-007)); publishing anything to npm before [repo/T-009](./T-009-prepare-first-publish.md).
+**Done when:** tasks T-002 to T-004 and T-008 are `done`, CI runs every check on pull requests, and the waiting tasks T-006, T-007 and T-009 are either done or still waiting for their stated trigger.
+
+<br />
+
+<h2 id="sub-modules">📦 Sub-modules</h2>
+
+In this order, after the module's own tasks:
+
+- [`repo/eval`](./eval/README.md) — The Eval: 20 edit prompts run through the Agent tools and through plain code editing, scored on first-try validity and tokens.
+
+<br />
+
+<h2 id="code">🧩 Code</h2>
+
+```text
+Today (the starter, as seen in the code on 2026-12-10)
+package.json                  root: pnpm 11.25.0, Node >= 24, Turborepo ^2.11, TypeScript 7.0.2, Prettier 3.9.6
+                              scripts: build, dev, lint, format (ts, tsx, md), check-types. No test script.
+pnpm-workspace.yaml           apps/* and packages/*; minimumReleaseAgeExclude lists the Turborepo 2.11.14 binaries
+turbo.json                    build, lint, check-types, dev
+apps/docs, apps/web           two Next.js 16.3.8 / React 19.2.8 starter apps that import the starter package
+packages/ui                   the starter `@repo/ui`: Button, Card, Code demo components. Depends on React.
+                              It is NOT the core; repo/T-002 replaces it.
+packages/eslint-config        `@repo/eslint-config`: base, next-js and react-internal flat configs
+packages/typescript-config    `@repo/typescript-config`: base, nextjs and react-library (declares MIT; see Rules)
+(nothing)                     no .github folder, no CI, no tests, no Prettier or EditorConfig file, no community files
+
+Planned
+packages/ui-core              `@sgx4u/ui`, the framework-free core        repo/T-002
+packages/ui-react             `@sgx4u/ui-react`, the React layer          repo/T-002
+.github/workflows/            CI for pull requests                        repo/T-004
+```
+
+<br />
+
+<h2 id="rules">📏 Rules</h2>
+
+- Reshape the starter that is already on `develop`; never start a second monorepo. Keep the starter's pnpm, Turborepo, TypeScript and Node versions unless a later convention requires a change.
+- Do not install unpublished toolkit packages. Keep or adapt the starter's private config packages and note every setting copied by hand in the task's Handoff, so [repo/T-006](./T-006-adopt-toolkit-packages.md) can swap them out.
+- ⚠️ `pnpm-workspace.yaml` lists the pinned Turborepo 2.11.14 binaries under `minimumReleaseAgeExclude`, so pnpm's minimum release age does not hold them back. Keep those lines when reshaping.
+- ⚠️ `packages/typescript-config` declares `"license": "MIT"` with `publishConfig.access: public`, which contradicts [D-005](../../product.md#d-005). [repo/T-002](./T-002-reshape-the-starter.md) fixes it.
+- ⚠️ The GitHub repository is private on a plan without rulesets or branch protection (the API answers 403), so "pull request only" and "CI must pass" are conventions, not enforced. Enable required checks if the plan changes.
+- Coverage thresholds are set once, in [repo/T-003](./T-003-checks-and-boundary.md), and nowhere else. Do not raise or lower one outside that task.
+- Changesets are configured but the per-pull-request changeset check stays off while nothing publishes.
+- Invariants that apply here: I-1 · I-2 · I-7 · I-8 · I-14 · I-15 → [product](../../product.md#invariants).
+
+<br />
+
+<h2 id="open-questions">❓ Open questions</h2>
+
+- 🟠 **Q-001 — What happens to the two starter Next.js apps, `apps/docs` and `apps/web`?** Raised by this migration on 2026-12-10; the old ticket only says "reshape". Default applied: keep both as playgrounds that consume `@sgx4u/ui-react`, and keep them building, until the Owner says to drop or repurpose them.
+
+<br />
+
+<h2 id="tasks">✅ Tasks</h2>
+
+<!-- BEGIN GENERATED tasks: do not edit by hand, run `pnpm codemap` -->
+
+> 🤖 Generated from the task files by `pnpm codemap`. Do not edit by hand.
+
+| ID                                              | Task                                                                                 | Depends on                 | Status                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------- | -------------------------------------------------- |
+| [repo/T-001](./T-001-plan-and-initialise.md)    | Initialise the starter and plan the first milestone                                  | —                          | ✅ done · [#1](https://github.com/sgx4u/ui/pull/1) |
+| [repo/T-002](./T-002-reshape-the-starter.md)    | Reshape the starter into the two packages                                            | repo/T-001                 | 🟢 ready                                           |
+| [repo/T-003](./T-003-checks-and-boundary.md)    | Test runners, lint, format, hooks and the import-boundary check                      | repo/T-002                 | ⬜ todo                                            |
+| [repo/T-004](./T-004-ci-and-community-files.md) | CI, changesets and the public-ready files                                            | repo/T-003                 | ⬜ todo                                            |
+| [repo/T-005](./T-005-triage-dependabot.md)      | Triage the open Dependabot pull requests                                             | repo/T-002                 | ⬜ todo                                            |
+| [repo/T-006](./T-006-adopt-toolkit-packages.md) | Adopt the published toolkit packages (waits for the toolkit)                         | repo/T-003                 | ⬜ todo                                            |
+| [repo/T-007](./T-007-adopt-codemap.md)          | Adopt @sgx4u/codemap: graph, generated blocks and docs check (waits for the toolkit) | repo/T-004, repo/T-006     | ⬜ todo                                            |
+| [repo/T-008](./T-008-declare-library-ready.md)  | Declare the library ready                                                            | repo/T-004, ui-react/T-004 | ⬜ todo                                            |
+| [repo/T-009](./T-009-prepare-first-publish.md)  | Prepare the first npm publish (waits for the Owner)                                  | repo/T-006, repo/T-008     | ⬜ todo                                            |
+
+<!-- END GENERATED tasks -->
+
+<br />
+
+<h2 id="zoom">🔭 Zoom</h2>
+
+- Up: [brain](../../README.md) · [product](../../product.md)
+- Manual: [the manuals](../../../project/README.md)
+- Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](./T-007-adopt-codemap.md) creates the graph
