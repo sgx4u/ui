@@ -54,7 +54,7 @@ Folder — Reader — What lives there
 - 🕸️ `graph/` — Both — The drill-down code graph: generated facts, agent-written notes and the static page that draws them. Created by [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md).
 - 📖 [`glossary.md`](./glossary.md) — Both — The project's words and exactly what they mean.
 
-There are no separate folders for plans, decisions or tasks. A module's task list is its plan, its README holds its decisions, and a task is one file in the module's folder. The earlier `adr/`, `specs/` and `tickets/` folders and the root `GLOSSARY.md` were rewritten into these files on 2026-12-10; see the [old ticket map](./brain/product.md#old-ticket-map).
+There are no separate folders for plans, decisions or tasks. A module's task list is its plan, its README holds its decisions, and a task is one file in the module's folder. The earlier folders of decision notes, specs and tickets and the root `GLOSSARY.md` were rewritten into these files on 2026-12-10; see the [old ticket map](./brain/product.md#old-ticket-map).
 
 <br />
 

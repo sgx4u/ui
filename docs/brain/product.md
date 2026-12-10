@@ -130,7 +130,7 @@ The smallest slice that proves the approach: Tokens, three Behaviors (Press, Dis
 
 <h2 id="old-ticket-map">🗺️ Old ticket map</h2>
 
-The first milestone began as twelve tickets, one spec and eight ADRs (pull request [#1](https://github.com/sgx4u/ui/pull/1)). They were rewritten into modules and tasks on 2026-12-10, and four tickets were split so that every task is one session and changes one package (ticket 01 into three tasks; 04, 05 and 10 by package). Git history keeps the originals.
+The first milestone began as twelve tickets, one spec and eight decision notes (pull request [#1](https://github.com/sgx4u/ui/pull/1)). They were rewritten into modules and tasks on 2026-12-10, and four tickets were split so that every task is one session and changes one package (ticket 01 into three tasks; 04, 05 and 10 by package). Git history keeps the originals.
 
 | Old ticket | Title                                     | Now                                                                                                                                                                                                                                                    |
 | ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -153,7 +153,7 @@ New tasks that had no ticket: [repo/T-001](./modules/repo/T-001-plan-and-initial
 
 <h2 id="decisions">⚖️ Decisions</h2>
 
-Repo-wide decisions. A decision only one module cares about lives in that module's README. A decision the Owner already agreed to is written `accepted`, with the date and a short quote of the Owner's words or the source; only an undecided choice is written `proposed`. Only the Owner accepts it. All eight below were decided by the Owner on 2026-12-06 and recorded in the old ADRs and pending-decisions file; this migration only moved them.
+Repo-wide decisions. A decision only one module cares about lives in that module's README. A decision the Owner already agreed to is written `accepted`, with the date and a short quote of the Owner's words or the source; only an undecided choice is written `proposed`. Only the Owner accepts it. All eight below were decided by the Owner on 2026-12-06 and recorded in the old decision notes and pending-decisions file; this migration only moved them.
 
 <h3 id="d-001">🔀 D-001 · One Definition per Component, used two ways</h3>
 
