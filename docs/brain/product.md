@@ -157,7 +157,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-001">🔀 D-001 · One Definition per Component, used two ways</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old ADR 0001)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old D-0001)
 
 **Context.** A UI library built only for developers makes an AI agent expensive and unreliable: to change one thing it must read page source and Component source and write code back, which costs thousands of tokens and can only be checked by building. An earlier attempt that wrote changes back into JSX rewrote every tag with the same name, because tags have no stable identity.
 
@@ -176,7 +176,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-002">🏘️ D-002 · A monorepo with a framework-free core and one package per framework</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The package names were confirmed the same day" (old ADR 0002)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The package names were confirmed the same day" (old D-0002)
 
 **Context.** Behaviors and Definitions would grow React assumptions that are expensive to remove if everything starts as one React package.
 
@@ -197,7 +197,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-003">🪶 D-003 · Our own runtime, with zero third-party runtime dependencies</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old ADR 0003)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old D-0003)
 
 **Context.** Behavior, accessibility and agent support must not sit in someone else's release cycle, and Agent actions need a model of Components we control.
 
@@ -214,7 +214,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-004">➡️ D-004 · The Page document is the source of authored pages, and Export goes one way</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old ADR 0004)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old D-0004)
 
 **Context.** An agent's edit should cost tokens in proportion to what it touches, and edits must address Nodes by stable identity.
 
@@ -233,7 +233,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-005">🔒 D-005 · Private and UNLICENSED for now, kept ready to go public</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The GitHub repository was switched to private the same day" (old ADR 0007)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The GitHub repository was switched to private the same day" (old D-0007)
 
 **Context.** A public release cannot be taken back once people depend on it, so the Owner chose to wait, although public under MIT was recommended for reach and trust.
 
@@ -252,7 +252,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-006">📋 D-006 · The core is a package, and styled Components are copied in</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old ADR 0008)
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026" (old D-0008)
 
 **Context.** A look should stay the developer's to change, but a behavior or accessibility fix must still reach code that already exists.
 
