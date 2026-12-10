@@ -58,7 +58,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] The documented Outline, Agent card, edit and rejection reproduce exactly.
 - [ ] The Block renders in both Themes with a heading structure that has no warnings, and every call to action has a name.

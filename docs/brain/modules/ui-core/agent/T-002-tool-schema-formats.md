@@ -59,7 +59,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] Each tool converts to the provider formats the package supports, with tests.
 - [ ] The full checks pass.

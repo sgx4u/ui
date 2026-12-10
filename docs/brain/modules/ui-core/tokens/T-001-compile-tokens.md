@@ -57,7 +57,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] The default Token file compiles to light and dark CSS variables and an `@theme inline` block.
 - [ ] Aliases resolve, and a cycle or a missing alias is rejected by name.

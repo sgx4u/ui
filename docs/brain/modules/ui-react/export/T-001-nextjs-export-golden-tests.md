@@ -66,7 +66,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] Export is byte-identical for the same input, and golden files are committed.
 - [ ] The exported app builds with `next build`.

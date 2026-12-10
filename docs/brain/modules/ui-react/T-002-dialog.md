@@ -57,7 +57,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 
 Tick each box only when a test or check proves it.
 
-Mark a done item `- [✔]` and an open one `- [ ]`.
+Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
 - [ ] The generated dialog conformance tests pass in Chromium, and a Dialog without a title is reported.
 - [ ] Two nested Dialogs close one at a time, top first.
