@@ -76,7 +76,7 @@ Newest last.
 
 - 2026-12-06 — Starter committed as `Project initialization` (`de6355f`).
 - 2026-12-06 — Planning merged as [#1](https://github.com/sgx4u/ui/pull/1) (`bd8819a`); the repository was made private the same day.
-- 2026-12-10 — Docs moved to the brain layout. The old `docs/adr`, `docs/specs`, `docs/tickets`, `docs/pending-decisions.md` and root `GLOSSARY.md` were rewritten into the new files; git history keeps the originals.
+- 2026-12-10 — Docs moved to the brain layout. The old decision notes, `docs/specs`, `docs/tickets`, `docs/pending-decisions.md` and root `GLOSSARY.md` were rewritten into the new files; git history keeps the originals.
 
 <br />
 
