@@ -29,7 +29,7 @@ updated: 2026-12-10
 <br />
 
 > [!WARNING]
-> **Waits for the Owner.** The repository is private and UNLICENSED, with no date for changing that ([D-005](../../product.md#d-005)). The earlier public `@sgx4u/ui` 1.1.1 on npm is to be deleted by the Owner before the new core is published; no agent unpublishes anything. Do not start this task until the Owner says so.
+> **Waits for the Owner.** The repository is public under MIT ([D-009](../../product.md#d-009)), but nothing publishes until the Owner starts this task. The earlier public `@sgx4u/ui` 1.1.1 on npm is to be deleted by the Owner before the new core is published; no agent unpublishes anything. Do not start this task until the Owner says so.
 
 <br />
 
@@ -43,10 +43,9 @@ Not part of the first milestone, which says "nothing publishes". It records what
 
 - **In:**
     - The Owner deletes the old public `@sgx4u/ui` 1.1.1 from npm. Agents do not.
-    - The Owner picks a license ([Q-002](../../product.md#open-questions)); add its file and set the field in both packages.
-    - Remove `"private": true` from the two packages on purpose, add the first changeset, and enable the release workflow.
+    - Remove `"private": true` from the two packages on purpose, add the first changeset, and switch the per-pull-request changeset check back on in `ci.yml`. The release workflow from [repo/T-004](./T-004-ci-and-community-files.md) then publishes them.
     - Check the package contents with a pack check and a dry run. The Owner publishes.
-- **Out:** Publishing: only the Owner does that. Making the repository public.
+- **Out:** Publishing: only the Owner does that.
 
 <br />
 
@@ -76,8 +75,7 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] Decision D-005 is superseded by a new accepted decision
-- [ ] Invariant I-7 is updated through that decision
+- [ ] Invariant I-7, which keeps `"private": true` until this task
 - [ ] Manuals: install instructions
 
 <br />

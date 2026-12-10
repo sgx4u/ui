@@ -37,10 +37,10 @@ Goals 2 and 3 of the [repo module](./README.md). The starter package `@repo/ui` 
 <h2 id="scope">📦 Scope</h2>
 
 - **In:**
-    - Create `packages/ui-core` (npm name `@sgx4u/ui`) and `packages/ui-react` (`@sgx4u/ui-react`), each with TypeScript `verbatimModuleSyntax`, a tsdown build, `"private": true`, `"license": "UNLICENSED"`, `"sideEffects": false`, and `exports` that list types first. React is a peer dependency of the React layer only.
+    - Create `packages/ui-core` (npm name `@sgx4u/ui`) and `packages/ui-react` (`@sgx4u/ui-react`), each with TypeScript `verbatimModuleSyntax`, a tsdown build, `"private": true`, `"license": "MIT"`, `"sideEffects": false`, and `exports` that list types first. React is a peer dependency of the React layer only.
     - Remove or rename the starter `@repo/ui`, and rewire `apps/docs` and `apps/web` to the new packages so both apps still build ([repo Q-001](./README.md)).
-    - Set `"private": true` and `"license": "UNLICENSED"` wherever the starter says otherwise, and drop `publishConfig` from `packages/typescript-config`, which today declares MIT and a public publish.
-    - Keep or adapt `@repo/eslint-config` and `@repo/typescript-config`; list every setting copied by hand from the toolkit in the Handoff.
+    - Keep `"private": true` on every package until [repo/T-009](./T-009-prepare-first-publish.md) ([D-009](../../product.md#d-009)). [repo/T-004](./T-004-ci-and-community-files.md) already dropped `publishConfig` from the TypeScript preset.
+    - Keep or adapt the presets in `packages/config/` (`@repo/eslint-config`, `@repo/prettier-config`, `@repo/typescript-config`), which [repo/T-004](./T-004-ci-and-community-files.md) moved there; list every setting copied by hand from the toolkit in the Handoff. New third-party versions go in the pnpm catalog.
     - Keep the starter's pnpm, Turborepo, TypeScript and Node versions, and the `minimumReleaseAgeExclude` lines in `pnpm-workspace.yaml`.
 - **Out:** Runners, lint rules and the boundary check ([repo/T-003](./T-003-checks-and-boundary.md)); CI and community files ([repo/T-004](./T-004-ci-and-community-files.md)); any library code.
 
@@ -65,10 +65,10 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] One `pnpm install`, then `pnpm build`, `pnpm lint` and `pnpm check-types` pass.
+- [ ] One `pnpm install`, then `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
 - [ ] Both packages build, and their `exports` resolve types and code.
 - [ ] No package depends on `@repo/ui`, and `@sgx4u/ui` has no `react` or `react-dom` dependency or peer dependency.
-- [ ] Every `package.json` in the repository says `"private": true` and `"license": "UNLICENSED"` (the root may omit the license), and none has `publishConfig`.
+- [ ] Both packages say `"private": true` and `"license": "MIT"`, and none has `publishConfig`.
 - [ ] Both Next.js apps still build.
 
 <br />

@@ -1,11 +1,62 @@
+# Libraries live at packages/<name>. Tooling presets live at
+# packages/config/<name>. The Next.js playgrounds live at apps/<name>.
 packages:
-  - "apps/*"
-  - "packages/*"
+    - "apps/*"
+    - "packages/*"
+    - "packages/config/*"
+
+# Every third-party version lives here. Packages opt in with "catalog:".
+# pnpm rewrites catalog: to a real range when a package is packed or published.
+catalog:
+    "@babel/core": 8.0.1
+    "@babel/eslint-parser": 8.0.1
+    "@babel/preset-typescript": 8.0.1
+    "@changesets/cli": ^3.1.0
+    "@commitlint/cli": ^21.3.0
+    "@commitlint/config-conventional": ^21.3.0
+    "@eslint/js": 10.0.1
+    "@next/eslint-plugin-next": 16.3.4
+    "@types/node": 26.4.1
+    "@types/react": 19.2.18
+    "@types/react-dom": 19.2.5
+    eslint: 10.9.1
+    eslint-config-prettier: 10.1.8
+    eslint-plugin-only-warn: 1.2.1
+    eslint-plugin-react-hooks: 7.1.1
+    eslint-plugin-turbo: 2.10.12
+    globals: 17.12.0
+    lefthook: ^2.3.1
+    lint-staged: ^17.7.0
+    next: 16.4.5
+    pkg-pr-new: ^0.0.95
+    prettier: 3.10.2
+    react: 19.2.8
+    react-dom: 19.2.8
+    sherif: ^1.13.0
+    turbo: ^2.11.14
+    typescript: 7.0.2
+
+# These pinned Turborepo binaries are newer than pnpm's release-age window.
+# The exclusion is these exact versions, so the next pin waits out the window.
 minimumReleaseAgeExclude:
-  - '@turbo/darwin-64@2.11.14'
-  - '@turbo/darwin-arm64@2.11.14'
-  - '@turbo/linux-64@2.11.14'
-  - '@turbo/linux-arm64@2.11.14'
-  - '@turbo/windows-64@2.11.14'
-  - '@turbo/windows-arm64@2.11.14'
-  - turbo@2.11.14
+    - "@turbo/darwin-64@2.11.14"
+    - "@turbo/darwin-arm64@2.11.14"
+    - "@turbo/linux-64@2.11.14"
+    - "@turbo/linux-arm64@2.11.14"
+    - "@turbo/windows-64@2.11.14"
+    - "@turbo/windows-arm64@2.11.14"
+    - turbo@2.11.14
+
+# pnpm 11 reads only auth and registry settings from .npmrc, so install
+# behavior lives here. engineStrict rejects a Node version outside the root
+# engines range.
+engineStrict: true
+autoInstallPeers: true
+strictPeerDependencies: true
+preferWorkspacePackages: true
+linkWorkspacePackages: true
+
+# pnpm 11 runs dependency lifecycle scripts only when allowBuilds says so.
+# lefthook installs its hook binary.
+allowBuilds:
+    lefthook: true

@@ -1,20 +1,50 @@
 {
-  "name": "ui",
-  "private": true,
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
-  },
-  "devDependencies": {
-    "prettier": "3.9.6",
-    "turbo": "^2.11.14",
-    "typescript": "7.0.2"
-  },
-  "packageManager": "pnpm@11.25.0",
-  "engines": {
-    "node": ">=24"
-  }
+    "name": "@sgx4u/ui-workspace",
+    "private": true,
+    "type": "module",
+    "description": "UI library for people and AI agents: one Definition per Component, used as React JSX and through typed Page document Operations.",
+    "license": "MIT",
+    "author": "Subhajit Ghosh",
+    "engines": {
+        "node": ">=24"
+    },
+    "packageManager": "pnpm@11.25.0",
+    "scripts": {
+        "build": "turbo run build",
+        "dev": "turbo run dev",
+        "lint": "turbo run lint && eslint . --max-warnings 0",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test && node --test \"scripts/*.test.mjs\"",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "turbo boundaries && sherif && node scripts/check-links.mjs && turbo run typecheck && turbo run check:package && node scripts/check-pack.mjs",
+        "prepare": "node scripts/install-git-hooks.mjs"
+    },
+    "devDependencies": {
+        "@changesets/cli": "catalog:",
+        "@commitlint/cli": "catalog:",
+        "@commitlint/config-conventional": "catalog:",
+        "@repo/eslint-config": "workspace:*",
+        "@repo/prettier-config": "workspace:*",
+        "@types/node": "catalog:",
+        "eslint": "catalog:",
+        "globals": "catalog:",
+        "lefthook": "catalog:",
+        "lint-staged": "catalog:",
+        "pkg-pr-new": "catalog:",
+        "prettier": "catalog:",
+        "sherif": "catalog:",
+        "turbo": "catalog:",
+        "typescript": "catalog:"
+    },
+    "prettier": "@repo/prettier-config",
+    "sherif": {
+        "ignoreRule": [
+            "packages-without-package-json"
+        ]
+    },
+    "lint-staged": {
+        "*.{js,mjs,cjs,ts,tsx,json,md,yml,yaml,css}": "prettier --write",
+        "*.{js,mjs,cjs,ts,tsx}": "eslint --fix --max-warnings 0 --no-warn-ignored"
+    }
 }

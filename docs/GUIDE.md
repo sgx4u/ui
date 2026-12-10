@@ -358,7 +358,7 @@ Use these symbols for these meanings everywhere in `docs/`.
 
 <h3 id="formatting">🧹 Formatting</h3>
 
-- Every file in `docs/` is formatted with Prettier: width 80, double quotes, trailing commas and a tab width of 4, the toolkit's `@sgx4u/prettier-config` values. This repository has no Prettier config file yet ([repo/T-003](./brain/modules/repo/T-003-checks-and-boundary.md) adds the root one), so until then run Prettier with `--tab-width 4`. `docs/` has no Prettier or EditorConfig file of its own; never add one, because a duplicate drifts.
+- Every file in `docs/` is formatted with Prettier: width 80, double quotes, trailing commas and a tab width of 4, the toolkit's `@sgx4u/prettier-config` values. The root `package.json` points Prettier at `@repo/prettier-config` in `packages/config/`, which holds those values, so `pnpm format:check` checks the docs too. `docs/` has no Prettier or EditorConfig file of its own; never add one, because a duplicate drifts.
 - Markdown tables are padded so every column lines up in the source. Prettier does this when the table fits in the configured print width.
 - A long list of rows with many fields may be a bullet list in the form `**item** — field value; field value`, as in the Sub-modules and Open questions sections.
 - YAML files indent with tabs and quote strings with single quotes.

@@ -2,27 +2,27 @@
 id: repo/T-004
 title: CI, changesets and the public-ready files
 type: task
-status: todo
-depends_on: [repo/T-003]
+status: done
+depends_on: [repo/T-001]
 links:
     - brain/modules/repo/README.md
     - brain/product.md
 graph: []
-branch: null
+branch: task/repo-T-004
 pr: null
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 <div align="center">
 <h1 align="center">🚦 CI, Changesets and Public-ready Files 🚦</h1>
 
-<h3 align="center">Every check runs on pull requests, Changesets is configured but quiet, and the repository carries its standard community files without a secret in sight.</h3>
+<h3 align="center">Every check runs on pull requests, the release and security workflows match the toolkit's, Changesets is configured but quiet, and the repository carries its standard community files without a secret in sight.</h3>
 
 <p align="center">
     <img src="https://img.shields.io/badge/T--004-0d9488?style=for-the-badge&labelColor=353535" alt="T-004" />
     <img src="https://img.shields.io/badge/REPO-ea580c?style=for-the-badge&labelColor=353535" alt="Module repo" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -30,29 +30,30 @@ updated: 2026-12-10
 
 <h2 id="goal">🎯 Goal</h2>
 
-Goals 1 and 4 of the [repo module](./README.md).
+Goals 1 and 4 of the [repo module](./README.md), widened by [D-009](../../product.md#d-009): the repository is set up the way the public `@sgx4u` toolkit is, so it can go public.
 
 <br />
 
 <h2 id="scope">📦 Scope</h2>
 
 - **In:**
-    - A GitHub Actions workflow that runs every check on pull requests, including the Chromium browser-mode tests.
-    - Changesets configured, with the per-pull-request changeset check switched off while nothing publishes.
-    - README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, issue templates and a pull request template. The root README already points at the docs; keep that.
-    - A sweep that proves no file holds a secret, a private repository link, or a personal or business detail ([D-005](../../product.md#d-005)).
-- **Out:** Required-check enforcement: the plan has no rulesets (see the module Rules). Publishing ([repo/T-009](./T-009-prepare-first-publish.md)).
+    - GitHub Actions copied from the toolkit and adapted: `ci.yml` (lint, typecheck, test, build, package-checks, dependency-review, pkg-pr-new), `security.yml` (CodeQL and gitleaks), `release.yml` (beta snapshots, Version Packages on `production`, `previous` on `release/**`), `protected-files.yml`, and the shared setup action.
+    - Changesets configured with the toolkit's changelog format and scripts, with the per-pull-request changeset check switched off while nothing publishes.
+    - README, CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, LICENSE (MIT), CHANGELOG, CODEOWNERS, FUNDING, Dependabot, issue templates and a pull request template.
+    - The toolkit's formatting and commit hygiene, pulled forward from [repo/T-003](./T-003-checks-and-boundary.md): Prettier, EditorConfig, `.gitattributes`, commitlint, Lefthook, lint-staged and sherif, and the root scripts `typecheck`, `test`, `check` and `format:check`.
+    - The starter's presets moved to `packages/config/`, the toolkit's layout, so the copied scripts tell tooling from libraries unchanged.
+    - A sweep that proves no file holds a secret, a private repository link, or a personal or business detail ([D-009](../../product.md#d-009)).
+- **Out:** Chromium browser-mode tests in CI, which need the runners of [repo/T-003](./T-003-checks-and-boundary.md); the GitHub settings only the Owner can change (visibility, rulesets, the `release` environment, the release GitHub App); publishing ([repo/T-009](./T-009-prepare-first-publish.md)).
 
 <br />
 
 <h2 id="files">📁 Files</h2>
 
-Paths this task is expected to create or change (planned; the folders do not exist yet unless noted). Anything outside this list needs a line in **Handoff**.
-
-- `.github/workflows/`
-- `.github/` (templates)
-- `.changeset/`
-- `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`
+- `.github/` (workflows, setup action, templates, CODEOWNERS, FUNDING, Dependabot, protected files)
+- `.changeset/`, `scripts/`
+- `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `LICENSE`, `CHANGELOG.md`, `logo.svg`
+- root `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `eslint.config.js`, `commitlint.config.js`, `lefthook.yml`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.prettierignore`, `.npmrc`, `.nvmrc`, `.vscode/`
+- outside the planned list, see **Handoff**: `packages/config/*`, the `package.json` files of the apps and the starter package, and the Prettier pass over the starter code
 
 <br />
 
@@ -62,17 +63,19 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] A pull request runs every check in CI and they pass.
-- [ ] Browser-mode tests run in Chromium in CI.
-- [ ] Changesets is configured and its per-PR check is off.
-- [ ] No file contains a secret, a private repository link, or a personal or business detail.
+- [ ] A pull request runs every check in CI and they pass. Proven by this task's own pull request.
+- [✔] Every check passes locally: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check`.
+- [✔] Changesets is configured and its per-PR check is off.
+- [✔] No file contains a secret, a private repository link, or a personal or business detail.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] AGENTS.md **Commands** if CI added scripts
-- [ ] Manual chapter 2
+- [✔] AGENTS.md **Commands**, and the rules that D-005 set
+- [✔] Manual chapter 2
+- [✔] `product.md`: D-009 supersedes D-005, I-7 and I-14, the facts, Q-002
+- [✔] The repo module README, and the scope of [repo/T-002](./T-002-reshape-the-starter.md) and [repo/T-003](./T-003-checks-and-boundary.md)
 
 <br />
 
@@ -80,4 +83,24 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-11 · The Owner asked for the repository to be set up like the public toolkit, so it can go public too. Started out of dependency order, before repo/T-002 and repo/T-003, on that instruction.
+- 2026-12-11 · Copied the toolkit's workflows, setup action, templates, Changesets config and scripts with their `node:test` tests, and adapted them: repository name, no Node 22 or time-zone jobs, no generator typecheck, previews only for public packages.
+- 2026-12-11 · Moved the presets to `packages/config/`, added `@repo/prettier-config`, moved every third-party version into the pnpm catalog, and renamed `check-types` to `typecheck`.
+- 2026-12-11 · Formatted the repository with the toolkit's Prettier settings (the docs were already in that format), wrote the community files, and recorded D-009.
+- 2026-12-11 · Swept the repository: no secrets, and the one private repository link, in `docs/README.md`, removed. All local checks pass.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **Out of order.** This task was done before repo/T-002 and repo/T-003 on the Owner's word, so `depends_on` is now repo/T-001. The generated **Next up** list and task tables are stale until repo/T-007 adds `pnpm codemap`; the task files are the truth.
+- **Copied by hand from the toolkit** (its config packages are private, so repo/T-006 can only swap them if the toolkit publishes them):
+    - `packages/config/prettier-config/index.js` — the whole `@sgx4u/prettier-config` object.
+    - `.editorconfig`, `.gitattributes`, `.npmrc`, `.nvmrc`, `commitlint.config.js`, `lefthook.yml`, `.vscode/` — verbatim.
+    - `.changeset/config.json` and `.changeset/README.md` — repository name changed.
+    - `scripts/` — every script and test except the toolkit's generator test; the repository name, a `.next` skip in `check-links.mjs`, and the JSON-only preset name `typescript-config` in one test changed, and a test that guards a scope only the toolkit ever had was removed.
+    - Root `eslint.config.js` — the toolkit's `_` unused-argument rule and the release-script env allow list, on top of the starter's base preset.
+    - `pnpm-workspace.yaml` install settings (`engineStrict`, peers, workspace linking, `allowBuilds`) and `turbo.json` (`stream` UI, signed remote cache, `CI` pass-through, `check:package`).
+- **Workflows that need the Owner on GitHub:** `release.yml` needs the `release` environment, the `RELEASE_APP_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret; the Turborepo remote cache needs `TURBO_TOKEN`, `TURBO_TEAM` and `TURBO_REMOTE_CACHE_SIGNATURE_KEY`, and is simply off without them. Required checks need a ruleset, which a public repository can have.
+- **Prettier** moved from 3.9.6 to 3.10.2 to match the toolkit; the docs came out unchanged.
+- **Node:** the workspace stays on `>=24`. The Node range the published packages declare is decided with the packages in repo/T-002, and a CI job for an older Node can be added then, as the toolkit has for Node 22.

@@ -18,12 +18,13 @@ The repository is a pnpm workspace run by Turborepo, created from a starter. It 
 ```text
 apps/docs, apps/web       two small Next.js apps from the starter
 packages/ui               the starter's example package (Button, Card, Code). It depends on React.
-packages/eslint-config    shared lint settings from the starter
-packages/typescript-config shared TypeScript settings from the starter
+packages/config           shared lint, format and TypeScript settings
+scripts/                  the checks and the release scripts, copied from the toolkit
+.github/                  CI, security scans, the release workflow and the issue templates
 docs/                     these docs
 ```
 
-You can install and run the starter with `pnpm install` and `pnpm dev`. There are no tests, no continuous integration and no community files yet; they are the next tasks.
+You can install and run the starter with `pnpm install` and `pnpm dev`. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. The library's own tests arrive with the next tasks.
 
 <br />
 
@@ -34,7 +35,7 @@ The starter's example package is replaced by two real packages ([repo/T-002](../
 - **`@sgx4u/ui`** (folder `packages/ui-core`): the framework-free core. Tokens, behaviours, Definitions, Page documents, Operations, and the tools for agents. It never imports React ([D-002](../brain/product.md#d-002)).
 - **`@sgx4u/ui-react`** (folder `packages/ui-react`): the React layer. It draws Definitions in React, holds the styled Button, Dialog and Pricing section, renders Page documents, and will export Next.js apps.
 
-Both are private and unlicensed for now ([D-005](../brain/product.md#d-005)). The two starter apps stay as playgrounds that use the new packages.
+Both are open source under MIT ([D-009](../brain/product.md#d-009)), and neither is on npm until the first release. The two starter apps stay as playgrounds that use the new packages.
 
 <br />
 

@@ -13,7 +13,7 @@
 <br />
 
 > [!IMPORTANT]
-> **Scope.** This folder follows the permanent docs standard from the [templates repository](https://github.com/sgx4u/templates/tree/develop/docs), in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. None of the library code exists yet: the repository holds a Turborepo starter, and the docs describe the plan to turn it into the library. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
+> **Scope.** This folder follows the SGX4U docs standard in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. None of the library code exists yet: the repository holds a Turborepo starter, and the docs describe the plan to turn it into the library. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
 
 <br />
 
@@ -81,7 +81,7 @@ glossary                the words every file above uses
 
 <h2 id="checks">🧪 Checks</h2>
 
-No docs tooling is installed here yet. The docs checks are built by the codemap tool in the toolkit and wired in by [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). Until then the check is Prettier (`pnpm exec prettier --check --tab-width 4 docs AGENTS.md CLAUDE.md GEMINI.md`) and a careful read of every link and id you touch. Once codemap is adopted, its docs check fails when:
+No docs tooling is installed here yet. The docs checks are built by the codemap tool in the toolkit and wired in by [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). Until then the check is Prettier (`pnpm format:check`, which covers the docs) and a careful read of every link and id you touch. Once codemap is adopted, its docs check fails when:
 
 - a task or module has missing or invalid frontmatter, or a status outside the lists in the [Guide](./GUIDE.md);
 - two files share an `id`, or a task's `id` does not match its module path and file name;
