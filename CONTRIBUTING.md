@@ -2,8 +2,8 @@
 
 ## Setup
 
-1. Install Node 24. `.nvmrc` is the version for development, and the workspace `engines.node` is `>=24` with `engineStrict` on.
-2. Enable Corepack, or install pnpm 11.25.0. The `packageManager` field is the pin.
+1. Install Node 22.22.1 or newer (`^22.22.1 || ^24.11.0 || >=26`). `.nvmrc` names Node 24, the version for development; `engineStrict` is on, so another Node fails the install. CI also installs, tests and builds on Node 22.
+2. Enable Corepack, or install pnpm 12.28.0. The `packageManager` field is the pin.
 3. Run `pnpm install`.
 4. Run `pnpm test`.
 

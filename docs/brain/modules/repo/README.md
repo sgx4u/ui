@@ -55,7 +55,7 @@ In this order, after the module's own tasks:
 
 ```text
 Today (the starter, as seen in the code on 2026-12-10)
-package.json                  root: pnpm 11.25.0, Node >= 24, Turborepo ^2.11, TypeScript 7.0.2, Prettier 3.10.2
+package.json                  root: pnpm 12.28.0, Node 22.22.1+ (^22.22.1 || ^24.11.0 || >=26), Turborepo ^2.11, TypeScript 7.0.2, Prettier 3.10.2
                               scripts: build, dev, lint, typecheck, test, check, format, format:check
 pnpm-workspace.yaml           apps/*, packages/* and packages/config/*; the catalog of every third-party version;
                               minimumReleaseAgeExclude lists the Turborepo 2.11.14 binaries

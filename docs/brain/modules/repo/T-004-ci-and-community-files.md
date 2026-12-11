@@ -103,4 +103,5 @@ Newest last.
     - `pnpm-workspace.yaml` install settings (`engineStrict`, peers, workspace linking, `allowBuilds`) and `turbo.json` (`stream` UI, signed remote cache, `CI` pass-through, `check:package`).
 - **Workflows that need the Owner on GitHub:** `release.yml` needs the `release` environment, the `RELEASE_APP_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret; the Turborepo remote cache needs `TURBO_TOKEN`, `TURBO_TEAM` and `TURBO_REMOTE_CACHE_SIGNATURE_KEY`, and is simply off without them. Required checks need a ruleset, which a public repository can have.
 - **Prettier** moved from 3.9.6 to 3.10.2 to match the toolkit; the docs came out unchanged.
-- **Node:** the workspace stays on `>=24`. The Node range the published packages declare is decided with the packages in repo/T-002, and a CI job for an older Node can be added then, as the toolkit has for Node 22.
+- **Node:** at the Owner's request the workspace accepts Node 22, with the toolkit's range `^22.22.1 || ^24.11.0 || >=26`; `.nvmrc` stays on 24. CI's `test-node-22` job installs, tests and builds on Node 22. The Node range the published packages declare is still decided with the packages in repo/T-002.
+- **pnpm** moved from 11.25.0 to 12.28.0 at the Owner's request, to match their global pnpm. The toolkit is still on 11.25.0.

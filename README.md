@@ -10,7 +10,7 @@
 <p align="center">
     <a href="./.github/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sgx4u/ui/ci.yml?branch=develop&style=for-the-badge&label=ci&labelColor=353535" alt="ci" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/github/license/sgx4u/ui?style=for-the-badge&labelColor=353535&color=4f46e5" alt="License: MIT" /></a>
-    <a href="./package.json"><img src="https://img.shields.io/badge/node-24%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=353535" alt="Node 24 or newer" /></a>
+    <a href="./package.json"><img src="https://img.shields.io/badge/node-22.22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=353535" alt="Node 22.22 or newer" /></a>
 </p>
 
 <p align="center">
@@ -88,7 +88,7 @@ Everything about the project lives in [docs/](./docs/README.md):
 
 <h2 id="development">🛠️ Development</h2>
 
-Install Node 24 (`.nvmrc`) and pnpm 11.25.0 (the `packageManager` field in `package.json`). `engineStrict` is on, so an older Node fails the install.
+Install Node 22.22.1 or newer (Node 24 is in `.nvmrc`) and pnpm 12.28.0 (the `packageManager` field in `package.json`). `engineStrict` is on, so an older Node fails the install.
 
 ```sh
 pnpm install

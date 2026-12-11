@@ -13,7 +13,7 @@
 
 <h2 id="today">📍 Today</h2>
 
-The repository is a pnpm workspace run by Turborepo, created from a starter. It needs Node 24 or newer. Its default branch is `develop`, and all changes arrive through pull requests.
+The repository is a pnpm workspace run by Turborepo, created from a starter. It needs Node 22.22.1 or newer; Node 24 is the version for development. Its default branch is `develop`, and all changes arrive through pull requests.
 
 ```text
 apps/docs, apps/web       two small Next.js apps from the starter

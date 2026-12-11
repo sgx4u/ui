@@ -6,9 +6,9 @@
     "license": "MIT",
     "author": "Subhajit Ghosh",
     "engines": {
-        "node": ">=24"
+        "node": "^22.22.1 || ^24.11.0 || >=26"
     },
-    "packageManager": "pnpm@11.25.0",
+    "packageManager": "pnpm@12.28.0",
     "scripts": {
         "build": "turbo run build",
         "dev": "turbo run dev",
