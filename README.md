@@ -71,7 +71,7 @@ The library ships its own Behaviors and has no third-party runtime dependency. R
 | `@sgx4u/ui`       | `packages/ui-core`  | The framework-free core: Tokens, Behaviors, Definitions, the Page document, Operations and the Agent tools. |
 | `@sgx4u/ui-react` | `packages/ui-react` | The React layer: draws Definitions in React, renders Page documents, and exports Next.js apps.              |
 
-Neither package exists yet. The starter's `@repo/ui` example package stands in their place until [repo/T-002](./docs/brain/modules/repo/T-002-reshape-the-starter.md) replaces it.
+Neither package exists yet. [repo/T-002](./docs/brain/modules/repo/T-002-reshape-the-starter.md) creates them.
 
 <br />
 
@@ -101,7 +101,7 @@ pnpm check
 
 | Command             | What it runs                                                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`          | `turbo run dev`: the two Next.js playgrounds in `apps/`.                                                                                                  |
+| `pnpm dev`          | `turbo run dev`: each package's watch task, once packages exist.                                                                                          |
 | `pnpm lint`         | Package and app lint tasks, then root ESLint on the repository scripts. The root config ignores `apps/**` and `packages/**`, so each file is linted once. |
 | `pnpm typecheck`    | `turbo run typecheck`.                                                                                                                                    |
 | `pnpm test`         | Package tests, then `node --test` on `scripts/*.test.mjs`.                                                                                                |
@@ -149,9 +149,8 @@ What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps 
 <h2 id="repository">📁 Repository</h2>
 
 ```text
-packages/<name>      published libraries (today: the starter's private @repo/ui)
+packages/<name>      published libraries (none yet; repo/T-002 adds them)
 packages/config      private tooling presets: ESLint, Prettier, TypeScript
-apps/<name>          Next.js playgrounds, never published
 scripts              checks and publish scripts, with node:test tests
 docs                 the manual, the agent brain, and the glossary
 ```

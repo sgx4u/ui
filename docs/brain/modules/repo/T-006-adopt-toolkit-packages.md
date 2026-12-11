@@ -11,7 +11,7 @@ graph: []
 branch: null
 pr: null
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 <div align="center">
@@ -43,7 +43,7 @@ Goal 6 of the [repo module](./README.md). The first milestone copied the toolkit
 
 - **In:**
     - Install the toolkit's config packages (such as `@sgx4u/prettier-config` and `@sgx4u/eslint-config`) and delete the settings copied by hand, using the list in the Handoff of [repo/T-002](./T-002-reshape-the-starter.md) and [repo/T-003](./T-003-checks-and-boundary.md).
-    - Switch the starter's private `@repo/*` config packages to the toolkit's where an equivalent exists.
+    - Switch the private `@repo/*` config packages to the toolkit's where an equivalent exists. ⚠️ The toolkit's ESLint preset is built on `typescript-eslint`, which cannot run on this repository's TypeScript 7, so `@repo/eslint-config` (Babel parser, library layers) stays until one of the two changes.
     - `@sgx4u/contrast` and `@sgx4u/tool-schema` are installed by the tasks that use them ([ui-core/tokens/T-002](../ui-core/tokens/T-002-contrast-gate.md), [ui-core/agent/T-002](../ui-core/agent/T-002-tool-schema-formats.md)), not here.
 - **Out:** Adopting `@sgx4u/codemap` ([repo/T-007](./T-007-adopt-codemap.md)).
 

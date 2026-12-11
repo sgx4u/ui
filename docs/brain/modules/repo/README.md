@@ -2,17 +2,9 @@
 id: repo
 type: module
 code:
-    [
-        package.json,
-        pnpm-workspace.yaml,
-        turbo.json,
-        apps/,
-        packages/eslint-config/,
-        packages/typescript-config/,
-        .github/,
-    ]
-graph: [dir:apps, dir:packages]
-updated: 2026-12-10
+    [package.json, pnpm-workspace.yaml, turbo.json, packages/config/, .github/]
+graph: [dir:packages]
+updated: 2026-12-11
 ---
 
 <div align="center">
@@ -54,17 +46,17 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-Today (the starter, as seen in the code on 2026-12-10)
+Today (as seen in the code on 2026-12-11)
 package.json                  root: pnpm 12.28.0, Node 22.22.1+ (^22.22.1 || ^24.11.0 || >=26), Turborepo ^2.11, TypeScript 7.0.2, Prettier 3.10.2
                               scripts: build, dev, lint, typecheck, test, check, format, format:check
 pnpm-workspace.yaml           apps/*, packages/* and packages/config/*; the catalog of every third-party version;
                               minimumReleaseAgeExclude lists the Turborepo 2.11.14 binaries
 turbo.json                    build, lint, typecheck, test, check:package, dev
-apps/docs, apps/web           two Next.js 16.3.8 / React 19.2.8 starter apps that import the starter package
-packages/ui                   the starter `@repo/ui`: Button, Card, Code demo components. Depends on React.
-                              It is NOT the core; repo/T-002 replaces it.
-packages/config/             private presets: `@repo/eslint-config` (base, next-js, react-internal),
-                              `@repo/prettier-config` (the toolkit's values), `@repo/typescript-config`
+apps/                         empty: the Owner removed the starter apps on 2026-12-11 (Q-001)
+packages/config/              private presets built for this library on the toolkit's model:
+                              `@repo/eslint-config` (layers core, react, node; Babel parses TypeScript),
+                              `@repo/prettier-config` (the toolkit's values), `@repo/tsconfig`
+                              (base, library, browser, react, node)
 .github/                      ci, security, release and protected-files workflows; templates  repo/T-004
 scripts/                      the toolkit's check and release scripts, with node:test tests   repo/T-004
 (nothing)                     no package tests and no import-boundary check yet                repo/T-003
@@ -78,8 +70,8 @@ packages/ui-react             `@sgx4u/ui-react`, the React layer          repo/T
 
 <h2 id="rules">📏 Rules</h2>
 
-- Reshape the starter that is already on `develop`; never start a second monorepo. Keep the starter's pnpm, Turborepo, TypeScript and Node versions unless a later convention requires a change.
-- Do not install unpublished toolkit packages. Keep or adapt the starter's private config packages and note every setting copied by hand in the task's Handoff, so [repo/T-006](./T-006-adopt-toolkit-packages.md) can swap them out.
+- Build on the workspace that is already on `develop`; never start a second monorepo. The starter's apps and packages are gone, and its Turborepo and TypeScript versions stay unless a later convention requires a change.
+- Do not install unpublished toolkit packages. The private presets in `packages/config/` follow the toolkit's; note every setting copied by hand in the task's Handoff, so [repo/T-006](./T-006-adopt-toolkit-packages.md) can swap them out.
 - ⚠️ `pnpm-workspace.yaml` lists the pinned Turborepo 2.11.14 binaries under `minimumReleaseAgeExclude`, so pnpm's minimum release age does not hold them back. Keep those lines when reshaping.
 - ⚠️ Until the Owner adds a ruleset on GitHub, "pull request only" and "CI must pass" are conventions, not enforced. The required check names are listed at the top of `.github/workflows/ci.yml`.
 - Every third-party version lives in the pnpm catalog in `pnpm-workspace.yaml`; packages use `catalog:`. `pnpm check` runs sherif, which fails on a version mismatch.
@@ -91,7 +83,7 @@ packages/ui-react             `@sgx4u/ui-react`, the React layer          repo/T
 
 <h2 id="open-questions">❓ Open questions</h2>
 
-- 🟠 **Q-001 — What happens to the two starter Next.js apps, `apps/docs` and `apps/web`?** Raised by this migration on 2026-12-10; the old ticket only says "reshape". Default applied: keep both as playgrounds that consume `@sgx4u/ui-react`, and keep them building, until the Owner says to drop or repurpose them.
+- ✅ **Q-001 — What happens to the two starter Next.js apps, `apps/docs` and `apps/web`?** Raised by this migration on 2026-12-10. Answered by the Owner on 2026-12-11: removed, together with the starter's `packages/ui` and presets. A playground or docs app, if one is wanted, is planned as new work.
 
 <br />
 

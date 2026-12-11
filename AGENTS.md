@@ -173,7 +173,7 @@ Run from the repository root. They work in PowerShell, cmd and bash.
 | Command                                               | Use                                                                                         |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `pnpm install`                                        | Install dependencies and the Lefthook commit hooks                                          |
-| `pnpm dev`                                            | Run the starter apps (Turborepo `dev`)                                                      |
+| `pnpm dev`                                            | Run each package's watch task (Turborepo `dev`)                                             |
 | `pnpm build`                                          | Build everything                                                                            |
 | `pnpm lint`                                           | Lint every workspace, then the root scripts                                                 |
 | `pnpm typecheck`                                      | Type-check every workspace                                                                  |

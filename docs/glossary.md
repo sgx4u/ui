@@ -51,7 +51,7 @@
 - **Public entry** — The one module a package exports from (`index.ts`). Tests that go only through it are the seam tests of the first milestone.
 - **Recipe** — The part of a Definition that maps Variants and state to class names that use Tokens. It decides how a Component looks and nothing else. Not: styles, theme, cva.
 - **Result report** — What applying a Batch returns: whether it applied, which Nodes and Props changed, any warnings, and the reason for a rejection. Not: receipt, response, log.
-- **Starter** — The Turborepo project the repository began as: two Next.js apps and the packages `@repo/ui`, `@repo/eslint-config` and `@repo/typescript-config`. [repo/T-002](./brain/modules/repo/T-002-reshape-the-starter.md) reshapes it.
+- **Starter** — The Turborepo project the repository began as: two Next.js apps and the packages `@repo/ui`, `@repo/eslint-config` and `@repo/typescript-config`. The Owner removed its apps and packages on 2026-12-11; the presets in `packages/config` were rebuilt for this library.
 - **Theme** — A set of Token values for one look, such as light or dark. Not: mode, skin, palette.
 - **Token** — A named design value, such as a colour, a radius or a space, stored in the DTCG format and turned into a CSS variable. Not: variable (for the design value), design constant.
 - **Toolkit** — The `@sgx4u` toolkit repository of small typed packages, including `@sgx4u/contrast`, `@sgx4u/tool-schema` and `@sgx4u/codemap`. Its packages are not installed here until it is published.

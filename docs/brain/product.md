@@ -51,7 +51,7 @@ The human version of this story is the [manual](../project/README.md). The words
 
 ```text
 name        SGX4U UI: Components defined once, used as JSX and as a Page document
-today       a pnpm 12 + Turborepo 2 starter: Node 22.22.1+ · TypeScript 7 · two Next.js 16 / React 19 apps · @repo/ui · presets in packages/config
+today       a pnpm 12 + Turborepo 2 workspace: Node 22.22.1+ · TypeScript 7 · no library package yet · presets in packages/config
 tooling     Prettier · commitlint · Lefthook · lint-staged · sherif · Changesets · CI, release and security workflows (toolkit conventions, copied by hand, repo/T-004)
 planned     tsdown builds · Vitest in Node and Chromium · Tailwind CSS 4 · DTCG Tokens
 packages    @sgx4u/ui (packages/ui-core, framework-free) · @sgx4u/ui-react (packages/ui-react, React layer)   → planned, repo/T-002

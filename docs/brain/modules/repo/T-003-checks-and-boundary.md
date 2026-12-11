@@ -11,7 +11,7 @@ graph: []
 branch: null
 pr: null
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 <div align="center">
@@ -38,8 +38,8 @@ Goals 1 and 3 of the [repo module](./README.md). Every later task ends with thes
 
 - **In:**
     - Vitest for both packages, in Node and in Chromium browser mode, with one trivial test per package in each runner to prove the runners work.
-    - ESLint with `type` preferred over `interface`, matching the toolkit's `@sgx4u/eslint-config` rules by hand in `packages/config/eslint-config`. Prettier, EditorConfig, commitlint and the Lefthook hooks already came with [repo/T-004](./T-004-ci-and-community-files.md).
-    - The import-boundary check: it fails if `@sgx4u/ui` imports React, touches the DOM at module load, or imports `@sgx4u/ui-react`. Prove it with a temporary forbidden import that fails, then remove the import.
+    - ESLint with `type` preferred over `interface` in `packages/config/eslint-config`. ESLint parses TypeScript with Babel there (TypeScript 7 has no compiler API for `typescript-eslint`), so the rule is a `no-restricted-syntax` ban on `TSInterfaceDeclaration`, not `@typescript-eslint/consistent-type-definitions`. Prettier, EditorConfig, commitlint, the Lefthook hooks and the presets already came with [repo/T-004](./T-004-ci-and-community-files.md).
+    - The import-boundary check: it fails if `@sgx4u/ui` imports React, touches the DOM at module load, or imports `@sgx4u/ui-react`. The `core` lint layer already rejects the React, React DOM, Next.js and `@sgx4u/ui-react` imports; add the `turbo boundaries` rules and the module-load DOM test. Prove it with a temporary forbidden import that fails, then remove the import.
     - Coverage thresholds, set here and nowhere else, without depending on unpublished toolkit packages.
     - Package `test` and `check:package` scripts (publint, attw, size-limit) so the root `pnpm test` and `pnpm check` from [repo/T-004](./T-004-ci-and-community-files.md) reach them, and the Chromium browser-mode tests in the `ci / test` job (install Playwright's Chromium in `.github/workflows/ci.yml`).
 - **Out:** The rest of CI and the community files, done in [repo/T-004](./T-004-ci-and-community-files.md); any library code. Tests through the public entries wait for [repo/T-008](./T-008-declare-library-ready.md) ([D-008](../../product.md#d-008)).
