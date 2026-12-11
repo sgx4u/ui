@@ -1,0 +1,34 @@
+{
+    "name": "@repo/tsdown-config",
+    "version": "0.0.0",
+    "private": true,
+    "description": "tsdown preset for dual ESM and CommonJS libraries in the @sgx4u/ui workspace.",
+    "type": "module",
+    "exports": {
+        ".": {
+            "@sgx4u/source": "./src/index.ts",
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            }
+        }
+    },
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint . --max-warnings 0",
+        "test": "node --test src/define-library-config/define-library-config.test.ts"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "eslint": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:"
+    },
+    "peerDependencies": {
+        "tsdown": "catalog:"
+    }
+}

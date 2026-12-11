@@ -25,6 +25,9 @@ catalog:
     pkg-pr-new: ^0.0.95
     prettier: 3.10.2
     sherif: ^1.13.0
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    tsdown: ^0.23.10
     turbo: ^2.11.14
     typescript: 7.0.2
 
