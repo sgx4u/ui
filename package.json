@@ -28,7 +28,6 @@
         "@repo/prettier-config": "workspace:*",
         "@types/node": "catalog:",
         "eslint": "catalog:",
-        "globals": "catalog:",
         "lefthook": "catalog:",
         "lint-staged": "catalog:",
         "pkg-pr-new": "catalog:",

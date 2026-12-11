@@ -1,27 +1,7 @@
-import { config as baseConfig } from "@repo/eslint-config/base";
-import globals from "globals";
+import { defineRootConfig } from "@repo/eslint-config";
 
-// Root lint covers the repository scripts and root config files. Apps and
-// packages lint themselves through `turbo run lint`, so they are ignored here
-// and each file is linted once.
 export default [
-    {
-        ignores: ["apps/**", "packages/**"],
-    },
-    ...baseConfig,
-    {
-        languageOptions: {
-            globals: globals.node,
-        },
-        rules: {
-            // Same as the toolkit preset: a leading underscore marks a
-            // parameter a callback signature requires but the body ignores.
-            "no-unused-vars": [
-                "error",
-                { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-            ],
-        },
-    },
+    ...defineRootConfig(),
     {
         files: [
             "scripts/publish-packages.mjs",

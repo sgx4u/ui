@@ -88,6 +88,7 @@ Newest last.
 - 2026-12-11 · Moved the presets to `packages/config/`, added `@repo/prettier-config`, moved every third-party version into the pnpm catalog, and renamed `check-types` to `typecheck`.
 - 2026-12-11 · Formatted the repository with the toolkit's Prettier settings (the docs were already in that format), wrote the community files, and recorded D-009.
 - 2026-12-11 · Swept the repository: no secrets, and the one private repository link, in `docs/README.md`, removed. All local checks pass.
+- 2026-12-11 · The Owner removed the starter's apps, `packages/ui` and its presets (answering repo Q-001), and asked for presets made for this library on the toolkit's model. Built `@repo/eslint-config`, `@repo/prettier-config` and `@repo/tsconfig` in `packages/config/`, each with its own README and `node:test` tests. All local checks pass on Node 22.
 
 <br />
 
@@ -95,13 +96,17 @@ Newest last.
 
 - **Out of order.** This task was done before repo/T-002 and repo/T-003 on the Owner's word, so `depends_on` is now repo/T-001. The generated **Next up** list and task tables are stale until repo/T-007 adds `pnpm codemap`; the task files are the truth.
 - **Copied by hand from the toolkit** (its config packages are private, so repo/T-006 can only swap them if the toolkit publishes them):
-    - `packages/config/prettier-config/index.js` — the whole `@sgx4u/prettier-config` object.
+    - `packages/config/prettier-config/` — the whole `@sgx4u/prettier-config` object and its tests.
+    - `packages/config/eslint-config/` — the toolkit preset's shape (`definePackageConfig`, `defineRootConfig`, the `import()` and `require()` bans, the deep-import ban, the `_` rule, Turborepo env check, Prettier compatibility). Changed: `layer` (`core`, `react`, `node`) replaces `runtime`; `core` also bans React, React DOM, Next.js and `@sgx4u/ui-react`; `react` adds the React Hooks rules; Babel's parser replaces `typescript-eslint`, which cannot run on TypeScript 7, so there is no `rootDir` option, and `no-undef` and `no-unused-vars` are off for TypeScript files.
+    - `packages/config/tsconfig/` — the toolkit's `base.json` and `library.json`, plus `noUnusedLocals` and `noUnusedParameters` (so `tsc` reports what lint cannot), `browser.json` and `react.json` in place of `edge.json`. Its tests run `tsc` on probe projects, because TypeScript 7 has no compiler API.
+    - The toolkit's tsdown and Vitest presets are not copied: they arrive with the packages in repo/T-002 and the runners in repo/T-003.
     - `.editorconfig`, `.gitattributes`, `.npmrc`, `.nvmrc`, `commitlint.config.js`, `lefthook.yml`, `.vscode/` — verbatim.
     - `.changeset/config.json` and `.changeset/README.md` — repository name changed.
     - `scripts/` — every script and test except the toolkit's generator test; the repository name, a `.next` skip in `check-links.mjs`, and the JSON-only preset name `typescript-config` in one test changed, and a test that guards a scope only the toolkit ever had was removed.
-    - Root `eslint.config.js` — the toolkit's `_` unused-argument rule and the release-script env allow list, on top of the starter's base preset.
+    - Root `eslint.config.js` — `defineRootConfig()` and the toolkit's release-script env allow list.
     - `pnpm-workspace.yaml` install settings (`engineStrict`, peers, workspace linking, `allowBuilds`) and `turbo.json` (`stream` UI, signed remote cache, `CI` pass-through, `check:package`).
 - **Workflows that need the Owner on GitHub:** `release.yml` needs the `release` environment, the `RELEASE_APP_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret; the Turborepo remote cache needs `TURBO_TOKEN`, `TURBO_TEAM` and `TURBO_REMOTE_CACHE_SIGNATURE_KEY`, and is simply off without them. Required checks need a ruleset, which a public repository can have.
 - **Prettier** moved from 3.9.6 to 3.10.2 to match the toolkit; the docs came out unchanged.
 - **Node:** at the Owner's request the workspace accepts Node 22, with the toolkit's range `^22.22.1 || ^24.11.0 || >=26`; `.nvmrc` stays on 24. CI's `test-node-22` job installs, tests and builds on Node 22. The Node range the published packages declare is still decided with the packages in repo/T-002.
+- **Catalog:** the deleted apps' entries (`next`, `react`, `react-dom`, their types, `@next/eslint-plugin-next`, `eslint-plugin-only-warn`) and `@babel/preset-typescript` (the Babel 8 ESLint parser ignores presets) are gone; repo/T-002 adds React back with the React layer.
 - **pnpm** moved from 11.25.0 to 12.28.0 at the Owner's request, to match their global pnpm. The toolkit is still on 11.25.0.

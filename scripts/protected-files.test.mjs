@@ -45,7 +45,7 @@ const protectedPaths = [
     "LICENSE",
     "SECURITY.md",
     "packages/config/eslint-config/index.js",
-    "packages/config/typescript-config/base.json",
+    "packages/config/tsconfig/base.json",
     "packages/config/prettier-config/index.js",
     "packages/array/package.json",
     "packages/array/tsconfig.json",
