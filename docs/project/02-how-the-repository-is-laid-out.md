@@ -16,7 +16,7 @@
 The repository is a pnpm workspace run by Turborepo. It began as a starter whose apps and example package are now removed. It needs Node 22.22.1 or newer; Node 24 is the version for development. Its default branch is `develop`, and all changes arrive through pull requests.
 
 ```text
-packages/ui-core          @sgx4u/ui, the framework-free core, with an empty public entry
+packages/ui-core          @sgx4u/ui, the framework-free core, compiling Tokens to CSS
 packages/ui-react         @sgx4u/ui-react, the React layer, with an empty public entry
 packages/config           shared lint, format, TypeScript, tsdown and Vitest settings
 scripts/                  the checks and the release scripts, copied from the toolkit
@@ -24,7 +24,7 @@ scripts/                  the checks and the release scripts, copied from the to
 docs/                     these docs
 ```
 
-The two library packages build, and Vitest runs one Node test and one Chromium test in each. `@sgx4u/ui` also fails its boundary check when source imports React or touches the DOM while a module is loading. They do not contain Tokens, Behaviors or Components yet, so `pnpm check` still mostly exercises the presets, the scripts, these package shells and the runners. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. Tokens, Behaviors and Components arrive with later tasks.
+The two library packages build, and Vitest runs in Node and in Chromium. `@sgx4u/ui` compiles Tokens, and it fails its boundary check when source imports React or touches the DOM while a module is loading. Behaviors and Components are not written yet. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches.
 
 <br />
 

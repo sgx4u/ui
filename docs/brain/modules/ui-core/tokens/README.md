@@ -3,7 +3,7 @@ id: ui-core/tokens
 type: module
 code: [packages/ui-core/src/tokens/]
 graph: [dir:packages/ui-core/src/tokens]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -33,7 +33,9 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/tokens/    planned; the compiler and the default Token file
+packages/ui-core/src/tokens/compile-tokens.ts           compileTokens and TokenCompileError
+packages/ui-core/src/tokens/compile-tokens.node.test.ts
+packages/ui-core/src/tokens/default.tokens.json         the default light and dark Token file
 ```
 
 <br />
@@ -41,7 +43,7 @@ packages/ui-core/src/tokens/    planned; the compiler and the default Token file
 <h2 id="rules">📏 Rules</h2>
 
 - Token files are DTCG Design Tokens Format Module 2025.10 JSON, with a light and a dark Theme.
-- The default Token file takes its colour ramps, radii and fonts from the earlier SGX4U UI library, as reference values only. None of that library's code is reused as is.
+- The default Token file takes its colour roles, tone ramps, radius, and fonts from [`packages/ui-core/styles/globals.css`](../../../../../packages/ui-core/styles/globals.css). Those numbers are starting values. The compiler does not import that stylesheet.
 - Every foreground and background pair declared in the Token file must pass WCAG 2.2 AA. The check uses `@sgx4u/contrast`, which is not installed and not replaced by a stand-in until the toolkit is published ([D-007](../../../product.md#d-007)).
 - Invariants that apply here: I-10 · I-11 → [product](../../../product.md#invariants).
 
@@ -91,5 +93,5 @@ Decisions only this module is affected by. A repo-wide decision goes in [`produc
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [Tokens](../../../../project/ui-core/01-tokens.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph
