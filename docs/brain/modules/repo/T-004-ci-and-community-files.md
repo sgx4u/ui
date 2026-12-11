@@ -9,7 +9,7 @@ links:
     - brain/product.md
 graph: []
 branch: task/repo-T-004
-pr: null
+pr: https://github.com/sgx4u/ui/pull/11
 created: 2026-12-06
 updated: 2026-12-11
 ---
@@ -63,7 +63,7 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] A pull request runs every check in CI and they pass. Proven by this task's own pull request.
+- [✔] A pull request runs every check in CI and they pass. Proven by this task's own pull request, [#11](https://github.com/sgx4u/ui/pull/11).
 - [✔] Every check passes locally: `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check`.
 - [✔] Changesets is configured and its per-PR check is off.
 - [✔] No file contains a secret, a private repository link, or a personal or business detail.
