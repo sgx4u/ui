@@ -54,13 +54,11 @@ The full list is under Invariants in [docs/brain/product.md](./docs/brain/produc
 
 Pull requests into `develop`, `beta`, `production`, and `release/**` run [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
-| Check                 | What it runs                                                                                                                                       |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci / lint`           | Affected package lint, root ESLint, Prettier, `turbo boundaries`, sherif, and `scripts/check-links.mjs`.                                           |
-| `ci / typecheck`      | Affected package typecheck.                                                                                                                        |
-| `ci / test`           | `pnpm test`.                                                                                                                                       |
-| `ci / build`          | Affected `turbo run build`.                                                                                                                        |
-| `ci / package-checks` | Affected `check:package` (the task depends on `build`) and `scripts/check-pack.mjs`. The changeset check is paused until the first public release. |
+| Check                           | What it runs                                                                                                                                                    |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci / lint-and-typecheck`       | Affected package lint, then `pnpm lint:repo` (root ESLint, Prettier, `turbo boundaries`, sherif, `scripts/check-links.mjs`), then affected package typecheck.   |
+| `ci / test`                     | `pnpm test`.                                                                                                                                                    |
+| `ci / build-and-check-packages` | Affected `check:package` (the task depends on `build`) and `scripts/check-pack.mjs`. The pull request changeset check is paused until the first public release. |
 
 `scripts/check-links.mjs` requires every `link:` and `file:` dependency to resolve inside this repository. Keep package names and imports on the public `@sgx4u` scope.
 
@@ -76,7 +74,7 @@ Pull requests into `develop` and `production` also run [`protected-files`](./.gi
 
 The full list, with the exempt authors, is in [`.github/protected-files.txt`](./.github/protected-files.txt). If your change needs one of these files, say why in the pull request description.
 
-Optional checks: `ci / dependency-review`, `ci / pkg-pr-new`, `security / analyze`, `security / secrets`. The `security` workflow is CodeQL and gitleaks, including a weekly run.
+Optional checks: `ci / test-node-22`, `ci / review-dependencies`, `ci / preview-packages`, `security / codeql`, `security / secrets-scan`. The `security` workflow is CodeQL and gitleaks, including a weekly run.
 
 ## Dependencies
 
