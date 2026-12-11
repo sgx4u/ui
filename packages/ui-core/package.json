@@ -36,14 +36,25 @@
         "dev": "tsdown --watch",
         "typecheck": "tsc --noEmit",
         "lint": "eslint . --max-warnings 0",
-        "test": "pnpm run build && node --test exports.test.mjs"
+        "test": "pnpm run build && node scripts/check-module-boundary.mjs && vitest run --coverage && node --test exports.test.mjs scripts/check-module-boundary.test.mjs",
+        "check:package": "publint && attw --pack . --profile node16 && size-limit --config ./size-limit.config.js"
     },
     "devDependencies": {
+        "@arethetypeswrong/cli": "catalog:",
+        "@babel/parser": "catalog:",
         "@repo/eslint-config": "workspace:*",
         "@repo/tsconfig": "workspace:*",
         "@repo/tsdown-config": "workspace:*",
+        "@repo/vitest-config": "workspace:*",
+        "@size-limit/preset-small-lib": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
         "eslint": "catalog:",
+        "playwright": "catalog:",
+        "publint": "catalog:",
+        "size-limit": "catalog:",
         "tsdown": "catalog:",
-        "typescript": "catalog:"
+        "typescript": "catalog:",
+        "vitest": "catalog:"
     }
 }

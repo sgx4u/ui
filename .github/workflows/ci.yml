@@ -95,6 +95,9 @@ jobs:
                   TURBO_TEAM_INPUT: ${{ vars.TURBO_TEAM }}
                   TURBO_SIGNATURE_INPUT: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
 
+            - name: Install Chromium for browser-mode tests
+              run: pnpm --filter @sgx4u/ui exec playwright install --with-deps chromium
+
             - name: Test packages and repository guards
               run: pnpm test
 
@@ -120,6 +123,9 @@ jobs:
                   TURBO_TOKEN_INPUT: ${{ secrets.TURBO_TOKEN }}
                   TURBO_TEAM_INPUT: ${{ vars.TURBO_TEAM }}
                   TURBO_SIGNATURE_INPUT: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+
+            - name: Install Chromium for browser-mode tests
+              run: pnpm --filter @sgx4u/ui exec playwright install --with-deps chromium
 
             - name: Test on Node.js 22
               run: pnpm test

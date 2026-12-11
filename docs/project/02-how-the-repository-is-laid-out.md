@@ -18,13 +18,13 @@ The repository is a pnpm workspace run by Turborepo. It began as a starter whose
 ```text
 packages/ui-core          @sgx4u/ui, the framework-free core, with an empty public entry
 packages/ui-react         @sgx4u/ui-react, the React layer, with an empty public entry
-packages/config           shared lint, format, TypeScript and tsdown settings
+packages/config           shared lint, format, TypeScript, tsdown and Vitest settings
 scripts/                  the checks and the release scripts, copied from the toolkit
 .github/                  CI, security scans, the release workflow and the issue templates
 docs/                     these docs
 ```
 
-The two library packages build, and their tests check that the exports resolve. They do not contain Tokens, Behaviors or Components yet, so `pnpm check` still mostly exercises the presets, the scripts and these package shells. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. Vitest, the import-boundary check and the library behavior arrive with the next tasks.
+The two library packages build, and Vitest runs one Node test and one Chromium test in each. `@sgx4u/ui` also fails its boundary check when source imports React or touches the DOM while a module is loading. They do not contain Tokens, Behaviors or Components yet, so `pnpm check` still mostly exercises the presets, the scripts, these package shells and the runners. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. Tokens, Behaviors and Components arrive with later tasks.
 
 <br />
 

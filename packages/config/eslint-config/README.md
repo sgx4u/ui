@@ -58,6 +58,8 @@ Every layer rejects a deep import into `src/` or `dist/`. Import `@sgx4u` packag
 
 The bans cover a static `import` or `export`, `import()`, and `require()`. A dynamic specifier is checked when it is a string or a template literal with no `${}`. One built at run time cannot be checked. Which packages may depend on each other is checked separately by `turbo boundaries`.
 
+Every layer also rejects a TypeScript `interface`. A `type` alias is the form the repository uses. Babel can see the declaration, so this does not need `typescript-eslint`.
+
 The library layers get browser globals because the core uses the DOM when a function runs. Lint cannot tell that apart from module load, so I-9 (no DOM work at module load) is left to tests.
 
 ## TypeScript

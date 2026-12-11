@@ -177,7 +177,7 @@ test("TypeScript parses, including a type assertion in a .ts file", async () => 
         [
             'import type { Shape } from "./shape";',
             "type Box<Value> = { value: Value };",
-            "interface Size { width: number }",
+            "type Size = { width: number };",
             "export enum Side { Start, End }",
             "export function wrap<Value>(value: Value, shape: Shape, size: Size): Box<Value> {",
             "    const cast = <Shape>shape;",
@@ -298,6 +298,27 @@ test("an unknown layer throws instead of using the node rules", () => {
         () => definePackageConfig(),
         /Received undefined\./,
     );
+});
+
+test("a TypeScript interface is rejected and a type alias is allowed", async () => {
+    for (const layer of /** @type {LayerType[]} */ ([
+        "core",
+        "react",
+        "node",
+    ])) {
+        const messages = await lintMessages(
+            layer,
+            "export interface Probe { name: string }\n",
+        );
+        assert.equal(messages.length, 1, `${layer} should reject an interface`);
+        assert.match(messages[0]?.message ?? "", /type alias/);
+    }
+
+    const allowed = await lintMessages(
+        "core",
+        "export type Probe = { name: string };\n",
+    );
+    assert.equal(allowed.length, 0);
 });
 
 test("the root config ignores workspaces and a package config does not", () => {
