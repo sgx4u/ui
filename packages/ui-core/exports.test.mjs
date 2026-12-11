@@ -43,6 +43,9 @@ test("built exports resolve types and code", async () => {
     assert.deepEqual(Object.keys(imported).sort(), [
         "TokenCompileError",
         "compileTokens",
+        "createChangePipeline",
+        "defineBehavior",
+        "press",
     ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui");

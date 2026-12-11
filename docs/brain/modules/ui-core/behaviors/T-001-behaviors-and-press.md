@@ -2,16 +2,16 @@
 id: ui-core/behaviors/T-001
 title: defineBehavior, the change pipeline and Press
 type: task
-status: todo
+status: done
 depends_on: [repo/T-003]
 links:
     - brain/modules/ui-core/behaviors/README.md
     - brain/product.md
 graph: []
-branch: null
-pr: null
+branch: task/ui-core-behaviors-T-001
+pr: https://github.com/sgx4u/ui/pull/19
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -22,7 +22,7 @@ updated: 2026-12-10
 <p align="center">
     <img src="https://img.shields.io/badge/T--001-0d9488?style=for-the-badge&labelColor=353535" alt="T-001" />
     <img src="https://img.shields.io/badge/UI--CORE_BEHAVIORS-db2777?style=for-the-badge&labelColor=353535" alt="Module ui-core/behaviors" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -59,18 +59,18 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] `defineBehavior` returns attributes and listeners, and does no work at import.
-- [ ] Every Change carries its Origin, and a callback can cancel it; a cancelled Change leaves state unchanged and records the Origin.
-- [ ] Press activates exactly once for click, touch, Enter and Space, on a native button and on a non-button element (Chromium browser mode, plain elements).
-- [ ] Disabled, focusable-when-disabled and pending behave as described, with the busy announcement; pending blocks a second press.
-- [ ] The full checks pass.
+- [✔] `defineBehavior` returns attributes and listeners, and does no work at import. The Node tests call it after import and, with no document, get attributes and empty listeners.
+- [✔] Every Change carries its Origin, and a callback can cancel it; a cancelled Change leaves state unchanged and records the Origin. `change-pipeline.node.test.ts` covers a normal Change, an identical value, and a cancelled Change.
+- [✔] Press activates exactly once for click, touch, Enter and Space, on a native button and on a non-button element (Chromium browser mode, plain elements). `press.browser.test.ts` dispatches those events on a `button` and a `div`.
+- [✔] Disabled, focusable-when-disabled and pending behave as described, with the busy announcement; pending blocks a second press. The browser test checks a focusable disabled Part, a second press while a Promise is pending, and the polite live text after one second.
+- [✔] The full checks pass. `pnpm check` passed on 2026-12-12.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] Glossary: Behavior, Press, Change, Origin
-- [ ] Module README: Code
+- [✔] Glossary: Behavior, Press, Change, and Origin already say what this task uses. No change.
+- [✔] Module README: Code now names `change-pipeline.ts`, `define-behavior.ts`, and `press.ts`.
 
 <br />
 
@@ -78,4 +78,15 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-12 · Started on `task/ui-core-behaviors-T-001`. `defineBehavior`, the change pipeline, and Press are the work of this branch.
+- 2026-12-12 · Press activates once per click, touch, Enter, and Space. A cancelled Change keeps its Origin and does not change state. `pnpm check` passed. The built entry is 2.83 kB brotli, inside the 3 kB limit.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **Public entry.** `src/index.ts` exports `createChangePipeline`, `defineBehavior`, `press`, and their types, beside `compileTokens`. That is outside this task's file list, and so are `exports.test.mjs`, the package description, and `packages/ui-core/README.md`. The docs that still said Behaviors were unwritten now name Press.
+- **Server rendering.** With no `document`, `defineBehavior` returns attributes and an empty listener map. The caller attaches listeners in the browser.
+- **Busy text.** The polite announcement is the `busyAnnouncement` string the caller passes. There is no built-in phrase.
+- **A thrown handler.** Press settles `pending` and does not rethrow from the DOM listener. A browser does not reliably return that exception from `dispatchEvent`.
+- **Generated blocks.** `pnpm codemap` does not exist yet ([repo/T-007](../../repo/T-007-adopt-codemap.md)). The **Next up** list and the task tables were left as they are.

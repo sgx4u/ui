@@ -145,7 +145,7 @@ What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps 
 <h2 id="repository">📁 Repository</h2>
 
 ```text
-packages/ui-core     @sgx4u/ui, the framework-free core (compileTokens)
+packages/ui-core     @sgx4u/ui, the framework-free core (compileTokens, press)
 packages/ui-react    @sgx4u/ui-react, the React layer (empty public entry)
 packages/config      private tooling presets: ESLint, Prettier, TypeScript, tsdown
 scripts              checks and publish scripts, with node:test tests

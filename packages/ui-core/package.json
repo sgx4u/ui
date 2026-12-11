@@ -2,7 +2,7 @@
     "name": "@sgx4u/ui",
     "version": "0.0.0",
     "private": true,
-    "description": "Framework-free core of the SGX4U UI library. compileTokens turns a DTCG Token file into CSS for a light and a dark Theme.",
+    "description": "Framework-free core of the SGX4U UI library. compileTokens turns a DTCG Token file into CSS. defineBehavior and press bind interaction to a Part.",
     "license": "MIT",
     "author": "Subhajit Ghosh",
     "type": "module",

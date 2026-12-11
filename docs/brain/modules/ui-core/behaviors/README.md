@@ -3,7 +3,7 @@ id: ui-core/behaviors
 type: module
 code: [packages/ui-core/src/behaviors/]
 graph: [dir:packages/ui-core/src/behaviors]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -34,12 +34,12 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/behaviors/    planned
-├── define-behavior   defineBehavior            behaviors/T-001
-├── pipeline          the change pipeline       behaviors/T-001
-├── press             Press                     behaviors/T-001
-├── dismiss           Dismiss, the layer stack  behaviors/T-002
-└── focus-trap        Focus trap                behaviors/T-002
+packages/ui-core/src/behaviors/
+├── change-pipeline.ts   createChangePipeline          behaviors/T-001
+├── define-behavior.ts   defineBehavior                behaviors/T-001
+├── press.ts             Press                         behaviors/T-001
+├── dismiss              Dismiss, the layer stack      behaviors/T-002
+└── focus-trap           Focus trap                    behaviors/T-002
 ```
 
 <br />
@@ -74,5 +74,5 @@ packages/ui-core/src/behaviors/    planned
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [Behaviors](../../../../project/ui-core/02-behaviors.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph
