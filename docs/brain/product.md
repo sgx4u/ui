@@ -57,7 +57,7 @@ planned     tsdown builds · Vitest in Node and Chromium · Tailwind CSS 4 · DT
 packages    @sgx4u/ui (packages/ui-core, framework-free) · @sgx4u/ui-react (packages/ui-react, React layer)   → planned, repo/T-002
 modules     repo (eval) · ui-core (tokens · behaviors · definitions · page · agent) · ui-react (export)   → README.md#modules
 branches    develop (default, PR only) · beta · production · release/** (README Releases) · work on task/<module path with - for />-T-nnn
-commands    pnpm install · dev · build · lint · typecheck · test · check · format:check; codemap from repo/T-007
+commands    pnpm install · dev · build · lint · typecheck · test · check · format; codemap from repo/T-007
 status      public under MIT, nothing published yet; the old public @sgx4u/ui 1.1.1 on npm is to be deleted by the Owner first
 ```
 

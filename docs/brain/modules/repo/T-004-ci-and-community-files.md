@@ -37,7 +37,7 @@ Goals 1 and 4 of the [repo module](./README.md), widened by [D-009](../../produc
 <h2 id="scope">📦 Scope</h2>
 
 - **In:**
-    - GitHub Actions copied from the toolkit and adapted: `ci.yml` (lint, typecheck, test, build, package-checks, dependency-review, pkg-pr-new), `security.yml` (CodeQL and gitleaks), `release.yml` (beta snapshots, Version Packages on `production`, `previous` on `release/**`), `protected-files.yml`, and the shared setup action.
+    - GitHub Actions copied from the toolkit and adapted: `ci.yml` (lint, typecheck, test, build, package-checks, dependency-review, pkg-pr-new at the time; now lint-and-typecheck, test, build-and-check-packages, review-dependencies, preview-packages), `security.yml` (CodeQL and gitleaks), `release.yml` (beta snapshots, Version Packages on `production`, `previous` on `release/**`), `protected-files.yml`, and the shared setup action.
     - Changesets configured with the toolkit's changelog format and scripts, with the per-pull-request changeset check switched off while nothing publishes.
     - README, CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, LICENSE (MIT), CHANGELOG, CODEOWNERS, FUNDING, Dependabot, issue templates and a pull request template.
     - The toolkit's formatting and commit hygiene, pulled forward from [repo/T-003](./T-003-checks-and-boundary.md): Prettier, EditorConfig, `.gitattributes`, commitlint, Lefthook, lint-staged and sherif, and the root scripts `typecheck`, `test`, `check` and `format:check`.

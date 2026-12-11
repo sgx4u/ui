@@ -65,7 +65,7 @@ When the Owner says "do the next task", "continue", "pick up the next ticket" or
 6. **Build** exactly the task's scope and files. Write the tests first where you can. Anything outside scope becomes a new `todo` task file in the right module (the next free number), not extra code. A task that turns out bigger than one session is split into tasks of its own.
 7. **Prove it.** Tick each acceptance box only when a test or check proves it, as `- [✔]` (U+2714), never `- [x]`. Add a progress line per meaningful step.
 8. **Update the docs** listed in the next sections.
-9. **Check.** The full checks must pass (see [Commands](#commands)); `pnpm format:check` covers the docs. Read every link and id you touched. From [repo/T-007](./docs/brain/modules/repo/T-007-adopt-codemap.md) on, `pnpm codemap` also runs the notes and docs checks.
+9. **Check.** The full checks must pass (see [Commands](#commands)); `pnpm lint` covers the docs. Read every link and id you touched. From [repo/T-007](./docs/brain/modules/repo/T-007-adopt-codemap.md) on, `pnpm codemap` also runs the notes and docs checks.
 10. **Hand back.** Before you open the pull request, set `status: done` and tick every proven acceptance box, fill `pr`, update the module README if its goal, rules or decisions changed, refresh the generated blocks with `pnpm codemap` (from repo/T-007 on; before then leave them and say so in the pull request), and push. Then open a ready-for-review pull request, so the task is `done` on `develop` exactly when it merges. Then stop and report: the task id, the PR link, and whether checks passed.
 
 Work one task per session unless the Owner asks for more.
@@ -146,7 +146,7 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 
 **Docs standard**
 
-- Docs follow [`docs/GUIDE.md`](docs/GUIDE.md). Every file is formatted with Prettier at width 80, double quotes, trailing commas and tab width 4, from `@repo/prettier-config` (the toolkit's `@sgx4u/prettier-config` values, copied by hand). `pnpm format` writes it and `pnpm format:check` checks it. `docs/` has no Prettier or EditorConfig file of its own.
+- Docs follow [`docs/GUIDE.md`](docs/GUIDE.md). Every file is formatted with Prettier at width 80, double quotes, trailing commas and tab width 4, from `@repo/prettier-config` (the toolkit's `@sgx4u/prettier-config` values, copied by hand). `pnpm format` writes it and `pnpm lint` checks it. `docs/` has no Prettier or EditorConfig file of its own.
 - A monorepo keeps one root `docs/`. Repo-wide parts (README home, Guide, glossary, `brain/README.md`, `brain/product.md`, `graph/`) live at the root of `docs/`; each package is a top-level module under `docs/brain/modules/<pkg>/` with its own sub-modules, tasks and decisions, and its manual in `docs/project/<pkg>/`. Ids are scoped to the module path, such as `ui-core/tokens/T-001`. The workspace itself is the module `repo`.
 - Decisions are `proposed` until the Owner accepts them, except those already agreed, which are written `accepted` with a quote. Start no task before the Owner has accepted the decisions it relies on, as under [Start here](#start-here).
 - A **waiting task** (its title says "waits for …" and its file opens with a warning) is never started on "do the next task". It starts only when the Owner says its condition is met.
@@ -170,19 +170,19 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 
 Run from the repository root. They work in PowerShell, cmd and bash.
 
-| Command                                               | Use                                                                                         |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `pnpm install`                                        | Install dependencies and the Lefthook commit hooks                                          |
-| `pnpm dev`                                            | Run each package's watch task (Turborepo `dev`)                                             |
-| `pnpm build`                                          | Build everything                                                                            |
-| `pnpm lint`                                           | Lint every workspace, then the root scripts                                                 |
-| `pnpm typecheck`                                      | Type-check every workspace                                                                  |
-| `pnpm test`                                           | Package tests, then the `node:test` tests of `scripts/`                                     |
-| `pnpm check`                                          | `turbo boundaries`, sherif, the link check, typecheck, `check:package` and the pack review  |
-| `pnpm format`, `pnpm format:check`                    | Write or check the Prettier format of every file, docs included                             |
-| `pnpm codemap`, `pnpm codemap:ci` _(from repo/T-007)_ | Local, writes: refreshes generated blocks and runs the notes and docs checks; CI, read-only |
+| Command                                               | Use                                                                                                               |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                                        | Install dependencies and the Lefthook commit hooks                                                                |
+| `pnpm dev`                                            | Run each package's watch task (Turborepo `dev`)                                                                   |
+| `pnpm build`                                          | Build everything                                                                                                  |
+| `pnpm lint`                                           | Package lint tasks, then `pnpm lint:repo` (root ESLint, Prettier over every file, boundaries, sherif, link check) |
+| `pnpm typecheck`                                      | Type-check every workspace                                                                                        |
+| `pnpm test`                                           | Package tests, then the `node:test` tests of `scripts/`                                                           |
+| `pnpm check`                                          | Everything CI runs: lint, typecheck, test, then `check:package` (publint, attw, size limits) and the pack check   |
+| `pnpm format`                                         | Write the Prettier format of every file, docs included; `pnpm lint` checks it                                     |
+| `pnpm codemap`, `pnpm codemap:ci` _(from repo/T-007)_ | Local, writes: refreshes generated blocks and runs the notes and docs checks; CI, read-only                       |
 
-**The full checks** are `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check`, plus `pnpm codemap` from repo/T-007. CI runs the same on every pull request. A task's acceptance line "the full checks pass" means all that exist when it is worked.
+**The full checks** are `pnpm check`, which chains lint, typecheck, test and the package checks. CI runs the same on every pull request. A task's acceptance line "the full checks pass" means `pnpm check` passes.
 
 <br />
 

@@ -81,7 +81,7 @@ glossary                the words every file above uses
 
 <h2 id="checks">🧪 Checks</h2>
 
-No docs tooling is installed here yet. The docs checks are built by the codemap tool in the toolkit and wired in by [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). Until then the check is Prettier (`pnpm format:check`, which covers the docs) and a careful read of every link and id you touch. Once codemap is adopted, its docs check fails when:
+No docs tooling is installed here yet. The docs checks are built by the codemap tool in the toolkit and wired in by [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). Until then the check is Prettier (`pnpm lint`, which covers the docs) and a careful read of every link and id you touch. Once codemap is adopted, its docs check fails when:
 
 - a task or module has missing or invalid frontmatter, or a status outside the lists in the [Guide](./GUIDE.md);
 - two files share an `id`, or a task's `id` does not match its module path and file name;

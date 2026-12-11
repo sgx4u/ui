@@ -92,22 +92,18 @@ Install Node 22.22.1 or newer (Node 24 is in `.nvmrc`) and pnpm 12.28.0 (the `pa
 
 ```sh
 pnpm install
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
 pnpm check
 ```
 
-| Command             | What it runs                                                                                                                                              |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`          | `turbo run dev`: each package's watch task, once packages exist.                                                                                          |
-| `pnpm lint`         | Package and app lint tasks, then root ESLint on the repository scripts. The root config ignores `apps/**` and `packages/**`, so each file is linted once. |
-| `pnpm typecheck`    | `turbo run typecheck`.                                                                                                                                    |
-| `pnpm test`         | Package tests, then `node --test` on `scripts/*.test.mjs`.                                                                                                |
-| `pnpm build`        | `turbo run build`.                                                                                                                                        |
-| `pnpm check`        | `turbo boundaries`, sherif, `scripts/check-links.mjs`, `turbo run typecheck`, `turbo run check:package`, and `scripts/check-pack.mjs`.                    |
-| `pnpm format:check` | Prettier. `pnpm format` writes the same format.                                                                                                           |
+| Command          | What it runs                                                                                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`       | `turbo run dev`: each package's watch task, once packages exist.                                                                                                                                                  |
+| `pnpm lint`      | Package lint tasks, then `pnpm lint:repo`: root ESLint, Prettier, `turbo boundaries`, sherif and `scripts/check-links.mjs`. The root ESLint config ignores `packages/**`, `apps/**`, so each file is linted once. |
+| `pnpm typecheck` | `turbo run typecheck`.                                                                                                                                                                                            |
+| `pnpm test`      | Package tests, then `node --test` on `scripts/*.test.mjs`.                                                                                                                                                        |
+| `pnpm build`     | `turbo run build`.                                                                                                                                                                                                |
+| `pnpm check`     | Everything CI runs: `pnpm lint`, `pnpm typecheck`, `pnpm test`, then `turbo run check:package` (publint, attw, size limits) and `scripts/check-pack.mjs`.                                                         |
+| `pnpm format`    | Prettier write. `pnpm lint` runs the Prettier check.                                                                                                                                                              |
 
 Changesets start with the first public release. Until then, pull requests do not add a release note. The format is in [.changeset/README.md](./.changeset/README.md).
 
@@ -142,7 +138,7 @@ git merge origin/develop
 
 Open a pull request into `beta` and merge it with a merge commit. A squash would drop `develop` from the ancestry of `beta`, and the next sync would replay the same commits. Feature pull requests are still squash-merged.
 
-What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps its own changelog beside it. Security fixes are in [SECURITY.md](./SECURITY.md). Pull requests run the `pkg-pr-new` job, which publishes preview tarballs of the public packages; those previews are separate from npm releases.
+What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps its own changelog beside it. Security fixes are in [SECURITY.md](./SECURITY.md). Pull requests run the `preview-packages` job, which publishes preview tarballs of the public packages; those previews are separate from npm releases.
 
 <br />
 
