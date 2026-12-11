@@ -2,14 +2,14 @@
 id: repo/T-003
 title: Test runners, lint, format, hooks and the import-boundary check
 type: task
-status: todo
+status: done
 depends_on: [repo/T-002]
 links:
     - brain/modules/repo/README.md
     - brain/product.md
 graph: []
 branch: task/repo-T-003
-pr: null
+pr: https://github.com/sgx4u/ui/pull/16
 created: 2026-12-06
 updated: 2026-12-12
 ---
@@ -22,7 +22,7 @@ updated: 2026-12-12
 <p align="center">
     <img src="https://img.shields.io/badge/T--003-0d9488?style=for-the-badge&labelColor=353535" alt="T-003" />
     <img src="https://img.shields.io/badge/REPO-ea580c?style=for-the-badge&labelColor=353535" alt="Module repo" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -68,7 +68,7 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 - [✔] Browser-mode tests run in Chromium locally. Each library's `src/runner.browser.test.ts` passed under Vitest's Playwright Chromium project.
 - [✔] A forbidden import from the core into React or the DOM fails the boundary check, and the check passes again after the import is removed. A temporary `@sgx4u/ui-react` dependency failed `turbo boundaries`, and a temporary `document.title` in `@sgx4u/ui` source failed `scripts/check-module-boundary.mjs`. Both were removed, and both checks passed again. The same cases stay in `scripts/check-module-boundary.test.mjs`.
 - [✔] Coverage thresholds exist for both packages and for no other place. Both library `vitest.config.ts` files set 100 for lines, branches, functions and statements. A search of the repository finds `thresholds` only there.
-- [ ] Browser-mode tests run in Chromium in CI. The `test` and `test-node-22` jobs install Playwright's Chromium before `pnpm test`. This box waits for this pull request's `ci / test` job.
+- [✔] Browser-mode tests run in Chromium in CI. The `test` and `test-node-22` jobs install Playwright's Chromium before `pnpm test`. Both jobs passed on [pull request 16](https://github.com/sgx4u/ui/pull/16).
 
 <br />
 
@@ -86,6 +86,7 @@ Newest last.
 - 2026-12-12 · Started on `task/repo-T-003`. Vitest, the package checks, and the core boundary check are the work of this branch.
 - 2026-12-12 · Each library runs one Node test and one Chromium test. Coverage thresholds are 100 on those two configs only. `pnpm check` passed.
 - 2026-12-12 · A temporary `@sgx4u/ui-react` dependency failed `turbo boundaries`, and a temporary `document.title` in core source failed the boundary script. Both were removed and the checks passed again.
+- 2026-12-12 · Pull request 16: `ci / test` and `ci / test-node-22` passed, so the Chromium install in CI is proven.
 
 <br />
 
