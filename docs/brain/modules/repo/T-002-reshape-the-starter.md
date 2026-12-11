@@ -11,13 +11,13 @@ graph: []
 branch: null
 pr: null
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 <div align="center">
 <h1 align="center">🏗️ Reshape the Starter into Two Packages 🏗️</h1>
 
-<h3 align="center">`@sgx4u/ui` and `@sgx4u/ui-react` exist next to the starter apps, build, and expose types-first exports, and the React-dependent starter package is gone.</h3>
+<h3 align="center">`@sgx4u/ui` and `@sgx4u/ui-react` exist, build, and expose types-first exports.</h3>
 
 <p align="center">
     <img src="https://img.shields.io/badge/T--002-0d9488?style=for-the-badge&labelColor=353535" alt="T-002" />
@@ -30,18 +30,17 @@ updated: 2026-12-10
 
 <h2 id="goal">🎯 Goal</h2>
 
-Goals 2 and 3 of the [repo module](./README.md). The starter package `@repo/ui` depends on React and is not the core, so it is replaced; the core must never depend on React.
+Goals 2 and 3 of the [repo module](./README.md). The Owner removed the starter's apps and its React-dependent `@repo/ui` on 2026-12-11, so the two packages start from an empty `packages/`; the core must never depend on React.
 
 <br />
 
 <h2 id="scope">📦 Scope</h2>
 
 - **In:**
-    - Create `packages/ui-core` (npm name `@sgx4u/ui`) and `packages/ui-react` (`@sgx4u/ui-react`), each with TypeScript `verbatimModuleSyntax`, a tsdown build, `"private": true`, `"license": "UNLICENSED"`, `"sideEffects": false`, and `exports` that list types first. React is a peer dependency of the React layer only.
-    - Remove or rename the starter `@repo/ui`, and rewire `apps/docs` and `apps/web` to the new packages so both apps still build ([repo Q-001](./README.md)).
-    - Set `"private": true` and `"license": "UNLICENSED"` wherever the starter says otherwise, and drop `publishConfig` from `packages/typescript-config`, which today declares MIT and a public publish.
-    - Keep or adapt `@repo/eslint-config` and `@repo/typescript-config`; list every setting copied by hand from the toolkit in the Handoff.
-    - Keep the starter's pnpm, Turborepo, TypeScript and Node versions, and the `minimumReleaseAgeExclude` lines in `pnpm-workspace.yaml`.
+    - Create `packages/ui-core` (npm name `@sgx4u/ui`) and `packages/ui-react` (`@sgx4u/ui-react`), each with TypeScript `verbatimModuleSyntax`, a tsdown build, `"private": true`, `"license": "MIT"`, `"sideEffects": false`, and `exports` that list types first. React is a peer dependency of the React layer only.
+    - Keep `"private": true` on every package until [repo/T-009](./T-009-prepare-first-publish.md) ([D-009](../../product.md#d-009)). [repo/T-004](./T-004-ci-and-community-files.md) already dropped `publishConfig` from the TypeScript preset.
+    - Use the presets in `packages/config/` that [repo/T-004](./T-004-ci-and-community-files.md) built: `definePackageConfig({ layer: "core" })` and `{ layer: "react" }` from `@repo/eslint-config`, and `@repo/tsconfig/library.json` with `browser.json` or `react.json`. Add the tsdown preset with the build. New third-party versions, React and tsdown among them, go in the pnpm catalog.
+    - Keep the Turborepo and TypeScript versions, and the `minimumReleaseAgeExclude` lines in `pnpm-workspace.yaml`.
 - **Out:** Runners, lint rules and the boundary check ([repo/T-003](./T-003-checks-and-boundary.md)); CI and community files ([repo/T-004](./T-004-ci-and-community-files.md)); any library code.
 
 <br />
@@ -53,8 +52,7 @@ Paths this task is expected to create or change (planned; the folders do not exi
 - `package.json`, `pnpm-workspace.yaml`, `turbo.json`
 - `packages/ui-core/` (from packages/ui)
 - `packages/ui-react/`
-- `packages/typescript-config/`
-- `apps/docs/` and apps/web/ (imports only)
+- `packages/config/` (a tsdown preset)
 - `README.md` (package names and commands)
 
 <br />
@@ -65,11 +63,10 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] One `pnpm install`, then `pnpm build`, `pnpm lint` and `pnpm check-types` pass.
+- [ ] One `pnpm install`, then `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
 - [ ] Both packages build, and their `exports` resolve types and code.
-- [ ] No package depends on `@repo/ui`, and `@sgx4u/ui` has no `react` or `react-dom` dependency or peer dependency.
-- [ ] Every `package.json` in the repository says `"private": true` and `"license": "UNLICENSED"` (the root may omit the license), and none has `publishConfig`.
-- [ ] Both Next.js apps still build.
+- [ ] `@sgx4u/ui` has no `react` or `react-dom` dependency or peer dependency.
+- [ ] Both packages say `"private": true` and `"license": "MIT"`, and none has `publishConfig`.
 
 <br />
 

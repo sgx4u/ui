@@ -51,7 +51,7 @@
 - **Public entry** — The one module a package exports from (`index.ts`). Tests that go only through it are the seam tests of the first milestone.
 - **Recipe** — The part of a Definition that maps Variants and state to class names that use Tokens. It decides how a Component looks and nothing else. Not: styles, theme, cva.
 - **Result report** — What applying a Batch returns: whether it applied, which Nodes and Props changed, any warnings, and the reason for a rejection. Not: receipt, response, log.
-- **Starter** — The Turborepo project the repository began as: two Next.js apps and the packages `@repo/ui`, `@repo/eslint-config` and `@repo/typescript-config`. [repo/T-002](./brain/modules/repo/T-002-reshape-the-starter.md) reshapes it.
+- **Starter** — The Turborepo project the repository began as: two Next.js apps and the packages `@repo/ui`, `@repo/eslint-config` and `@repo/typescript-config`. The Owner removed its apps and packages on 2026-12-11; the presets in `packages/config` were rebuilt for this library.
 - **Theme** — A set of Token values for one look, such as light or dark. Not: mode, skin, palette.
 - **Token** — A named design value, such as a colour, a radius or a space, stored in the DTCG format and turned into a CSS variable. Not: variable (for the design value), design constant.
 - **Toolkit** — The `@sgx4u` toolkit repository of small typed packages, including `@sgx4u/contrast`, `@sgx4u/tool-schema` and `@sgx4u/codemap`. Its packages are not installed here until it is published.
@@ -74,4 +74,4 @@
 - **Invariant** — a rule no change may break, listed in [`product.md`](./brain/product.md#invariants) with the decision or module that owns it.
 - **Public-safe** — safe to publish: free of secrets and of anything sensitive. Every doc must be, because docs are committed in public repos too. See [Public-safe docs](./GUIDE.md#public-safe-docs).
 - **Graph node** — one project, package, folder, file, function or component in the code graph (`docs/graph/`), named by a stable id such as `src/bookmarks/bookmarks.service.ts#BookmarksService.create`.
-- **Full checks** — `pnpm build`, `pnpm lint` and `pnpm check-types` today, plus `pnpm test` and `pnpm check` from [repo/T-003](./brain/modules/repo/T-003-checks-and-boundary.md) and `pnpm codemap` from [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). A task's acceptance line "the full checks pass" means all of those that exist. See [`AGENTS.md`](../AGENTS.md#commands).
+- **Full checks** — `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check`, plus `pnpm codemap` from [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md). A task's acceptance line "the full checks pass" means all of those that exist. See [`AGENTS.md`](../AGENTS.md#commands).

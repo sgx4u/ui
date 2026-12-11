@@ -12,7 +12,7 @@
 <br />
 
 > [!NOTE]
-> **Scope.** These rules apply to every task under [`docs/brain/modules/`](docs/brain/modules/repo/README.md): the modules `repo`, `ui-core` and `ui-react`. Nothing of the library is built yet; the repository is a Turborepo starter, so some commands below arrive with the tasks named next to them.
+> **Scope.** These rules apply to every task under [`docs/brain/modules/`](docs/brain/modules/repo/README.md): the modules `repo`, `ui-core` and `ui-react`. Nothing of the library is built yet; the repository is a Turborepo starter with the toolkit's CI, release and repository tooling around it.
 
 <br />
 
@@ -65,7 +65,7 @@ When the Owner says "do the next task", "continue", "pick up the next ticket" or
 6. **Build** exactly the task's scope and files. Write the tests first where you can. Anything outside scope becomes a new `todo` task file in the right module (the next free number), not extra code. A task that turns out bigger than one session is split into tasks of its own.
 7. **Prove it.** Tick each acceptance box only when a test or check proves it, as `- [✔]` (U+2714), never `- [x]`. Add a progress line per meaningful step.
 8. **Update the docs** listed in the next sections.
-9. **Check.** The full checks must pass (see [Commands](#commands)). Also run `pnpm exec prettier --check --tab-width 4 docs AGENTS.md CLAUDE.md GEMINI.md` (without the flag once [repo/T-003](./docs/brain/modules/repo/T-003-checks-and-boundary.md) adds the Prettier setup) and read every link and id you touched. From [repo/T-007](./docs/brain/modules/repo/T-007-adopt-codemap.md) on, `pnpm codemap` also runs the notes and docs checks.
+9. **Check.** The full checks must pass (see [Commands](#commands)); `pnpm format:check` covers the docs. Read every link and id you touched. From [repo/T-007](./docs/brain/modules/repo/T-007-adopt-codemap.md) on, `pnpm codemap` also runs the notes and docs checks.
 10. **Hand back.** Before you open the pull request, set `status: done` and tick every proven acceptance box, fill `pr`, update the module README if its goal, rules or decisions changed, refresh the generated blocks with `pnpm codemap` (from repo/T-007 on; before then leave them and say so in the pull request), and push. Then open a ready-for-review pull request, so the task is `done` on `develop` exactly when it merges. Then stop and report: the task id, the PR link, and whether checks passed.
 
 Work one task per session unless the Owner asks for more.
@@ -135,8 +135,9 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 - Title: what changed for the project, in plain words. The body names the task id in its first sentence, explains the constraint, the mechanism and the rejected alternative in prose, and lists the commands that ran with their results.
 - Commit messages: imperative Conventional Commit subject, then a short prose body. Footer `Refs: <module path>/T-nnn`.
 - Never commit secrets, env files, real keys or connection strings.
-- Once [repo/T-004](./docs/brain/modules/repo/T-004-ci-and-community-files.md) adds `.github/PULL_REQUEST_TEMPLATE.md`, fill it in for every pull request.
-- This repository is private on a plan without rulesets or branch protection, so "pull requests only" and "CI must pass" are rules you keep, not rules GitHub enforces.
+- Fill in `.github/PULL_REQUEST_TEMPLATE.md` for every pull request.
+- The commit hooks run lint-staged and commitlint. Never skip them with `--no-verify`.
+- Until the Owner adds a ruleset on GitHub, "pull requests only" and "CI must pass" are rules you keep, not rules GitHub enforces.
 - `docs/` and the root `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` are committed in every repo, public ones included. Before every commit that touches them, check the changed lines against [Public-safe docs](./docs/GUIDE.md#public-safe-docs).
 
 <br />
@@ -145,7 +146,7 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 
 **Docs standard**
 
-- Docs follow [`docs/GUIDE.md`](docs/GUIDE.md). Every file is formatted with Prettier at width 80, double quotes, trailing commas and tab width 4 (the toolkit's `@sgx4u/prettier-config` values). The repository has no Prettier config yet, so pass `--tab-width 4` until [repo/T-003](docs/brain/modules/repo/T-003-checks-and-boundary.md) adds it. Do **not** run the root `pnpm format` on docs: it uses Prettier's default tab width of 2 and would reformat them. `docs/` has no Prettier or EditorConfig file of its own.
+- Docs follow [`docs/GUIDE.md`](docs/GUIDE.md). Every file is formatted with Prettier at width 80, double quotes, trailing commas and tab width 4, from `@repo/prettier-config` (the toolkit's `@sgx4u/prettier-config` values, copied by hand). `pnpm format` writes it and `pnpm format:check` checks it. `docs/` has no Prettier or EditorConfig file of its own.
 - A monorepo keeps one root `docs/`. Repo-wide parts (README home, Guide, glossary, `brain/README.md`, `brain/product.md`, `graph/`) live at the root of `docs/`; each package is a top-level module under `docs/brain/modules/<pkg>/` with its own sub-modules, tasks and decisions, and its manual in `docs/project/<pkg>/`. Ids are scoped to the module path, such as `ui-core/tokens/T-001`. The workspace itself is the module `repo`.
 - Decisions are `proposed` until the Owner accepts them, except those already agreed, which are written `accepted` with a quote. Start no task before the Owner has accepted the decisions it relies on, as under [Start here](#start-here).
 - A **waiting task** (its title says "waits for …" and its file opens with a warning) is never started on "do the next task". It starts only when the Owner says its condition is met.
@@ -155,10 +156,11 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 - One Definition per Component, used two ways ([D-001](docs/brain/product.md#d-001)). Never hand-write a schema, an Agent card, an Agent action or a conformance test: they are generated from the Definition. Never add a Prop outside a Definition.
 - `@sgx4u/ui` (folder `packages/ui-core`) is framework-free: no React, no DOM work at module load, no import of `@sgx4u/ui-react`, and no third-party runtime dependency. React is a peer dependency of `@sgx4u/ui-react` only ([I-1, I-2](docs/brain/product.md#invariants)).
 - A Page document changes only through the five named Operations, in atomic Batches. Raw colours and class names never reach `setStyle` ([ui-core/page](docs/brain/modules/ui-core/page/README.md)).
-- Do not install unpublished toolkit packages (`@sgx4u/contrast`, `@sgx4u/tool-schema`, `@sgx4u/codemap`, the config packages), and do not copy or imitate their code. Work that needs them waits ([D-007](docs/brain/product.md#d-007)). Copy the toolkit's conventions by hand and list each copied setting in the task's Handoff.
+- Do not install unpublished toolkit packages (`@sgx4u/contrast`, `@sgx4u/tool-schema`, `@sgx4u/codemap`, the config packages), and do not copy or imitate their code. Work that needs them waits ([D-007](docs/brain/product.md#d-007)). Copy the toolkit's conventions by hand into `packages/config/` and list each copied setting in the task's Handoff.
+- Every third-party version goes in the pnpm catalog in `pnpm-workspace.yaml`, and packages use `catalog:`.
 - Every task writes focused unit tests. The public-entry suites and the Eval wait for [repo/T-008](docs/brain/modules/repo/T-008-declare-library-ready.md) ([D-008](docs/brain/product.md#d-008)).
 - Set coverage thresholds only in repo/T-003; never raise or lower one elsewhere.
-- **Do not publish, tag, add a release workflow or remove `"private": true`** until [repo/T-009](docs/brain/modules/repo/T-009-prepare-first-publish.md) is started by the Owner. Both packages stay `UNLICENSED` ([D-005](docs/brain/product.md#d-005)). Never delete or unpublish anything on npm; the Owner deletes the old `@sgx4u/ui` 1.1.1 himself.
+- The repository is public under MIT ([D-009](docs/brain/product.md#d-009)). **Do not publish, tag, push to `beta`, `production` or `release/**`, or remove `"private": true`** until [repo/T-009](docs/brain/modules/repo/T-009-prepare-first-publish.md) is started by the Owner: those branches run the release workflow. Never delete or unpublish anything on npm; the Owner deletes the old `@sgx4u/ui` 1.1.1.
 - The Eval runs through Claude Max with the official `claude` CLI, never with an API key. Never use `--bare`, and keep `ANTHROPIC_API_KEY` unset.
 - Do not touch another module's package in a task. A change outside the task's files and `docs/` belongs in its own task.
 
@@ -168,18 +170,19 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 
 Run from the repository root. They work in PowerShell, cmd and bash.
 
-| Command                                                                       | Use                                                                                         |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `pnpm install`                                                                | Install dependencies                                                                        |
-| `pnpm dev`                                                                    | Run the starter apps (Turborepo `dev`)                                                      |
-| `pnpm build`                                                                  | Build everything                                                                            |
-| `pnpm lint`                                                                   | Lint every workspace                                                                        |
-| `pnpm check-types`                                                            | Type-check every workspace                                                                  |
-| `pnpm exec prettier --check --tab-width 4 docs AGENTS.md CLAUDE.md GEMINI.md` | Docs format check; drop `--tab-width 4` after repo/T-003                                    |
-| `pnpm test`, `pnpm check` _(from repo/T-003)_                                 | Tests in Node and Chromium; everything CI runs                                              |
-| `pnpm codemap`, `pnpm codemap:ci` _(from repo/T-007)_                         | Local, writes: refreshes generated blocks and runs the notes and docs checks; CI, read-only |
+| Command                                               | Use                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `pnpm install`                                        | Install dependencies and the Lefthook commit hooks                                          |
+| `pnpm dev`                                            | Run each package's watch task (Turborepo `dev`)                                             |
+| `pnpm build`                                          | Build everything                                                                            |
+| `pnpm lint`                                           | Lint every workspace, then the root scripts                                                 |
+| `pnpm typecheck`                                      | Type-check every workspace                                                                  |
+| `pnpm test`                                           | Package tests, then the `node:test` tests of `scripts/`                                     |
+| `pnpm check`                                          | `turbo boundaries`, sherif, the link check, typecheck, `check:package` and the pack review  |
+| `pnpm format`, `pnpm format:check`                    | Write or check the Prettier format of every file, docs included                             |
+| `pnpm codemap`, `pnpm codemap:ci` _(from repo/T-007)_ | Local, writes: refreshes generated blocks and runs the notes and docs checks; CI, read-only |
 
-**The full checks** are `pnpm build`, `pnpm lint` and `pnpm check-types` today, plus `pnpm test` and `pnpm check` from repo/T-003 and `pnpm codemap` from repo/T-007. A task's acceptance line "the full checks pass" means all that exist when it is worked.
+**The full checks** are `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check`, plus `pnpm codemap` from repo/T-007. CI runs the same on every pull request. A task's acceptance line "the full checks pass" means all that exist when it is worked.
 
 <br />
 

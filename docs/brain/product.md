@@ -37,7 +37,7 @@ updated: 2026-12-10
 
 <h2 id="what-it-is">🎯 What it is</h2>
 
-SGX4U UI is a UI library for people and AI agents. Each Component is defined once, in a framework-free Definition, and that one Definition is used two ways. Developers write ordinary React JSX. Agents and visual editors change a typed Page document through a few named Operations, and Next.js code is exported from it. It is for Subhajit's own apps and sites first; the packages are private and UNLICENSED for now.
+SGX4U UI is a UI library for people and AI agents. Each Component is defined once, in a framework-free Definition, and that one Definition is used two ways. Developers write ordinary React JSX. Agents and visual editors change a typed Page document through a few named Operations, and Next.js code is exported from it. It is open source under MIT, for everybody, and is used first in Subhajit's own apps and sites.
 
 It exists because a UI library built only for developers makes an agent expensive and unreliable: to change one thing it must read the page source and the Component source and write code back, thousands of tokens per edit, checked only by building. Libraries that put behavior inside each Component also behave unevenly, because every Component re-implements keyboard handling, focus and dismissal. Here a Behavior is written once and shared, and the agent only ever sees an Outline and short Agent cards.
 
@@ -51,13 +51,14 @@ The human version of this story is the [manual](../project/README.md). The words
 
 ```text
 name        SGX4U UI: Components defined once, used as JSX and as a Page document
-today       a pnpm 11 + Turborepo 2 starter: Node >= 24 · TypeScript 7 · two Next.js 16 / React 19 apps · @repo/ui, @repo/eslint-config, @repo/typescript-config
-planned     tsdown builds · Vitest in Node and Chromium · Tailwind CSS 4 · DTCG Tokens · ESLint, Prettier, conventional commits (toolkit conventions, copied by hand)
+today       a pnpm 12 + Turborepo 2 workspace: Node 22.22.1+ · TypeScript 7 · no library package yet · presets in packages/config
+tooling     Prettier · commitlint · Lefthook · lint-staged · sherif · Changesets · CI, release and security workflows (toolkit conventions, copied by hand, repo/T-004)
+planned     tsdown builds · Vitest in Node and Chromium · Tailwind CSS 4 · DTCG Tokens
 packages    @sgx4u/ui (packages/ui-core, framework-free) · @sgx4u/ui-react (packages/ui-react, React layer)   → planned, repo/T-002
 modules     repo (eval) · ui-core (tokens · behaviors · definitions · page · agent) · ui-react (export)   → README.md#modules
-branches    develop (default, PR only by convention: this plan has no rulesets) · work on task/<module path with - for />-T-nnn
-commands    today: pnpm install · dev · build · lint · check-types; test and check from repo/T-003; codemap from repo/T-007
-status      private, UNLICENSED, nothing published; the old public @sgx4u/ui 1.1.1 on npm is to be deleted by the Owner first
+branches    develop (default, PR only) · beta · production · release/** (README Releases) · work on task/<module path with - for />-T-nnn
+commands    pnpm install · dev · build · lint · typecheck · test · check · format:check; codemap from repo/T-007
+status      public under MIT, nothing published yet; the old public @sgx4u/ui 1.1.1 on npm is to be deleted by the Owner first
 ```
 
 <br />
@@ -72,14 +73,14 @@ Rules no change may break. Each links the decision or module that owns it.
 - **I-4** A Page document changes only through the five named Operations, in atomic Batches: an invalid Batch changes nothing and names the failing Operation. → [ui-core/page D-001](./modules/ui-core/page/README.md#d-001)
 - **I-5** Node ids are unique and stable, and survive `move`. → [ui-core/page Goal 1](./modules/ui-core/page/README.md#goal)
 - **I-6** Export goes one way, is a pure function, and gives the same bytes for the same input. Exported code is never parsed back. → [D-004](#d-004)
-- **I-7** Both packages stay `"private": true` and `"license": "UNLICENSED"`, and nothing publishes, until the Owner decides otherwise. → [D-005](#d-005)
+- **I-7** Every package is licensed MIT and keeps `"private": true`, so nothing publishes until [repo/T-009](./modules/repo/T-009-prepare-first-publish.md) makes the first publish on purpose. → [D-009](#d-009)
 - **I-8** Unpublished toolkit packages are not installed and their code is not copied; work that needs them waits. → [D-007](#d-007)
 - **I-9** Behaviors do no DOM work at module load, and on the server return attributes only. → [ui-core/behaviors](./modules/ui-core/behaviors/README.md#rules)
 - **I-10** `setStyle` accepts only allowed style keys with Token names; raw colours and class names are rejected. → [ui-core/page](./modules/ui-core/page/README.md#rules)
 - **I-11** Every foreground and background Token pair a Theme declares passes WCAG 2.2 AA. Enforced once the contrast gate exists. → [ui-core/tokens D-001](./modules/ui-core/tokens/README.md#d-001)
 - **I-12** Accessibility errors reject a Batch: an interactive Node without an accessible name, nested interactive Nodes, a Dialog without a title. → [ui-core/definitions](./modules/ui-core/definitions/README.md#rules)
 - **I-13** Copied-in source stays thin: markup, Recipe and wiring only. Behavior logic comes from the packages. → [D-006](#d-006)
-- **I-14** No secret, key or private link in the repository, docs, tests or logs. The Eval uses no API key. → [D-005](#d-005), [repo/eval D-001](./modules/repo/eval/README.md#d-001)
+- **I-14** No secret, key or private link in the repository, docs, tests or logs. The Eval uses no API key. → [D-009](#d-009), [repo/eval D-001](./modules/repo/eval/README.md#d-001)
 - **I-15** Coverage thresholds are set once, in repo/T-003, and nowhere else. → [repo Rules](./modules/repo/README.md#rules)
 
 <br />
@@ -153,7 +154,7 @@ New tasks that had no ticket: [repo/T-001](./modules/repo/T-001-plan-and-initial
 
 <h2 id="decisions">⚖️ Decisions</h2>
 
-Repo-wide decisions. A decision only one module cares about lives in that module's README. A decision the Owner already agreed to is written `accepted`, with the date and a short quote of the Owner's words or the source; only an undecided choice is written `proposed`. Only the Owner accepts it. All eight below were decided by the Owner on 2026-12-06 and recorded in the old decision notes and pending-decisions file; this migration only moved them.
+Repo-wide decisions. A decision only one module cares about lives in that module's README. A decision the Owner already agreed to is written `accepted`, with the date and a short quote of the Owner's words or the source; only an undecided choice is written `proposed`. Only the Owner accepts it. D-001 to D-008 were decided by the Owner on 2026-12-06 and recorded in the old decision notes and pending-decisions file; the docs migration only moved them. D-009 was decided on 2026-12-11 and supersedes D-005.
 
 <h3 id="d-001">🔀 D-001 · One Definition per Component, used two ways</h3>
 
@@ -233,7 +234,7 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 
 <h3 id="d-005">🔒 D-005 · Private and UNLICENSED for now, kept ready to go public</h3>
 
-<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The GitHub repository was switched to private the same day" (old D-0007)
+<img src="https://img.shields.io/badge/STATUS_-_SUPERSEDED-7c3aed?style=for-the-badge&labelColor=353535" alt="Status: superseded" /> decided 2026-12-06, accepted by the Owner: "decided by the owner on 6 December 2026. The GitHub repository was switched to private the same day" (old D-0007) · superseded by [D-009](#d-009)
 
 **Context.** A public release cannot be taken back once people depend on it, so the Owner chose to wait, although public under MIT was recommended for reach and trust.
 
@@ -305,6 +306,26 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 - Coverage thresholds are set once, in [repo/T-003](./modules/repo/T-003-checks-and-boundary.md).
 - The seam suites are waiting tasks.
 
+<h3 id="d-009">🌍 D-009 · A public repository under MIT, set up like the toolkit</h3>
+
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-11, accepted by the Owner: "The toolkit project is already a public package, so everybody will use it. We are going to do the same with the UI package as well." · supersedes [D-005](#d-005)
+
+**Context.** The `@sgx4u` toolkit is a public repository under MIT, with CI, a release pipeline, security scans and community files. The UI library is meant for everybody in the same way, and the private and UNLICENSED state of D-005 kept it from that.
+
+**Decision.** The repository goes public under the MIT license, the toolkit's license, and is set up the way the toolkit is: the same CI jobs, security scans, release workflow and branches (`develop`, `beta`, `production`, `release/**`), Changesets with the toolkit's changelog format, Dependabot, commit hooks, Prettier, and the same community files. The packages keep `"private": true` until [repo/T-009](./modules/repo/T-009-prepare-first-publish.md) makes the first publish on purpose, so the release workflow publishes nothing before then.
+
+**Options.**
+
+- **Public under MIT, set up like the toolkit** — chosen.
+- **Stay private and UNLICENSED (D-005)** — superseded. It kept the library from the people it is for.
+
+**Consequences.**
+
+- Every `package.json` that declares a license says `"license": "MIT"`; `UNLICENSED` is gone.
+- The rules D-005 set for a public-ready repository still hold: no secrets, no links to private repositories or private products, and no personal or business details beyond the author's name in the license.
+- Changing the GitHub visibility, creating the `release` environment and the release GitHub App, and adding rulesets are the Owner's steps on GitHub; the files only prepare them.
+- The toolkit's config packages are private and not published, so their settings stay copied by hand in `packages/config/` ([D-007](#d-007)).
+
 <br />
 
 <h2 id="open-questions">❓ Open questions</h2>
@@ -312,5 +333,5 @@ Repo-wide decisions. A decision only one module cares about lives in that module
 Repo-wide choices only the Owner can make, each with the default applied meanwhile. Agents never decide a product question: add it here or in the module README with the next `Q-` id, apply the safest default, say so in the pull request, and keep going.
 
 - 🟠 **Q-001 — What is the copy-in command-line tool called?** Raised by [D-006](#d-006) on 2026-12-06. Default applied: it has no name and nothing is built; the name is chosen when its spec is written, after the first milestone.
-- 🟠 **Q-002 — Which license, and when does the repository go public?** Raised by [D-005](#d-005) on 2026-12-06. Default applied: private and UNLICENSED, with no date; [repo/T-009](./modules/repo/T-009-prepare-first-publish.md) waits for the Owner.
+- ✅ **Q-002 — Which license, and when does the repository go public?** Raised by [D-005](#d-005) on 2026-12-06. Answered by the Owner on 2026-12-11: public now, like the toolkit, under MIT; recorded in [D-009](#d-009). The first npm publish still waits for [repo/T-009](./modules/repo/T-009-prepare-first-publish.md).
 - 🟠 **Q-003 — Is the core's folder `packages/ui-core` while its npm name is `@sgx4u/ui`?** Raised by this docs migration on 2026-12-10. The accepted [D-002](#d-002) says the core is `@sgx4u/ui` and rejects `@sgx4u/ui-core` as the npm name, but the request for this migration called the core `@sgx4u/ui-core`. Default applied: npm name `@sgx4u/ui` (D-002), folder and module `ui-core`, so ids and branches read `ui-core/…` and cannot be confused with the repository or the old public package. If the Owner wants `@sgx4u/ui-core` as the npm name, that supersedes D-002.
