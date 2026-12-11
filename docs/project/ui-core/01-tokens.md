@@ -59,4 +59,4 @@ Colour spaces other than `srgb`, dimension units other than `px` and `rem`, and 
 
 <br />
 
-<p align="center"><b><a href="./README.md">← The core manual</a></b></p>
+<p align="center"><b><a href="./README.md">← The core manual</a> · <a href="./02-behaviors.md">Chapter 2: Behaviors →</a></b></p>
