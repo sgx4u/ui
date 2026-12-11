@@ -3,7 +3,7 @@ id: ui-react
 type: module
 code: [packages/ui-react/]
 graph: [dir:packages/ui-react]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -43,16 +43,22 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-react/src/    planned; the package does not exist yet (repo/T-002)
+packages/ui-react/       @sgx4u/ui-react exists (repo/T-002). The public entry is empty.
+├── src/index.ts   the one public entry
+├── package.json   private, MIT, types-first exports; React is a peer dependency only
+├── tsconfig.json  library.json then react.json
+├── tsdown.config.ts
+└── eslint.config.js   layer react
+
+Later tasks add these under src/:
 ├── layer/        render a Definition's Parts with Behavior attributes and listeners, asChild, server rendering   T-001
 ├── button/       the styled Button, with its Definition and Recipe   T-001
 ├── dialog/       the styled Dialog                                   T-002
 ├── renderer/     Page document to React elements                     T-003
 ├── blocks/       PricingSection, PricingTier and the layout Components   T-004
-├── export/       Next.js Export                                      ui-react/export
-└── index.ts      the one public entry
+└── export/       Next.js Export                                      ui-react/export
 
-React is a peer dependency. Copied-in source stays thin: markup, Recipe and wiring only.
+Copied-in source stays thin: markup, Recipe and wiring only.
 ```
 
 <br />

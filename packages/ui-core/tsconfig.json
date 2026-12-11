@@ -1,0 +1,8 @@
+{
+    "extends": ["@repo/tsconfig/library.json", "@repo/tsconfig/browser.json"],
+    "compilerOptions": {
+        "outDir": "dist",
+        "noEmit": true
+    },
+    "include": ["src/**/*.ts", "*.config.ts"]
+}

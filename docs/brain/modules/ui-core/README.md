@@ -3,7 +3,7 @@ id: ui-core
 type: module
 code: [packages/ui-core/]
 graph: [dir:packages/ui-core]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -46,13 +46,19 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/    planned; the package does not exist yet (repo/T-002)
+packages/ui-core/        @sgx4u/ui exists (repo/T-002). The public entry is empty.
+├── src/index.ts   the one public entry
+├── package.json   private, MIT, types-first exports, no React dependency
+├── tsconfig.json  library.json then browser.json
+├── tsdown.config.ts
+└── eslint.config.js   layer core
+
+Later tasks add these under src/:
 ├── tokens/        DTCG Token files to CSS             ui-core/tokens
 ├── behaviors/     defineBehavior, change pipeline, Press, Dismiss, Focus trap   ui-core/behaviors
 ├── definitions/   defineComponent, schema, Agent card, conformance generator, Blocks   ui-core/definitions
 ├── page/          Page document, Operations, Batches, history   ui-core/page
-├── agent/         Outline and the Agent tools         ui-core/agent
-└── index.ts       the one public entry
+└── agent/         Outline and the Agent tools         ui-core/agent
 ```
 
 <br />

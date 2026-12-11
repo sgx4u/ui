@@ -1,7 +1,7 @@
 <div align="center">
 <h1 align="center">🗂️ How the Repository Is Laid Out 🗂️</h1>
 
-<h3 align="center">The starter as it is today, the two packages it will become, and how a piece of work flows.</h3>
+<h3 align="center">The workspace as it is today, the two packages it holds, and how a piece of work flows.</h3>
 
 <p align="center">
     <img src="https://img.shields.io/badge/CHAPTER_2-2563eb?style=for-the-badge&labelColor=353535" alt="Chapter 2" />
@@ -16,19 +16,21 @@
 The repository is a pnpm workspace run by Turborepo. It began as a starter whose apps and example package are now removed. It needs Node 22.22.1 or newer; Node 24 is the version for development. Its default branch is `develop`, and all changes arrive through pull requests.
 
 ```text
-packages/config           shared lint, format and TypeScript settings, built for this library
+packages/ui-core          @sgx4u/ui, the framework-free core, with an empty public entry
+packages/ui-react         @sgx4u/ui-react, the React layer, with an empty public entry
+packages/config           shared lint, format, TypeScript and tsdown settings
 scripts/                  the checks and the release scripts, copied from the toolkit
 .github/                  CI, security scans, the release workflow and the issue templates
 docs/                     these docs
 ```
 
-No library package exists yet, so `pnpm install` and `pnpm check` exercise only the presets and the scripts. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. The library's own tests arrive with the next tasks.
+The two library packages build, and their tests check that the exports resolve. They do not contain Tokens, Behaviors or Components yet, so `pnpm check` still mostly exercises the presets, the scripts and these package shells. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches. Vitest, the import-boundary check and the library behavior arrive with the next tasks.
 
 <br />
 
 <h2 id="tomorrow">🔭 What it becomes</h2>
 
-Two packages come next ([repo/T-002](../brain/modules/repo/T-002-reshape-the-starter.md)):
+The two packages ([repo/T-002](../brain/modules/repo/T-002-reshape-the-starter.md)) are:
 
 - **`@sgx4u/ui`** (folder `packages/ui-core`): the framework-free core. Tokens, behaviours, Definitions, Page documents, Operations, and the tools for agents. It never imports React ([D-002](../brain/product.md#d-002)).
 - **`@sgx4u/ui-react`** (folder `packages/ui-react`): the React layer. It draws Definitions in React, holds the styled Button, Dialog and Pricing section, renders Page documents, and will export Next.js apps.

@@ -4,7 +4,7 @@ type: module
 code:
     [package.json, pnpm-workspace.yaml, turbo.json, packages/config/, .github/]
 graph: [dir:packages]
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -56,14 +56,13 @@ apps/                         empty: the Owner removed the starter apps on 2026-
 packages/config/              private presets built for this library on the toolkit's model:
                               `@repo/eslint-config` (layers core, react, node; Babel parses TypeScript),
                               `@repo/prettier-config` (the toolkit's values), `@repo/tsconfig`
-                              (base, library, browser, react, node)
+                              (base, library, browser, react, node), `@repo/tsdown-config`
+                              (ESM and CommonJS library builds)   repo/T-002
+packages/ui-core              `@sgx4u/ui`, private, MIT, empty public entry   repo/T-002
+packages/ui-react             `@sgx4u/ui-react`, private, MIT, React as a peer only, empty public entry   repo/T-002
 .github/                      ci, security, release and protected-files workflows; templates  repo/T-004
 scripts/                      the toolkit's check and release scripts, with node:test tests   repo/T-004
-(nothing)                     no package tests and no import-boundary check yet                repo/T-003
-
-Planned
-packages/ui-core              `@sgx4u/ui`, the framework-free core        repo/T-002
-packages/ui-react             `@sgx4u/ui-react`, the React layer          repo/T-002
+(nothing)                     no publint, attw, size-limit or import-boundary check yet       repo/T-003
 ```
 
 <br />

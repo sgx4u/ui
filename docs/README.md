@@ -13,7 +13,7 @@
 <br />
 
 > [!IMPORTANT]
-> **Scope.** This folder follows the SGX4U docs standard in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. None of the library code exists yet: the repository holds a Turborepo starter, and the docs describe the plan to turn it into the library. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
+> **Scope.** This folder follows the SGX4U docs standard in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. Both packages exist and build, and their public entries are still empty: the docs describe the library that later tasks fill in. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
 
 <br />
 

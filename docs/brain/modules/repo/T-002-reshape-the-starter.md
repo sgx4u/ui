@@ -2,16 +2,16 @@
 id: repo/T-002
 title: Reshape the starter into the two packages
 type: task
-status: todo
+status: done
 depends_on: [repo/T-001]
 links:
     - brain/modules/repo/README.md
     - brain/product.md
 graph: []
-branch: null
+branch: task/repo-T-002
 pr: null
 created: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -22,7 +22,7 @@ updated: 2026-12-11
 <p align="center">
     <img src="https://img.shields.io/badge/T--002-0d9488?style=for-the-badge&labelColor=353535" alt="T-002" />
     <img src="https://img.shields.io/badge/REPO-ea580c?style=for-the-badge&labelColor=353535" alt="Module repo" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -63,18 +63,18 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] One `pnpm install`, then `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
-- [ ] Both packages build, and their `exports` resolve types and code.
-- [ ] `@sgx4u/ui` has no `react` or `react-dom` dependency or peer dependency.
-- [ ] Both packages say `"private": true` and `"license": "MIT"`, and none has `publishConfig`.
+- [✔] One `pnpm install`, then `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm check` pass.
+- [✔] Both packages build, and their `exports` resolve types and code.
+- [✔] `@sgx4u/ui` has no `react` or `react-dom` dependency or peer dependency.
+- [✔] Both packages say `"private": true` and `"license": "MIT"`, and none has `publishConfig`.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] Manual chapter 2 (the repository layout) and the root README
-- [ ] Module README of [`ui-core`](../ui-core/README.md) and [`ui-react`](../ui-react/README.md): confirm the folder names under **Code**
-- [ ] AGENTS.md **Commands**, if scripts changed
+- [✔] Manual chapter 2 (the repository layout) and the root README
+- [✔] Module README of [`ui-core`](../ui-core/README.md) and [`ui-react`](../ui-react/README.md): confirm the folder names under **Code**
+- [✔] AGENTS.md **Commands**, if scripts changed
 
 <br />
 
@@ -82,4 +82,19 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-12 · Started on `task/repo-T-002`. The two packages and the tsdown preset are the work of this branch.
+- 2026-12-12 · `@sgx4u/ui` and `@sgx4u/ui-react` build with the copied tsdown preset. `pnpm check` passes. The export tests resolve ESM, CommonJS and the declaration files.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **Copied by hand from the toolkit's `@sgx4u/tsdown-config`:** `defineLibraryConfig` (entry `src/index.ts`, formats `esm` and `cjs`, `dts`, `sourcemap`, `clean`, platform `neutral`, `fixedExtension` false, and `TypeError` when `options` is null, an array, a function, or a promise). The local package is `@repo/tsdown-config`. Its tests are the toolkit's `node:test` cases. Its `tsconfig` extends `@repo/tsconfig/node.json` only, as the toolkit preset does. Extending `library.json` as well turned on `isolatedDeclarations`, and the preset's own default export then failed `tsc`.
+- **Engines.** Both libraries declare the workspace Node range, `^22.22.1 || ^24.11.0 || >=26`.
+- **Catalog.** `react` and `react-dom` at `^19.3.1`, and `tsdown` at `^0.23.10`. Peer dependencies use `catalog:`.
+- **Dual format kept.** tsdown 0.23.10 warns that CommonJS is not recommended, and that the `tsgo` declaration generator on TypeScript 7.0 is deprecated. ESM and CommonJS both stay, so `require` resolves `dist/index.cjs`. An ESM-only build would drop that condition.
+- **Tests and the build.** Each library's `test` script builds, then runs `exports.test.mjs`. Its `turbo.json` also makes `test` depend on that package's `build`, so Turborepo does not run the two writes to `dist` at once.
+- **pnpm 12** reported tsdown's bundled skill as awaiting approval. The install still finished. The skill was not approved.
+- **Left for later tasks.** No `check:package` script (publint, attw, size-limit) and no `turbo boundaries` rules: those are [repo/T-003](./T-003-checks-and-boundary.md). The generated **Next up** list and task tables were not edited; this repository has no `pnpm codemap` yet.
+- **Extra files.** Each library has a short README and `exports.test.mjs`. The preset has a README. `turbo.json` at the root did not need a change.
+- **AGENTS.md** commands did not change.

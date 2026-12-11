@@ -39,7 +39,7 @@
 <br />
 
 > [!NOTE]
-> **Under construction.** Nothing is published yet. The repository is a Turborepo starter that the first tasks reshape into the two packages below. The old `@sgx4u/ui` 1.1.1 on npm is an earlier, unrelated library.
+> **Under construction.** Nothing is published yet. The two packages exist and build, and their public entries are still empty. The old `@sgx4u/ui` 1.1.1 on npm is an earlier, unrelated library.
 
 <br />
 
@@ -71,7 +71,7 @@ The library ships its own Behaviors and has no third-party runtime dependency. R
 | `@sgx4u/ui`       | `packages/ui-core`  | The framework-free core: Tokens, Behaviors, Definitions, the Page document, Operations and the Agent tools. |
 | `@sgx4u/ui-react` | `packages/ui-react` | The React layer: draws Definitions in React, renders Page documents, and exports Next.js apps.              |
 
-Neither package exists yet. [repo/T-002](./docs/brain/modules/repo/T-002-reshape-the-starter.md) creates them.
+Both packages build. Their public entries are empty; the library behavior is still ahead. [repo/T-003](./docs/brain/modules/repo/T-003-checks-and-boundary.md) adds the test runners and the import-boundary check.
 
 <br />
 
@@ -145,8 +145,9 @@ What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps 
 <h2 id="repository">📁 Repository</h2>
 
 ```text
-packages/<name>      published libraries (none yet; repo/T-002 adds them)
-packages/config      private tooling presets: ESLint, Prettier, TypeScript
+packages/ui-core     @sgx4u/ui, the framework-free core (empty public entry)
+packages/ui-react    @sgx4u/ui-react, the React layer (empty public entry)
+packages/config      private tooling presets: ESLint, Prettier, TypeScript, tsdown
 scripts              checks and publish scripts, with node:test tests
 docs                 the manual, the agent brain, and the glossary
 ```
