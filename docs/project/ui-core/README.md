@@ -12,7 +12,7 @@
 <br />
 
 > [!NOTE]
-> **Two chapters so far.** Tokens compile to CSS, and Press shares one change pipeline. Later chapters are written by the tasks that build the rest of the package, and any task that changes something a reader sees updates the chapter that tells it, in a friendly voice. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
+> **Two chapters so far.** Tokens compile to CSS. Press, Dismiss, and Focus trap share one change pipeline. Later chapters are written by the tasks that build the rest of the package, and any task that changes something a reader sees updates the chapter that tells it, in a friendly voice. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
 > The agent-facing description of the same package is the module [`ui-core`](../../brain/modules/ui-core/README.md).
 
 <br />
@@ -20,7 +20,7 @@
 <h2 id="reading-order">🎋 Reading order</h2>
 
 1. [Tokens](./01-tokens.md) — a DTCG file with a light and a dark Theme, compiled to CSS.
-2. [Behaviors](./02-behaviors.md) — `defineBehavior`, the change pipeline, and Press.
+2. [Behaviors](./02-behaviors.md) — `defineBehavior`, the change pipeline, Press, Dismiss, and Focus trap.
 
 <br />
 

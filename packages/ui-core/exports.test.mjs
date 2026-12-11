@@ -44,7 +44,10 @@ test("built exports resolve types and code", async () => {
         "TokenCompileError",
         "compileTokens",
         "createChangePipeline",
+        "createLayerStack",
         "defineBehavior",
+        "dismiss",
+        "focusTrap",
         "press",
     ]);
 

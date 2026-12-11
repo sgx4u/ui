@@ -38,8 +38,9 @@ packages/ui-core/src/behaviors/
 ├── change-pipeline.ts   createChangePipeline          behaviors/T-001
 ├── define-behavior.ts   defineBehavior                behaviors/T-001
 ├── press.ts             Press                         behaviors/T-001
-├── dismiss              Dismiss, the layer stack      behaviors/T-002
-└── focus-trap           Focus trap                    behaviors/T-002
+├── layer-stack.ts       createLayerStack              behaviors/T-002
+├── dismiss.ts           Dismiss                       behaviors/T-002
+└── focus-trap.ts        Focus trap                    behaviors/T-002
 ```
 
 <br />
@@ -49,7 +50,7 @@ packages/ui-core/src/behaviors/
 - Behaviors never touch the DOM while a module loads, and they work during server rendering by returning attributes only.
 - **Press:** Enter activates on keydown and Space on keyup; no double activation for a native button; keyboard activation for a non-button element; disabled is blocked but may stay focusable; pending blocks a second press while an async handler runs, with a polite busy announcement after one second.
 - **Dismiss:** a layer stack, so with nested layers only the top one closes.
-- **Focus trap:** focus the first focusable on open (or a chosen one); Tab and Shift+Tab wrap; focus returns on close even if the opener moved; the page behind is inert while modal.
+- **Focus trap:** focus the first focusable on open (or a chosen one); Tab and Shift+Tab wrap; focus returns on close even if the opener moved; the page behind is inert while modal. Scroll lock and reduced motion are attributes on the layer. The Behavior does not write page styles.
 - Dismiss and Focus trap hold no Dialog-specific code, so any later layered Component can reuse them.
 - Invariants that apply here: I-3 · I-9 → [product](../../../product.md#invariants).
 
