@@ -30,5 +30,19 @@
         "check:package": {
             "dependsOn": ["build"]
         }
+    },
+    "boundaries": {
+        "tags": {
+            "layout:config": {
+                "dependencies": {
+                    "deny": ["layer:core", "layer:react"]
+                }
+            },
+            "layer:core": {
+                "dependencies": {
+                    "deny": ["layer:react"]
+                }
+            }
+        }
     }
 }

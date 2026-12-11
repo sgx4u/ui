@@ -8,13 +8,18 @@ packages:
 # Every third-party version lives here. Packages opt in with "catalog:".
 # pnpm rewrites catalog: to a real range when a package is packed or published.
 catalog:
+    "@arethetypeswrong/cli": ^0.18.5
     "@babel/core": 8.1.5
     "@babel/eslint-parser": 8.1.5
+    "@babel/parser": 8.1.5
     "@changesets/cli": ^3.1.0
     "@commitlint/cli": ^21.3.0
     "@commitlint/config-conventional": ^21.3.0
     "@eslint/js": 10.0.1
+    "@size-limit/preset-small-lib": ^14.3.0
     "@types/node": 26.6.11
+    "@vitest/browser-playwright": ^5.1.2
+    "@vitest/coverage-v8": ^5.1.2
     eslint: 10.16.0
     eslint-config-prettier: 10.1.9
     eslint-plugin-react-hooks: 7.1.1
@@ -23,13 +28,17 @@ catalog:
     lefthook: ^2.3.2
     lint-staged: ^17.7.0
     pkg-pr-new: ^0.0.95
+    playwright: ^1.66.0
     prettier: 3.10.2
-    sherif: ^1.13.0
+    publint: ^0.3.25
     react: ^19.3.1
     react-dom: ^19.3.1
+    sherif: ^1.13.0
+    size-limit: ^14.3.0
     tsdown: ^0.23.10
     turbo: ^2.11.14
     typescript: 7.0.2
+    vitest: ^5.1.2
 
 # These pinned Turborepo binaries are newer than pnpm's release-age window.
 # The exclusion is these exact versions, so the next pin waits out the window.

@@ -1,5 +1,6 @@
 {
     "extends": ["//"],
+    "tags": ["layer:react"],
     "tasks": {
         "test": {
             "dependsOn": ["^build", "build"]

@@ -15,6 +15,11 @@ const browserBuiltinMessage =
 const frameworkImportMessage =
     "@sgx4u/ui is framework-free (I-1): it imports no React, React DOM, Next.js or Framework layer. Put framework code in @sgx4u/ui-react.";
 
+const interfaceDeclarationBan = {
+    selector: "TSInterfaceDeclaration",
+    message: "Use a type alias, not an interface.",
+};
+
 /**
  * Framework packages the core layer may not import, with or without a
  * subpath. The React layer and any later Framework layer depend on the
@@ -289,7 +294,7 @@ function restrictedSyntaxForLayer(layer) {
         },
     );
 
-    return ["error", ...selectors];
+    return ["error", ...selectors, interfaceDeclarationBan];
 }
 
 /**

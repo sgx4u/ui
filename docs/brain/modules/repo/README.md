@@ -46,7 +46,7 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-Today (as seen in the code on 2026-12-11)
+Today (as seen in the code on 2026-12-12)
 package.json                  root: pnpm 12.28.0, Node 22.22.1+ (^22.22.1 || ^24.11.0 || >=26), Turborepo ^2.11, TypeScript 7.0.2, Prettier 3.10.2
                               scripts: build, dev, lint, lint:repo, typecheck, test, check, format
 pnpm-workspace.yaml           apps/*, packages/* and packages/config/*; the catalog of every third-party version;
@@ -57,12 +57,16 @@ packages/config/              private presets built for this library on the tool
                               `@repo/eslint-config` (layers core, react, node; Babel parses TypeScript),
                               `@repo/prettier-config` (the toolkit's values), `@repo/tsconfig`
                               (base, library, browser, react, node), `@repo/tsdown-config`
-                              (ESM and CommonJS library builds)   repo/T-002
-packages/ui-core              `@sgx4u/ui`, private, MIT, empty public entry   repo/T-002
-packages/ui-react             `@sgx4u/ui-react`, private, MIT, React as a peer only, empty public entry   repo/T-002
+                              (ESM and CommonJS library builds)   repo/T-002, `@repo/vitest-config`
+                              (Node Vitest preset)   repo/T-003
+packages/ui-core              `@sgx4u/ui`, private, MIT, empty public entry, Vitest in Node and Chromium,
+                              publint, attw, size-limit, and the module-load boundary check   repo/T-003
+packages/ui-react             `@sgx4u/ui-react`, private, MIT, React as a peer only, empty public entry,
+                              the same runners and package checks   repo/T-003
 .github/                      ci, security, release and protected-files workflows; templates  repo/T-004
+                              Chromium is installed in the test jobs   repo/T-003
 scripts/                      the toolkit's check and release scripts, with node:test tests   repo/T-004
-(nothing)                     no publint, attw, size-limit or import-boundary check yet       repo/T-003
+turbo.json                    `layer:core` may not depend on `layer:react`   repo/T-003
 ```
 
 <br />
