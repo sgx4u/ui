@@ -3,7 +3,7 @@
         <img src="./logo.svg" width="75" alt="SGX4U" />
     </a>
 
-<h1 align="center">🎨 @sgx4u/ui 🎨</h1>
+<h1 align="center">🍁 @sgx4u/ui 🍁</h1>
 
 <h3 align="center">A UI library for people and AI agents. Each Component is defined once and used two ways: as ordinary React JSX, and as a typed Page document that agents change through a few named Operations.</h3>
 
