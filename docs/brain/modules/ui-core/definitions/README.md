@@ -3,7 +3,7 @@ id: ui-core/definitions
 type: module
 code: [packages/ui-core/src/definitions/]
 graph: [dir:packages/ui-core/src/definitions]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -33,15 +33,16 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/definitions/    planned
-├── define-component   defineComponent, validation          definitions/T-001
-├── schema             Props to JSON Schema                 definitions/T-001
-├── agent-card         the one-line card generator          definitions/T-001
-├── conformance        generated tests per pattern          definitions/T-001 (button), definitions/T-002 (dialog)
-└── blocks             Blocks: markup as a tree of Nodes    definitions/T-003
+packages/ui-core/src/definitions/
+├── define-component.ts   defineComponent, validation       definitions/T-001
+├── schema.ts             Props to JSON Schema              definitions/T-001
+├── agent-card.ts         the one-line card generator       definitions/T-001
+├── conformance/          generated checks per pattern      definitions/T-001 (button), definitions/T-002 (dialog)
+└── blocks                Blocks: markup as a tree of Nodes definitions/T-003
 
 The Agent card format is one line per type, for example
 PricingTier: props name:text price:text period:text features:text[] cta:text highlighted:bool
+An enum Prop is its values joined with `|`, such as `variant:primary|outline|ghost`.
 ```
 
 <br />
@@ -82,5 +83,5 @@ PricingTier: props name:text price:text period:text features:text[] cta:text hig
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [Definitions](../../../../project/ui-core/03-definitions.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph

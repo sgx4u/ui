@@ -35,7 +35,7 @@ You do not need to read any code to follow it. The core can compile Tokens. The 
 
 <h2 id="package-manuals">📦 Package manuals</h2>
 
-- [`@sgx4u/ui`](./ui-core/README.md) — the framework-free core. Start with [Tokens](./ui-core/01-tokens.md), then [Behaviors](./ui-core/02-behaviors.md).
+- [`@sgx4u/ui`](./ui-core/README.md) — the framework-free core. Start with [Tokens](./ui-core/01-tokens.md), then [Behaviors](./ui-core/02-behaviors.md), then [Definitions](./ui-core/03-definitions.md).
 - [`@sgx4u/ui-react`](./ui-react/README.md) — the React layer. No chapters yet.
 
 <br />

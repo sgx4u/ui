@@ -1,0 +1,54 @@
+<div align="center">
+<h1 align="center">📐 Definitions 📐</h1>
+
+<h3 align="center">One Definition produces the Props schema, the Agent card, and the button checks.</h3>
+
+<p align="center">
+    <img src="https://img.shields.io/badge/CHAPTER_3-2563eb?style=for-the-badge&labelColor=353535" alt="Chapter 3" />
+    <img src="https://img.shields.io/badge/UI--CORE-db2777?style=for-the-badge&labelColor=353535" alt="Core" />
+</p>
+</div>
+
+<br />
+
+<h2 id="one-definition">📐 One Definition</h2>
+
+A [Definition](../../glossary.md#product-words) describes a [Component](../../glossary.md#product-words) once: its name, [Parts](../../glossary.md#product-words), [Props](../../glossary.md#product-words), [Variants](../../glossary.md#product-words), [Recipe](../../glossary.md#product-words), Behaviors, and [Accessibility pattern](../../glossary.md#product-words). `defineComponent` checks that description and rejects a bad one by the Component's name.
+
+From it, the library generates three things. A JSON Schema for the Props, so a Prop that was never declared is not allowed. An [Agent card](../../glossary.md#product-words), one line:
+
+```text
+Button: props label:text disabled:bool variant:primary|outline|ghost size:sm|md|lg
+```
+
+A boolean is `bool`. A list of text is `text[]`. An enum is its values joined with `|`. The button pattern also generates a `press` [Agent action](../../glossary.md#product-words) and a conformance suite the React layer can run in a browser. A button with no accessible name, the wrong role, a bad disabled state, or no keyboard path is reported.
+
+The styled Button itself lives with the React layer. This package holds the generator and the checks.
+
+```ts
+import { defineComponent } from "@sgx4u/ui";
+
+const button = defineComponent({
+    name: "Button",
+    description: "Starts an action.",
+    pattern: "button",
+    parts: [
+        {
+            name: "root",
+            element: "button",
+            role: "button",
+            nameRequired: true,
+        },
+    ],
+    props: [{ name: "label", type: "text", required: true }],
+    variants: [],
+    recipe: { variants: {} },
+    behaviors: ["press"],
+});
+```
+
+The dialog pattern is next. It is not built yet.
+
+<br />
+
+<p align="center"><b><a href="./02-behaviors.md">← Chapter 2: Behaviors</a> · <a href="./README.md">The core manual</a></b></p>

@@ -91,4 +91,4 @@ const bindings = focusTrap({
 
 <br />
 
-<p align="center"><b><a href="./01-tokens.md">← Chapter 1: Tokens</a> · <a href="./README.md">The core manual</a></b></p>
+<p align="center"><b><a href="./01-tokens.md">← Chapter 1: Tokens</a> · <a href="./03-definitions.md">Chapter 3: Definitions →</a></b></p>
