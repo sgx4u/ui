@@ -1,7 +1,7 @@
 <div align="center">
 <h1 align="center">🕹️ Behaviors 🕹️</h1>
 
-<h3 align="center">Interaction is written once. Press, and every later Behavior, share one change pipeline.</h3>
+<h3 align="center">Interaction is written once. Press, Dismiss, and Focus trap share one change pipeline.</h3>
 
 <p align="center">
     <img src="https://img.shields.io/badge/CHAPTER_2-2563eb?style=for-the-badge&labelColor=353535" alt="Chapter 2" />
@@ -45,7 +45,49 @@ const bindings = press({
 });
 ```
 
-Dismiss and Focus trap are the next Behaviors. They are not built yet.
+<br />
+
+<h2 id="dismiss">🚪 Dismiss</h2>
+
+[Dismiss](../../glossary.md#product-words) closes the top layer on Escape, an outside press, or focus leaving that layer. Layers share one stack from `createLayerStack`. The top layer is the last one opened. A layer underneath waits.
+
+Attach the listeners to `document`. An outside press does not happen on the layer itself. Closing commits `open` to false through the change pipeline, so a callback can cancel it and the layer stays open.
+
+```ts
+import { createChangePipeline, createLayerStack, dismiss } from "@sgx4u/ui";
+
+const stack = createLayerStack();
+const pipeline = createChangePipeline({ open: true });
+const bindings = dismiss({
+    stack,
+    pipeline,
+    layer,
+    open: true,
+    onDismiss() {
+        closeLayer();
+    },
+});
+```
+
+<br />
+
+<h2 id="focus-trap">🪤 Focus trap</h2>
+
+[Focus trap](../../glossary.md#product-words) keeps Tab and Shift+Tab inside the top layer. On open it focuses the first focusable element, or the element you pass as `initial`. On close it focuses the opener element, even when that opener has moved elsewhere in the page.
+
+While the layer is open, the page behind it is inert. The layer carries `data-scroll-lock="true"`. When the reader has asked for reduced motion, it also carries `data-reduced-motion="true"`. The Behavior does not write page styles and does not animate. Attach the Tab listener to `document`.
+
+```ts
+import { createLayerStack, focusTrap } from "@sgx4u/ui";
+
+const stack = createLayerStack();
+const bindings = focusTrap({
+    stack,
+    layer,
+    opener,
+    open: true,
+});
+```
 
 <br />
 

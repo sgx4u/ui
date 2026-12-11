@@ -38,7 +38,7 @@ SGX4U UI is the owner's own library, for his apps and sites. The first milestone
 
 <h2 id="where-it-stands">📍 Where it stands</h2>
 
-As of 2026-12-12 the repository holds the two packages, plus these docs. `@sgx4u/ui` compiles a Token file into CSS for a light and a dark Theme, and Press shares one change pipeline. `@sgx4u/ui-react` still has an empty public entry. Dismiss, Focus trap, Components, and the Page document are not written yet. The plan is complete and cut into small tasks, listed in [the brain](../brain/README.md#next-up). Some work is deliberately waiting: anything that needs the owner's separate `@sgx4u` toolkit has to wait until the toolkit is published, and the final tests and the Eval wait until the library is ready. The repository is private, and the earlier public npm package of the same name will be deleted by the owner before the new one is published.
+As of 2026-12-12 the repository holds the two packages, plus these docs. `@sgx4u/ui` compiles a Token file into CSS for a light and a dark Theme. Press, Dismiss, and Focus trap share one change pipeline. `@sgx4u/ui-react` still has an empty public entry. Components and the Page document are not written yet. The plan is complete and cut into small tasks, listed in [the brain](../brain/README.md#next-up). Some work is deliberately waiting: anything that needs the owner's separate `@sgx4u` toolkit has to wait until the toolkit is published, and the final tests and the Eval wait until the library is ready. The repository is private, and the earlier public npm package of the same name will be deleted by the owner before the new one is published.
 
 <br />
 
