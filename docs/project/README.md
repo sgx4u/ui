@@ -20,22 +20,22 @@
 
 This manual is written for someone who has never seen SGX4U UI. Read the chapters from top to bottom. Each one ends with a link to the next, so you never have to decide where to go.
 
-You do not need to read any code to follow it. Nothing of the library is built yet, so the chapters say plainly what is planned and what exists.
+You do not need to read any code to follow it. The core can compile Tokens. The rest of the library is still ahead, and the chapters say plainly what exists and what is planned.
 
 <br />
 
 <h2 id="reading-order">🧭 Reading order</h2>
 
-| #   | Chapter                                                                  | You will learn                                                               | Time  |
-| --- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ----- |
-| 1   | [What SGX4U UI is](./01-what-sgx4u-ui-is.md)                             | The problem, the idea of one Definition used two ways, and what is not built | 5 min |
-| 2   | [How the repository is laid out](./02-how-the-repository-is-laid-out.md) | The starter as it is, the two packages it will become, and how work flows    | 4 min |
+| #   | Chapter                                                                  | You will learn                                                             | Time  |
+| --- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ----- |
+| 1   | [What SGX4U UI is](./01-what-sgx4u-ui-is.md)                             | The problem, the idea of one Definition used two ways, and where it stands | 5 min |
+| 2   | [How the repository is laid out](./02-how-the-repository-is-laid-out.md) | The starter as it is, the two packages it will become, and how work flows  | 4 min |
 
 <br />
 
 <h2 id="package-manuals">📦 Package manuals</h2>
 
-- [`@sgx4u/ui`](./ui-core/README.md) — the framework-free core. No chapters yet; they are written while the package is built.
+- [`@sgx4u/ui`](./ui-core/README.md) — the framework-free core. Start with [Tokens](./ui-core/01-tokens.md).
 - [`@sgx4u/ui-react`](./ui-react/README.md) — the React layer. No chapters yet.
 
 <br />

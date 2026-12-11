@@ -3,7 +3,7 @@ id: ui-core/tokens
 type: module
 code: [packages/ui-core/src/tokens/]
 graph: [dir:packages/ui-core/src/tokens]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -33,7 +33,9 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/tokens/    planned; the compiler and the default Token file
+packages/ui-core/src/tokens/compile-tokens.ts           compileTokens and TokenCompileError
+packages/ui-core/src/tokens/compile-tokens.node.test.ts
+packages/ui-core/src/tokens/default.tokens.json         the default light and dark Token file
 ```
 
 <br />
@@ -91,5 +93,5 @@ Decisions only this module is affected by. A repo-wide decision goes in [`produc
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [Tokens](../../../../project/ui-core/01-tokens.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph

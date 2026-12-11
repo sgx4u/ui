@@ -40,7 +40,10 @@ test("built exports resolve types and code", async () => {
     const resolvedImport = import.meta.resolve("@sgx4u/ui");
     assert.match(resolvedImport, /\/dist\/index\.js$/);
     const imported = await import(resolvedImport);
-    assert.deepEqual(Object.keys(imported), []);
+    assert.deepEqual(Object.keys(imported).sort(), [
+        "TokenCompileError",
+        "compileTokens",
+    ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui");
     assert.match(resolvedRequire, /[/\\]dist[/\\]index\.cjs$/);
