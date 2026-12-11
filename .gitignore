@@ -1,16 +1,8 @@
 # Dependencies
 node_modules
 
-# Local env files
-.env
-.env.*
-!.env.example
-
 # Turbo
 .turbo
-
-# Vercel
-.vercel
 
 # Build and test outputs
 .next/
@@ -19,10 +11,3 @@ build
 dist
 coverage
 *.tgz
-
-# Debug
-npm-debug.log*
-
-# Misc
-.DS_Store
-*.pem
