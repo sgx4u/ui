@@ -41,11 +41,13 @@ test("built exports resolve types and code", async () => {
     assert.match(resolvedImport, /\/dist\/index\.js$/);
     const imported = await import(resolvedImport);
     assert.deepEqual(Object.keys(imported).sort(), [
+        "DefinitionError",
         "TokenCompileError",
         "compileTokens",
         "createChangePipeline",
         "createLayerStack",
         "defineBehavior",
+        "defineComponent",
         "dismiss",
         "focusTrap",
         "press",
