@@ -9,7 +9,7 @@ links:
     - brain/modules/ui-core/behaviors/README.md
 graph: []
 branch: task/ui-core-definitions-T-002
-pr: null
+pr: https://github.com/sgx4u/ui/pull/22
 created: 2026-12-06
 updated: 2026-12-12
 ---
