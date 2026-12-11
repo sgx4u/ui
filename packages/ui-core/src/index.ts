@@ -4,8 +4,9 @@
  * `compileTokens` turns a DTCG Token file into CSS. `defineBehavior`,
  * `press`, `dismiss`, and `focusTrap` bind interaction to a Part.
  * `defineComponent` generates a Props schema, an Agent card, and
- * conformance checks for the button and dialog patterns. The Page
- * document is a later task.
+ * conformance checks for the button and dialog patterns.
+ * `createPageDocument` and `applyBatch` change a Page document through
+ * add, update, and remove. The Agent tools are a later task.
  * Importing this module does no work.
  */
 export { TokenCompileError, compileTokens } from "./tokens/compile-tokens.js";
@@ -35,3 +36,24 @@ export type {
     DialogRun,
     JsonSchema,
 } from "./definitions/definition-types.js";
+export { PageError, createPageDocument } from "./page/page-document.js";
+export type {
+    CreatePageInput,
+    PageCatalog,
+    PageComponent,
+    PageDocument,
+    PageNode,
+} from "./page/page-document.js";
+export { applyBatch } from "./page/batch.js";
+export type {
+    ApplyBatchInput,
+    AppliedBatch,
+    BatchOutcome,
+    RejectedBatch,
+} from "./page/batch.js";
+export type {
+    AddOperation,
+    Operation,
+    RemoveOperation,
+    UpdateOperation,
+} from "./page/operations.js";

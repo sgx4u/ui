@@ -13,7 +13,7 @@
 <br />
 
 > [!IMPORTANT]
-> **Scope.** This folder follows the SGX4U docs standard in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. Both packages exist and build, and their public entries are still empty: the docs describe the library that later tasks fill in. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
+> **Scope.** This folder follows the SGX4U docs standard in its monorepo layout: one root `docs/`, with every package a top-level module of the brain and its own manual under `project/<pkg>/`. The packages are [`ui-core`](./brain/modules/ui-core/README.md) (`@sgx4u/ui`) and [`ui-react`](./brain/modules/ui-react/README.md) (`@sgx4u/ui-react`), plus the module [`repo`](./brain/modules/repo/README.md) for the workspace around them. Both packages exist and build. `@sgx4u/ui` exports Tokens, Behaviors, Definitions, and the Page document. `@sgx4u/ui-react` is still a shell. The `graph/` folder does not exist yet; [repo/T-007](./brain/modules/repo/T-007-adopt-codemap.md) creates it once the codemap tool is published.
 
 <br />
 
@@ -36,7 +36,7 @@
 
 <h2 id="where-to-start">🚪 Where to start</h2>
 
-- 🧑‍💻 **You are a person** who wants to understand the project: open [`project/README.md`](./project/README.md). It has two chapters about the whole repository, and the manuals of the two packages, which have no chapters yet because the packages are not built.
+- 🧑‍💻 **You are a person** who wants to understand the project: open [`project/README.md`](./project/README.md). It has two chapters about the whole repository, then the `@sgx4u/ui` manual. The React manual has no chapters yet.
 - 🤖 **You are an AI agent** (Claude Code, Codex, Gemini, Cursor or anything else): read [`AGENTS.md`](../AGENTS.md) at the repo root, then [`brain/README.md`](./brain/README.md). It lists the next task. Do not read the whole codebase.
 - ✍️ **You are writing or changing a doc**: follow the [Guide](./GUIDE.md). It holds the naming, frontmatter, statuses, colours and badges every file uses.
 
@@ -106,7 +106,7 @@ docs/
 │   ├── README.md                 reading order, then the list of package manuals
 │   ├── 01-what-sgx4u-ui-is.md
 │   ├── 02-how-the-repository-is-laid-out.md
-│   ├── ui-core/README.md         the @sgx4u/ui manual (no chapters yet)
+│   ├── ui-core/README.md         the @sgx4u/ui manual, then its chapters
 │   └── ui-react/README.md        the @sgx4u/ui-react manual (no chapters yet)
 ├── brain/                        the agent guide and second brain
 │   ├── README.md                 reading order, rules, generated Next up

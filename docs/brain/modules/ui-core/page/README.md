@@ -3,7 +3,7 @@ id: ui-core/page
 type: module
 code: [packages/ui-core/src/page/]
 graph: [dir:packages/ui-core/src/page]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -34,11 +34,11 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/page/    planned
-├── page-document   the shape, Node id generation          page/T-001
-├── operations      add, update, remove; JSON Patch inside page/T-001; move, setStyle page/T-002
-├── batch           validation, atomic apply, Result report page/T-001
-└── history         undo, redo, history limit, Origin      page/T-002
+packages/ui-core/src/page/
+├── page-document.ts   the shape, Node id generation          page/T-001
+├── operations.ts      add, update, remove; JSON Patch inside page/T-001; move, setStyle page/T-002
+├── batch.ts           validation, atomic apply, Result report page/T-001
+└── history            undo, redo, history limit, Origin      page/T-002
 
 Result report, applied:   { "ok": true, "changed": { "t2": ["highlighted"] }, "warnings": [] }
 Result report, rejected:  { "ok": false, "operation": 0, "reason": "PricingTier.highlighted expects boolean, received \"yes\"" }
@@ -102,5 +102,5 @@ Decisions only this module is affected by. A repo-wide decision goes in [`produc
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [Page document](../../../../project/ui-core/04-page-document.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph

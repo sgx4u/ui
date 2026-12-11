@@ -42,10 +42,13 @@ test("built exports resolve types and code", async () => {
     const imported = await import(resolvedImport);
     assert.deepEqual(Object.keys(imported).sort(), [
         "DefinitionError",
+        "PageError",
         "TokenCompileError",
+        "applyBatch",
         "compileTokens",
         "createChangePipeline",
         "createLayerStack",
+        "createPageDocument",
         "defineBehavior",
         "defineComponent",
         "dismiss",
