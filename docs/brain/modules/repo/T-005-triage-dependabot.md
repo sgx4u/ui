@@ -2,15 +2,15 @@
 id: repo/T-005
 title: Triage the open Dependabot pull requests
 type: task
-status: todo
+status: done
 depends_on: [repo/T-002]
 links:
     - brain/modules/repo/README.md
 graph: []
-branch: null
+branch: task/repo-T-005
 pr: null
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -21,7 +21,7 @@ updated: 2026-12-10
 <p align="center">
     <img src="https://img.shields.io/badge/T--005-0d9488?style=for-the-badge&labelColor=353535" alt="T-005" />
     <img src="https://img.shields.io/badge/REPO-ea580c?style=for-the-badge&labelColor=353535" alt="Module repo" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -60,15 +60,15 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] Every package named in #3, #4 and #5 is either at its patched version in the lockfile or reported as no longer present.
-- [ ] The full checks pass.
-- [ ] The pull request lists which Dependabot pull requests are now obsolete.
+- [✔] Every package named in #3, #4 and #5 is either at its patched version in the lockfile or reported as no longer present. `pnpm-lock.yaml` has only `nanoid@3.3.20` and `flatted@3.6.1`. `next` is in no `package.json` and no lockfile entry. [#3](https://github.com/sgx4u/ui/pull/3) is obsolete.
+- [✔] The full checks pass. `pnpm check` passed on 2026-12-12.
+- [✔] The pull request lists which Dependabot pull requests are now obsolete. [#3](https://github.com/sgx4u/ui/pull/3) is the only obsolete one. [#4](https://github.com/sgx4u/ui/pull/4) and [#5](https://github.com/sgx4u/ui/pull/5) were already merged.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] No manual chapter changes expected
+- [✔] No manual chapter changes expected. The manual does not mention these pull requests.
 
 <br />
 
@@ -76,4 +76,17 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-12 · Started on `task/repo-T-005`.
+- 2026-12-12 · [#4](https://github.com/sgx4u/ui/pull/4) and [#5](https://github.com/sgx4u/ui/pull/5) were merged on 2026-12-10. The lockfile already has `nanoid@3.3.20` and `flatted@3.6.1`, and no older copy of either. No bump in this branch.
+- 2026-12-12 · [#3](https://github.com/sgx4u/ui/pull/3) is obsolete. It bumps `next` in `apps/docs` and `apps/web`, which [Q-001](./README.md#open-questions) removed. `next` is not in the lockfile. The pull request was already closed on 2026-12-10, without merging. [#2](https://github.com/sgx4u/ui/pull/2) was the same `next` bump for `apps/web` and was closed without merging. A newer Next.js for those apps does not matter, so no open question.
+- 2026-12-12 · `pnpm check` passed. No lockfile change.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **No lockfile change.** The patched versions from #4 and #5 are already the only versions in `pnpm-lock.yaml`. No `package.json` pins `nanoid`, `flatted`, or `next`.
+- **Obsolete.** [#3](https://github.com/sgx4u/ui/pull/3) only. It is already closed. Nothing for the Owner to close.
+- **Not obsolete.** [#4](https://github.com/sgx4u/ui/pull/4) and [#5](https://github.com/sgx4u/ui/pull/5), both merged.
+- **Next.js.** [#2](https://github.com/sgx4u/ui/pull/2) does not become an open question. The apps it targeted are gone.
+- **Generated blocks.** `pnpm codemap` does not exist yet ([repo/T-007](./T-007-adopt-codemap.md)). The **Next up** list and the task tables were left as they are.
