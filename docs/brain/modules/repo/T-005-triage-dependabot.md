@@ -8,7 +8,7 @@ links:
     - brain/modules/repo/README.md
 graph: []
 branch: task/repo-T-005
-pr: null
+pr: https://github.com/sgx4u/ui/pull/17
 created: 2026-12-10
 updated: 2026-12-12
 ---
