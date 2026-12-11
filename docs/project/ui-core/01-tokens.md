@@ -33,9 +33,9 @@ const css = compileTokens(document);
 
 The result has three parts:
 
-- `:root` holds the light Theme, as custom properties named `--sgx-…`.
-- `.dark` holds the dark Theme, under the same names.
-- `@theme inline` maps those properties into Tailwind CSS 4 names, such as `--color-background` and `--font-sans`, each pointing at the matching `--sgx-…` property.
+- `:root` holds the light Theme under short names, such as `--background`, `--tone-1`, `--radius`, and `--font-inter`.
+- `.dark` holds the dark Theme under the same names.
+- `@theme inline` maps those names into Tailwind CSS 4. `--background` becomes `--color-background: var(--background)`. The fonts are `--font-inter`, `--font-engine`, `--font-playfair`, and `--font-samarkan`. One `--radius` becomes `--radius-sm`, `--radius-md`, `--radius-lg`, and `--radius-xl`.
 
 A colour is written as a 6-digit hex when it is fully opaque and the file includes a hex. Otherwise it is written as `color(srgb …)`. A dimension is a number of `px` or `rem`. A font family is a CSS font list, with names quoted when they need it.
 
@@ -55,7 +55,7 @@ Colour spaces other than `srgb`, dimension units other than `px` and `rem`, and 
 
 <h2 id="the-default-file">📁 The default file</h2>
 
-`packages/ui-core/src/tokens/default.tokens.json` is the library's starting look: the colours, the `0.5rem` radius, and the fonts of the earlier SGX4U UI, stored as DTCG data. The compiler does not load that file for you. Pass it, or a file of your own, to `compileTokens`.
+`packages/ui-core/src/tokens/default.tokens.json` is the starting theme. Its names follow [`packages/ui-core/styles/globals.css`](../../../packages/ui-core/styles/globals.css): the colour roles, the tone ramps, the `0.5rem` radius, and the four fonts. The colour numbers are that file's starting values, and they can be changed in the Token file. The compiler does not load either file for you. Pass the Token file, or one of your own, to `compileTokens`.
 
 <br />
 

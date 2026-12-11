@@ -5,7 +5,8 @@
  * Themes. Other groups are shared Tokens: they can be alias targets, and
  * they are not written into the CSS. Calling this function is the only
  * way a file is compiled. Importing this module does not read or compile
- * anything.
+ * anything. `:root` and `.dark` use the theme's short names, such as
+ * `--background`. `@theme inline` maps Tailwind names onto them.
  */
 
 const groupProperties = new Set([
@@ -116,9 +117,10 @@ export function compileTokens(document: unknown): string {
                 `is a ${dark.typeName} token, while light.${themePath} is a ${light.typeName} token.`,
             );
         }
+        const runtime = runtimeName(themePath, light.typeName);
         return {
-            runtime: `--sgx-${themePath.replaceAll(".", "-")}`,
-            theme: themeVariable(themePath, light.typeName),
+            runtime,
+            theme: themeDeclarations(themePath, light.typeName, runtime),
             light: light.css,
             dark: dark.css,
         };
@@ -135,7 +137,7 @@ export function compileTokens(document: unknown): string {
         ),
         block(
             "@theme inline",
-            lines.map((line) => `${line.theme}: var(${line.runtime});`),
+            lines.flatMap((line) => line.theme),
         ),
     ]
         .join("\n\n")
@@ -415,7 +417,6 @@ function fontFamilyCss(value: unknown, path: string): string {
                 );
             }
             if (genericFonts.has(name)) return name;
-            if (/^[A-Za-z][A-Za-z0-9-]*$/.test(name)) return name;
             return `"${name.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
         })
         .join(", ");
@@ -430,6 +431,48 @@ function themePaths(
         .filter((path) => path.startsWith(prefix))
         .map((path) => path.slice(prefix.length))
         .sort();
+}
+
+function runtimeName(
+    themePath: string,
+    typeName: ResolvedToken["typeName"],
+): string {
+    if (typeName === "color") {
+        const rest = themePath.startsWith("color.")
+            ? themePath.slice("color.".length)
+            : themePath;
+        return `--${rest.replaceAll(".", "-")}`;
+    }
+    if (typeName === "fontFamily") {
+        const rest = themePath.startsWith("font.")
+            ? themePath.slice("font.".length)
+            : themePath;
+        return `--font-${rest.replaceAll(".", "-")}`;
+    }
+    if (themePath === "radius") return "--radius";
+    if (themePath.startsWith("radius.")) {
+        return `--radius-${themePath.slice("radius.".length).replaceAll(".", "-")}`;
+    }
+    if (themePath.startsWith("spacing.")) {
+        return `--spacing-${themePath.slice("spacing.".length).replaceAll(".", "-")}`;
+    }
+    return `--${themePath.replaceAll(".", "-")}`;
+}
+
+function themeDeclarations(
+    themePath: string,
+    typeName: ResolvedToken["typeName"],
+    runtime: string,
+): string[] {
+    if (themePath === "radius") {
+        return [
+            `--radius-sm: calc(var(${runtime}) - 4px);`,
+            `--radius-md: calc(var(${runtime}) - 2px);`,
+            `--radius-lg: var(${runtime});`,
+            `--radius-xl: calc(var(${runtime}) + 4px);`,
+        ];
+    }
+    return [`${themeVariable(themePath, typeName)}: var(${runtime});`];
 }
 
 function themeVariable(

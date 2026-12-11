@@ -57,19 +57,23 @@ test("the default Token file compiles to light, dark, and @theme inline", () => 
     expect(css).toContain("\n.dark {\n");
     expect(css).toContain("\n@theme inline {\n");
     expect(css.endsWith("}\n")).toBe(true);
-    expect(css).toContain("    --sgx-color-background: #ffffff;");
-    expect(css).toContain("    --sgx-color-background: #171717;");
-    expect(css).toContain("    --sgx-color-primary-foreground: #ffffff;");
-    expect(css).toContain(
-        "    --color-background: var(--sgx-color-background);",
-    );
-    expect(css).toContain("    --sgx-radius-md: 0.5rem;");
-    expect(css).toContain("    --radius-md: var(--sgx-radius-md);");
-    expect(css).toContain("    --sgx-font-sans: Inter, sans-serif;");
-    expect(css).toContain('    --sgx-font-serif: "Playfair Display", serif;');
-    expect(css).toContain("    --font-sans: var(--sgx-font-sans);");
-    expect(css).toContain("    --sgx-color-border: #e5e5e5;");
-    expect(css).toContain("    --sgx-color-border: #737373;");
+    expect(css).toContain("    --background: #ffffff;");
+    expect(css).toContain("    --background: #171717;");
+    expect(css).toContain("    --primary-foreground: #ffffff;");
+    expect(css).toContain("    --color-background: var(--background);");
+    expect(css).toContain("    --tone-1: #06b6d4;");
+    expect(css).toContain("    --tone-1: #22d3ee;");
+    expect(css).toContain("    --color-tone-1: var(--tone-1);");
+    expect(css).toContain("    --radius: 0.5rem;");
+    expect(css).toContain("    --radius-sm: calc(var(--radius) - 4px);");
+    expect(css).toContain("    --radius-md: calc(var(--radius) - 2px);");
+    expect(css).toContain("    --radius-lg: var(--radius);");
+    expect(css).toContain("    --radius-xl: calc(var(--radius) + 4px);");
+    expect(css).toContain('    --font-inter: "Inter", sans-serif;');
+    expect(css).toContain('    --font-playfair: "Playfair Display", serif;');
+    expect(css).toContain("    --font-inter: var(--font-inter);");
+    expect(css).toContain("    --border: #e5e5e5;");
+    expect(css).toContain("    --border: #737373;");
     expect(css).not.toContain("{light.");
     expect(css).not.toContain("{dark.");
     expect(css.match(/\{/g)?.length).toBe(3);
@@ -101,9 +105,7 @@ test("the same Tokens compile to the same CSS when the keys are reordered", () =
     };
     const css = compileTokens(forward);
     expect(css).toBe(compileTokens(backward));
-    expect(css.indexOf("--sgx-color-a:")).toBeLessThan(
-        css.indexOf("--sgx-color-b:"),
-    );
+    expect(css.indexOf("--a:")).toBeLessThan(css.indexOf("--b:"));
 });
 
 test("aliases, references, and Tailwind namespaces resolve", () => {
@@ -147,18 +149,20 @@ test("aliases, references, and Tailwind namespaces resolve", () => {
         },
     };
     const css = compileTokens({ shared, ...themes(theme) });
-    expect(css).toContain("    --sgx-color-text: #ff0000;");
-    expect(css).toContain("    --sgx-color-ref: #ff0000;");
-    expect(css).toContain("    --color-paint-bg: var(--sgx-paint-bg);");
-    expect(css).toContain("    --sgx-paint-bg: color(srgb 0 1 0 / 1);");
-    expect(css).toContain("    --font-sans: var(--sgx-font-sans);");
-    expect(css).toContain("    --font-family-sans: var(--sgx-family-sans);");
-    expect(css).toContain("    --radius-md: var(--sgx-radius-md);");
-    expect(css).toContain("    --spacing-sm: var(--sgx-spacing-sm);");
-    expect(css).toContain("    --measure-md: var(--sgx-measure-md);");
-    expect(css).toContain("    --sgx-measure-md: 0px;");
-    expect(css).toContain("    --sgx-spacing-sm: 4px;");
-    expect(css).toContain("    --sgx-radius-md: 0.5rem;");
+    expect(css).toContain("    --text: #ff0000;");
+    expect(css).toContain("    --ref: #ff0000;");
+    expect(css).toContain("    --color-paint-bg: var(--paint-bg);");
+    expect(css).toContain("    --paint-bg: color(srgb 0 1 0 / 1);");
+    expect(css).toContain('    --font-sans: "Inter", sans-serif;');
+    expect(css).toContain("    --font-sans: var(--font-sans);");
+    expect(css).toContain('    --font-family-sans: "Inter";');
+    expect(css).toContain("    --font-family-sans: var(--font-family-sans);");
+    expect(css).toContain("    --radius-md: var(--radius-md);");
+    expect(css).toContain("    --spacing-sm: var(--spacing-sm);");
+    expect(css).toContain("    --measure-md: var(--measure-md);");
+    expect(css).toContain("    --measure-md: 0px;");
+    expect(css).toContain("    --spacing-sm: 4px;");
+    expect(css).toContain("    --radius-md: 0.5rem;");
     expect(css).not.toContain("shared");
 });
 
@@ -555,10 +559,10 @@ test("colour components of none, a translucent alpha, and quoted fonts compile",
             },
         }),
     );
-    expect(css).toContain("    --sgx-color-wash: color(srgb none 0 1 / 0.5);");
-    expect(css).toContain("    --sgx-color-solid: #0000ff;");
+    expect(css).toContain("    --wash: color(srgb none 0 1 / 0.5);");
+    expect(css).toContain("    --solid: #0000ff;");
     expect(css).toContain(
-        '    --sgx-font-display: sans-serif, Inter, "Playfair Display", "A\\"B", "A\\\\B";',
+        '    --font-display: sans-serif, "Inter", "Playfair Display", "A\\"B", "A\\\\B";',
     );
 });
 

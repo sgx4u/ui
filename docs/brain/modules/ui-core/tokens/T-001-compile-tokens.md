@@ -80,6 +80,7 @@ Newest last.
 
 - 2026-12-12 · Started on `task/ui-core-tokens-T-001`. The compiler, the default Token file, and the CSS for light and dark are the work of this branch.
 - 2026-12-12 · `compileTokens` reads a DTCG object and returns `:root`, `.dark`, and `@theme inline`. The default file uses the earlier library's colours, radius, and fonts as data. `pnpm check` passed.
+- 2026-12-12 · The CSS names follow `packages/ui-core/styles/globals.css`: short names such as `--background` on `:root` and `.dark`, and Tailwind names in `@theme inline`. The default file includes that theme's colour roles, tone ramps, one radius, and four fonts. The colour numbers are the starting values.
 
 <br />
 
@@ -87,7 +88,8 @@ Newest last.
 
 - **Public entry.** `packages/ui-core/src/index.ts` exports `compileTokens` and `TokenCompileError`. That is outside this task's file list, and so are `exports.test.mjs`, the package description, `packages/ui-core/README.md`, and `size-limit.config.js`. The empty entry was 0 B. The compiler measures 1.91 kB brotli, so the limit moved from 1 kB to 3 kB.
 - **The default file stays in source.** `package.json` `files` is still `dist` and `README.md`. The compiler does not import the JSON, so loading the package does not compile it. Callers pass a document in.
+- **CSS format.** `:root` and `.dark` use the short names from `packages/ui-core/styles/globals.css`, such as `--background` and `--font-inter`. `@theme inline` points Tailwind names at them, such as `--color-background: var(--background)`. One `radius` Token of `0.5rem` becomes `--radius-sm`, `--radius-md`, `--radius-lg`, and `--radius-xl` with the same `calc()` steps as that file. The stylesheet is the reference; the compiler does not import it. Keyframes and component rules in it are not Tokens.
 - **Shapes this compiler accepts.** Colour is `srgb` only. Dimension units are `px` and `rem`. A `$ref` must point at a Token `$value`. `$extends` and `$root` are rejected by name. Contrast is not checked; that is [ui-core/tokens/T-002](./T-002-contrast-gate.md).
-- **Default colours.** Semantic roles only, such as `background` and `primary`. The earlier library's tone ramps are not in the file.
+- **Starting values.** The default file includes the colour roles and the tone ramps. The hex numbers are the stylesheet's starting values, and they can be changed in the Token file.
 - **Docs that said the entry was empty.** The root README, the repo module's code block, and the manual chapters that described an empty core entry now say Tokens compile. The glossary did not change.
 - **Generated blocks.** `pnpm codemap` does not exist yet ([repo/T-007](../../repo/T-007-adopt-codemap.md)). The **Next up** list and the task tables were left as they are.

@@ -43,7 +43,7 @@ packages/ui-core/src/tokens/default.tokens.json         the default light and da
 <h2 id="rules">📏 Rules</h2>
 
 - Token files are DTCG Design Tokens Format Module 2025.10 JSON, with a light and a dark Theme.
-- The default Token file takes its colour ramps, radii and fonts from the earlier SGX4U UI library, as reference values only. None of that library's code is reused as is.
+- The default Token file takes its colour roles, tone ramps, radius, and fonts from [`packages/ui-core/styles/globals.css`](../../../../../packages/ui-core/styles/globals.css). Those numbers are starting values. The compiler does not import that stylesheet.
 - Every foreground and background pair declared in the Token file must pass WCAG 2.2 AA. The check uses `@sgx4u/contrast`, which is not installed and not replaced by a stand-in until the toolkit is published ([D-007](../../../product.md#d-007)).
 - Invariants that apply here: I-10 · I-11 → [product](../../../product.md#invariants).
 
