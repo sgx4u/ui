@@ -8,6 +8,7 @@ import type {
     ConformanceFinding,
     ConformanceSuite,
 } from "../definition-types.js";
+import { accessibleName } from "./accessible-name.js";
 
 const keys = ["Enter", " "] as const;
 
@@ -94,30 +95,6 @@ function foreignRole(root: ParentNode): string | null {
         if (role !== null && role !== "") return role;
     }
     return null;
-}
-
-function accessibleName(element: Element): string {
-    const labelled = element.getAttribute("aria-label");
-    if (labelled !== null && labelled.trim() !== "") return labelled.trim();
-    const fromIds = nameFromIds(element);
-    if (fromIds !== "") return fromIds;
-    const text = element.textContent;
-    if (text === null) return "";
-    return text.replace(/\s+/g, " ").trim();
-}
-
-function nameFromIds(element: Element): string {
-    const ids = element.getAttribute("aria-labelledby");
-    if (ids === null || ids.trim() === "") return "";
-    return ids
-        .trim()
-        .split(/\s+/)
-        .map(
-            (id) => element.ownerDocument.getElementById(id)?.textContent ?? "",
-        )
-        .join(" ")
-        .replace(/\s+/g, " ")
-        .trim();
 }
 
 function isDisabled(element: Element, ariaDisabled: string | null): boolean {
