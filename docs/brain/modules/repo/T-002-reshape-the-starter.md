@@ -9,7 +9,7 @@ links:
     - brain/product.md
 graph: []
 branch: task/repo-T-002
-pr: null
+pr: https://github.com/sgx4u/ui/pull/15
 created: 2026-12-06
 updated: 2026-12-12
 ---
