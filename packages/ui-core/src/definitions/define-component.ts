@@ -6,8 +6,10 @@
 
 import { agentCard } from "./agent-card.js";
 import { buttonConformance } from "./conformance/button.js";
+import { dialogConformance } from "./conformance/dialog.js";
 import { DefinitionError } from "./definition-error.js";
 import type {
+    AgentAction,
     ComponentDefinition,
     ComponentInput,
     PartInput,
@@ -44,47 +46,75 @@ export function defineComponent(input: ComponentInput): ComponentDefinition {
             "description must not be empty.",
         );
     }
-    if (input.pattern !== "button") {
+    if (input.pattern !== "button" && input.pattern !== "dialog") {
         throw new DefinitionError(
             componentName,
             `Accessibility pattern "${input.pattern}" is not supported.`,
         );
     }
-    const parts = validateParts(componentName, input.parts);
+    const pattern = input.pattern === "dialog" ? "dialog" : "button";
+    const parts = validateParts(componentName, input.parts, pattern);
     const props = validateProps(componentName, input.props);
     const variants = validateVariants(componentName, props, input.variants);
     const recipe = validateRecipe(componentName, variants, input.recipe);
-    const behaviorNames = validateBehaviors(componentName, input.behaviors);
+    const behaviorNames = validateBehaviors(
+        componentName,
+        input.behaviors,
+        pattern,
+    );
     return {
         name: input.name,
         description: input.description,
-        pattern: "button",
+        pattern,
         parts,
         props,
         variants,
         recipe,
         behaviors: behaviorNames,
-        actions: [
-            {
-                name: "press",
-                description: `Activate the ${input.name}.`,
-            },
-        ],
+        actions: actionsFor(input.name, pattern),
         schema: propsSchema(props),
         agentCard: agentCard(input.name, props),
-        conformance: buttonConformance(input.name),
+        conformance:
+            pattern === "dialog"
+                ? dialogConformance(input.name)
+                : buttonConformance(input.name),
     };
+}
+
+function actionsFor(
+    componentName: string,
+    pattern: "button" | "dialog",
+): readonly AgentAction[] {
+    if (pattern === "dialog") {
+        return [
+            {
+                name: "open",
+                description: `Open the ${componentName}.`,
+            },
+            {
+                name: "close",
+                description: `Close the ${componentName}.`,
+            },
+        ];
+    }
+    return [
+        {
+            name: "press",
+            description: `Activate the ${componentName}.`,
+        },
+    ];
 }
 
 function validateParts(
     componentName: string,
     parts: readonly PartInput[],
+    pattern: "button" | "dialog",
 ): readonly PartInput[] {
     if (parts.length === 0) {
         throw new DefinitionError(componentName, "needs at least one Part.");
     }
     const names = new Set<string>();
-    let buttonPart = false;
+    let matchesPattern = false;
     for (const part of parts) {
         if (names.has(part.name)) {
             throw new DefinitionError(
@@ -105,21 +135,35 @@ function validateParts(
                 `Part "${part.name}" needs an element.`,
             );
         }
-        if (
-            part.role === "button" &&
-            part.nameRequired === true &&
-            part.element === "button"
-        ) {
-            buttonPart = true;
-        }
+        if (pattern === "button" && isButtonPart(part)) matchesPattern = true;
+        if (pattern === "dialog" && isDialogPart(part)) matchesPattern = true;
     }
-    if (!buttonPart) {
-        throw new DefinitionError(
-            componentName,
-            'the button pattern needs a Part with element "button", role "button", and a required accessible name.',
-        );
+    if (!matchesPattern) {
+        throw new DefinitionError(componentName, patternPartMessage(pattern));
     }
     return parts.map((part) => ({ ...part }));
+}
+
+function isButtonPart(part: PartInput): boolean {
+    return (
+        part.role === "button" &&
+        part.nameRequired === true &&
+        part.element === "button"
+    );
+}
+
+function isDialogPart(part: PartInput): boolean {
+    return (
+        (part.role === "dialog" || part.role === "alertdialog") &&
+        part.nameRequired === true
+    );
+}
+
+function patternPartMessage(pattern: "button" | "dialog"): string {
+    if (pattern === "dialog") {
+        return 'the dialog pattern needs a Part with role "dialog" or "alertdialog" and a required title.';
+    }
+    return 'the button pattern needs a Part with element "button", role "button", and a required accessible name.';
 }
 
 function validateProps(
@@ -378,6 +422,7 @@ function validateRecipe(
 function validateBehaviors(
     componentName: string,
     names: readonly string[],
+    pattern: "button" | "dialog",
 ): readonly string[] {
     const seen = new Set<string>();
     for (const name of names) {
@@ -395,10 +440,22 @@ function validateBehaviors(
             );
         }
     }
-    if (!seen.has("press")) {
+    if (pattern === "button" && !seen.has("press")) {
         throw new DefinitionError(
             componentName,
             "the button pattern includes the press Behavior.",
+        );
+    }
+    if (pattern === "dialog" && !seen.has("dismiss")) {
+        throw new DefinitionError(
+            componentName,
+            "the dialog pattern includes the dismiss Behavior.",
+        );
+    }
+    if (pattern === "dialog" && !seen.has("focus-trap")) {
+        throw new DefinitionError(
+            componentName,
+            "the dialog pattern includes the focus-trap Behavior.",
         );
     }
     return [...names];

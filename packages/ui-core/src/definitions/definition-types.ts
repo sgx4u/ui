@@ -3,6 +3,8 @@
  * Prop types are `text`, `boolean`, `enum`, and `text-list`.
  */
 
+import type { ChangePipeline } from "../behaviors/change-pipeline.js";
+
 export type PartInput = {
     readonly name: string;
     readonly element: string;
@@ -84,7 +86,7 @@ export type JsonSchema = {
 };
 
 export type AgentAction = {
-    readonly name: "press";
+    readonly name: "press" | "open" | "close";
     readonly description: string;
 };
 
@@ -94,20 +96,34 @@ export type ConformanceFinding = {
         | "wrong-role"
         | "missing-name"
         | "bad-state"
-        | "not-keyboard";
+        | "not-keyboard"
+        | "missing-title"
+        | "not-modal"
+        | "close-not-recorded"
+        | "wrong-origin"
+        | "focus-not-returned";
     readonly message: string;
 };
 
+/**
+ * What the dialog suite needs once Dismiss and Focus trap are wired.
+ * The suite sends Escape and reads the pipeline and the opener.
+ */
+export type DialogRun = {
+    readonly pipeline: ChangePipeline;
+    readonly opener: HTMLElement;
+};
+
 export type ConformanceSuite = {
-    readonly pattern: "button";
-    readonly keys: readonly ["Enter", " "];
-    run(root: ParentNode): readonly ConformanceFinding[];
+    readonly pattern: "button" | "dialog";
+    readonly keys: readonly string[];
+    run(root: ParentNode, dialog?: DialogRun): readonly ConformanceFinding[];
 };
 
 export type ComponentDefinition = {
     readonly name: string;
     readonly description: string;
-    readonly pattern: "button";
+    readonly pattern: "button" | "dialog";
     readonly parts: readonly PartInput[];
     readonly props: readonly ValidProp[];
     readonly variants: readonly VariantInput[];

@@ -135,11 +135,11 @@ test.each([
     },
     {
         scenario: "an unsupported pattern",
-        detail: 'Component "Widget" Accessibility pattern "dialog" is not supported.',
+        detail: 'Component "Widget" Accessibility pattern "menu" is not supported.',
         patch: (input: ComponentInput) => ({
             ...input,
             name: "Widget",
-            pattern: "dialog",
+            pattern: "menu",
         }),
     },
     {
@@ -497,4 +497,93 @@ test.each([
     },
 ])("$scenario is rejected by name", ({ detail, patch }) => {
     expect(() => defineComponent(patch(buttonInput()))).toThrow(detail);
+});
+
+function dialogInput(): ComponentInput {
+    return {
+        name: "Dialog",
+        description: "Asks for a decision.",
+        pattern: "dialog",
+        parts: [
+            {
+                name: "root",
+                element: "div",
+                role: "dialog",
+                nameRequired: true,
+            },
+        ],
+        props: [{ name: "title", type: "text", required: true }],
+        variants: [],
+        recipe: { variants: {} },
+        behaviors: ["dismiss", "focus-trap"],
+    };
+}
+
+test("a Dialog Definition generates open and close actions", () => {
+    const defined = defineComponent(dialogInput());
+    expect(defined.pattern).toBe("dialog");
+    expect(defined.actions).toEqual([
+        { name: "open", description: "Open the Dialog." },
+        { name: "close", description: "Close the Dialog." },
+    ]);
+    expect(defined.conformance.pattern).toBe("dialog");
+    expect(defined.conformance.keys).toEqual(["Escape"]);
+    expect(defined.behaviors).toEqual(["dismiss", "focus-trap"]);
+    const alert = defineComponent({
+        ...dialogInput(),
+        name: "AlertDialog",
+        parts: [
+            {
+                name: "root",
+                element: "div",
+                role: "alertdialog",
+                nameRequired: true,
+            },
+        ],
+    });
+    expect(alert.actions[0]?.name).toBe("open");
+});
+
+test.each([
+    {
+        scenario: "a dialog without a title Part",
+        detail: 'Component "Dialog" the dialog pattern needs a Part with role "dialog" or "alertdialog" and a required title.',
+        patch: (input: ComponentInput) => ({
+            ...input,
+            parts: [{ name: "root", element: "div", role: "dialog" }],
+        }),
+    },
+    {
+        scenario: "a dialog Part with another role",
+        detail: 'Component "Dialog" the dialog pattern needs a Part with role "dialog" or "alertdialog" and a required title.',
+        patch: (input: ComponentInput) => ({
+            ...input,
+            parts: [
+                {
+                    name: "root",
+                    element: "div",
+                    role: "button",
+                    nameRequired: true,
+                },
+            ],
+        }),
+    },
+    {
+        scenario: "a dialog pattern without dismiss",
+        detail: 'Component "Dialog" the dialog pattern includes the dismiss Behavior.',
+        patch: (input: ComponentInput) => ({
+            ...input,
+            behaviors: ["focus-trap"],
+        }),
+    },
+    {
+        scenario: "a dialog pattern without focus-trap",
+        detail: 'Component "Dialog" the dialog pattern includes the focus-trap Behavior.',
+        patch: (input: ComponentInput) => ({
+            ...input,
+            behaviors: ["dismiss"],
+        }),
+    },
+])("$scenario is rejected by name", ({ detail, patch }) => {
+    expect(() => defineComponent(patch(dialogInput()))).toThrow(detail);
 });

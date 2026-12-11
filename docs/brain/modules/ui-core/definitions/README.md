@@ -43,6 +43,7 @@ packages/ui-core/src/definitions/
 The Agent card format is one line per type, for example
 PricingTier: props name:text price:text period:text features:text[] cta:text highlighted:bool
 An enum Prop is its values joined with `|`, such as `variant:primary|outline|ghost`.
+The dialog pattern requires a title, dismiss, and focus-trap, and it generates open and close actions.
 ```
 
 <br />

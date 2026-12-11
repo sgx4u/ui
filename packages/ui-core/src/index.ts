@@ -4,7 +4,8 @@
  * `compileTokens` turns a DTCG Token file into CSS. `defineBehavior`,
  * `press`, `dismiss`, and `focusTrap` bind interaction to a Part.
  * `defineComponent` generates a Props schema, an Agent card, and
- * button conformance checks. The Page document is a later task.
+ * conformance checks for the button and dialog patterns. The Page
+ * document is a later task.
  * Importing this module does no work.
  */
 export { TokenCompileError, compileTokens } from "./tokens/compile-tokens.js";
@@ -31,5 +32,6 @@ export type {
     ComponentInput,
     ConformanceFinding,
     ConformanceSuite,
+    DialogRun,
     JsonSchema,
 } from "./definitions/definition-types.js";

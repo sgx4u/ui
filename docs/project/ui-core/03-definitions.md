@@ -1,7 +1,7 @@
 <div align="center">
 <h1 align="center">📐 Definitions 📐</h1>
 
-<h3 align="center">One Definition produces the Props schema, the Agent card, and the button checks.</h3>
+<h3 align="center">One Definition produces the Props schema, the Agent card, and the pattern checks.</h3>
 
 <p align="center">
     <img src="https://img.shields.io/badge/CHAPTER_3-2563eb?style=for-the-badge&labelColor=353535" alt="Chapter 3" />
@@ -23,7 +23,9 @@ Button: props label:text disabled:bool variant:primary|outline|ghost size:sm|md|
 
 A boolean is `bool`. A list of text is `text[]`. An enum is its values joined with `|`. The button pattern also generates a `press` [Agent action](../../glossary.md#product-words) and a conformance suite the React layer can run in a browser. A button with no accessible name, the wrong role, a bad disabled state, or no keyboard path is reported.
 
-The styled Button itself lives with the React layer. This package holds the generator and the checks.
+The dialog pattern generates `open` and `close` actions. Its Part has role `dialog` or `alertdialog` and a required title, and it includes the dismiss and focus-trap Behaviors. The suite checks that title, `aria-modal`, and Escape. Escape carries the `user` Origin. A cancelled close leaves the dialog open. A close that sticks returns focus to the opener.
+
+The styled Button and Dialog live with the React layer. This package holds the generator and the checks.
 
 ```ts
 import { defineComponent } from "@sgx4u/ui";
@@ -46,8 +48,6 @@ const button = defineComponent({
     behaviors: ["press"],
 });
 ```
-
-The dialog pattern is next. It is not built yet.
 
 <br />
 
