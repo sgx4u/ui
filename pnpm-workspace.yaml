@@ -39,6 +39,15 @@ minimumReleaseAgeExclude:
     - "@turbo/windows-arm64@2.11.14"
     - turbo@2.11.14
 
+# Security floors for transitive dependencies that Dependabot flagged.
+# cross-spawn below 7.1.1 allows command and argument injection on Windows;
+# zod below 4.6.6 can exhaust memory on oversized constrained collections.
+# The caret keeps each on its current major. Remove an entry once every
+# package that pulls it in requires a fixed version on its own.
+overrides:
+    cross-spawn: ^7.1.1
+    zod: ^4.6.6
+
 # pnpm 11 reads only auth and registry settings from .npmrc, so install
 # behavior lives here. engineStrict rejects a Node version outside the root
 # engines range.
