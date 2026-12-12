@@ -36,9 +36,9 @@ updated: 2026-12-12
 ```text
 packages/ui-core/src/page/
 ├── page-document.ts   the shape, Node id generation          page/T-001
-├── operations.ts      add, update, remove; JSON Patch inside page/T-001; move, setStyle page/T-002
-├── batch.ts           validation, atomic apply, Result report page/T-001
-└── history            undo, redo, history limit, Origin      page/T-002
+├── operations.ts      add, update, remove, move, setStyle; JSON Patch inside
+├── batch.ts           validation, atomic apply, Result report
+└── history.ts         undo, redo, history limit, Origin
 
 Result report, applied:   { "ok": true, "changed": { "t2": ["highlighted"] }, "warnings": [] }
 Result report, rejected:  { "ok": false, "operation": 0, "reason": "PricingTier.highlighted expects boolean, received \"yes\"" }

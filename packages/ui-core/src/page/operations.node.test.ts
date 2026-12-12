@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { applyJsonPatch, compileRemove, compileUpdate } from "./operations.js";
+import {
+    applyJsonPatch,
+    compileRemove,
+    compileUpdate,
+    inversePatches,
+} from "./operations.js";
 import type { MutableDocument } from "./page-document.js";
 
 function document(): MutableDocument {
@@ -101,4 +106,16 @@ test("compile helpers tolerate a missing Node", () => {
         op: "remove",
         path: "/nodes/n1/children/0",
     });
+});
+
+test("the inverse of an array replace restores the old slot", () => {
+    const page = document();
+    const before = structuredClone(page);
+    const patches = [
+        { op: "replace" as const, path: "/nodes/n1/children/0", value: "n9" },
+    ];
+    const inverse = inversePatches(page, patches);
+    applyJsonPatch(page, patches);
+    applyJsonPatch(page, inverse);
+    expect(page).toEqual(before);
 });

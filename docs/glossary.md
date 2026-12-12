@@ -42,7 +42,7 @@
 - **Node** — One placed Component in a Page document, with a Node id, a type, Prop values and children. Not: element, instance, item.
 - **Node id** — The stable identifier of a Node. It never changes while the Node exists, including when it moves. Not: key, ref, path.
 - **Operation** — One named change to a Page document: `add`, `update`, `move`, `remove` or `setStyle`. Operations are plain data. Not: command, action, patch, edit.
-- **Origin** — Who caused a Change or an Operation: `user`, `agent` or `editor`. Not: source, actor, author.
+- **Origin** — Who caused a Change, an Operation, or a recorded Batch: `user`, `agent` or `editor`. A history entry keeps that Origin. Not: source, actor, author.
 - **Outline** — A compact text view of a Page document: each Node's id, type and key Prop values, without markup or styles. Not: snapshot, summary, tree dump.
 - **Page document** — A tree of Nodes that describes one page as data. Pages built by agents or visual editors are stored as Page documents, and code is generated from them. Not: spec, page JSON, layout, tree (alone).
 - **Part** — A named piece of a Component's markup, such as a Dialog's trigger, content and close button, with its element and role. Not: slot (when meaning markup), anatomy item, subcomponent.

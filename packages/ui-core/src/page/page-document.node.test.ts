@@ -128,6 +128,27 @@ test.each([
             nodes: { n1: { ...node("n1"), children: ["n2"] } },
         },
     },
+    {
+        name: "a style that is not an object",
+        document: {
+            root: "n1",
+            nodes: { n1: { ...node("n1"), style: null } },
+        },
+    },
+    {
+        name: "a style that is a list",
+        document: {
+            root: "n1",
+            nodes: { n1: { ...node("n1"), style: [] } },
+        },
+    },
+    {
+        name: "a style value that is not a string",
+        document: {
+            root: "n1",
+            nodes: { n1: { ...node("n1"), style: { gap: 1 } } },
+        },
+    },
 ])("$name is not a Page document", ({ document }) => {
     expect(pageDocumentProblem(document as PageDocument)).toBe(
         "the Page document is not valid",
@@ -139,7 +160,7 @@ test("a tree of Nodes is a Page document", () => {
         root: "n1",
         nodes: {
             n1: { ...node("n1"), children: ["n2"] },
-            n2: node("n2"),
+            n2: { ...node("n2"), style: { gap: "space.4" } },
         },
     };
     expect(pageDocumentProblem(page)).toBeUndefined();

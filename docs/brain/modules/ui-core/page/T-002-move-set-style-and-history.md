@@ -2,16 +2,16 @@
 id: ui-core/page/T-002
 title: move, setStyle, and undo and redo
 type: task
-status: todo
+status: done
 depends_on: [ui-core/page/T-001]
 links:
     - brain/modules/ui-core/page/README.md
     - brain/product.md
 graph: []
-branch: null
-pr: null
+branch: task/ui-core-page-T-002
+pr: https://github.com/sgx4u/ui/pull/24
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -22,7 +22,7 @@ updated: 2026-12-10
 <p align="center">
     <img src="https://img.shields.io/badge/T--002-0d9488?style=for-the-badge&labelColor=353535" alt="T-002" />
     <img src="https://img.shields.io/badge/UI--CORE_PAGE-db2777?style=for-the-badge&labelColor=353535" alt="Module ui-core/page" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -59,18 +59,18 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] move keeps Node ids and rejects cycles; Node ids survive any sequence of moves (property test).
-- [ ] setStyle accepts only allowed keys with Token names.
-- [ ] For any generated valid Batch, applying it and then undoing it gives an equal Page document, and redo gives back the result (property test).
-- [ ] Undo can be limited to one Origin, and history entries report their Origin.
-- [ ] The full checks pass.
+- [✔] move keeps Node ids and rejects cycles; Node ids survive any sequence of moves (property test).
+- [✔] setStyle accepts only allowed keys with Token names.
+- [✔] For any generated valid Batch, applying it and then undoing it gives an equal Page document, and redo gives back the result (property test).
+- [✔] Undo can be limited to one Origin, and history entries report their Origin.
+- [✔] The full checks pass.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] Glossary: Origin if the history sharpened it
-- [ ] Module README: Code
+- [✔] Glossary: Origin now includes a recorded Batch, and a history entry keeps it.
+- [✔] Module README: Code now lists `history.ts` beside the Operation files.
 
 <br />
 
@@ -78,4 +78,16 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-12 · Started on `task/ui-core-page-T-002`. Move, setStyle, undo and redo, and the skipped-heading warning are the work of this branch.
+- 2026-12-12 · `move` keeps Node ids and rejects a move into a Node's own subtree. `setStyle` accepts Token names on the Component's style keys. `undoBatch` and `redoBatch` apply the stored inverse and forward JSON Patch, and undo can require one Origin. `pnpm check` passed. The built entry is 9.47 kB brotli, so the limit is 10 kB.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **Outside the file list.** `src/index.ts` exports `createPageHistory`, `undoBatch`, and `redoBatch`, plus the history and move and setStyle types. `exports.test.mjs`, `package.json`, `packages/ui-core/README.md`, `size-limit.config.js`, the page chapter of the manual, the glossary Origin entry, and `docs/brain/modules/ui-core/README.md` changed with that.
+- **History.** The caller passes the limit to `createPageHistory`. The smallest limit is 1. There is no hidden default. A Batch is recorded only when both a history and an Origin are passed. A rejected Batch does not clear redo. A move that leaves the Node where it was records nothing and still clears redo.
+- **Style and headings.** A Token name is a dotted path such as `space.4` or `color.background`. A hex colour, a function colour, a single word, and a hyphenated class name are rejected. Style is stored on the Node, not in Props. `defineComponent` still has no style keys; the catalog's `styles` list is the allow-list (definitions Q-001 is unchanged). A heading is a Component whose pattern is `heading`, and its `level` Prop is the string `"1"` through `"6"`. A skip is a warning, not a rejection.
+- **Index.** A move index is the position after the Node has left its old parent.
+- **Size.** The brotli size of the built entry went from 8.26 kB to 9.47 kB. The limit in `size-limit.config.js` is now 10 kB.
+- **Generated blocks.** `pnpm codemap` does not exist yet ([repo/T-007](../../repo/T-007-adopt-codemap.md)). The **Next up** list and the task tables were left as they are.
