@@ -49,11 +49,14 @@ test("built exports resolve types and code", async () => {
         "createChangePipeline",
         "createLayerStack",
         "createPageDocument",
+        "createPageHistory",
         "defineBehavior",
         "defineComponent",
         "dismiss",
         "focusTrap",
         "press",
+        "redoBatch",
+        "undoBatch",
     ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui");

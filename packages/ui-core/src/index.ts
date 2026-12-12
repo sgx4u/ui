@@ -6,7 +6,9 @@
  * `defineComponent` generates a Props schema, an Agent card, and
  * conformance checks for the button and dialog patterns.
  * `createPageDocument` and `applyBatch` change a Page document through
- * add, update, and remove. The Agent tools are a later task.
+ * add, update, remove, move, and setStyle. `createPageHistory`,
+ * `undoBatch`, and `redoBatch` undo and redo those Batches.
+ * The Agent tools are a later task.
  * Importing this module does no work.
  */
 export { TokenCompileError, compileTokens } from "./tokens/compile-tokens.js";
@@ -51,9 +53,17 @@ export type {
     BatchOutcome,
     RejectedBatch,
 } from "./page/batch.js";
+export { createPageHistory, redoBatch, undoBatch } from "./page/history.js";
+export type {
+    HistoryEntry,
+    HistoryOutcome,
+    PageHistory,
+} from "./page/history.js";
 export type {
     AddOperation,
+    MoveOperation,
     Operation,
     RemoveOperation,
+    SetStyleOperation,
     UpdateOperation,
 } from "./page/operations.js";

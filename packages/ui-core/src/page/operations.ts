@@ -25,7 +25,25 @@ export type RemoveOperation = {
     readonly id: string;
 };
 
-export type Operation = AddOperation | UpdateOperation | RemoveOperation;
+export type MoveOperation = {
+    readonly op: "move";
+    readonly id: string;
+    readonly parent: string;
+    readonly index: number;
+};
+
+export type SetStyleOperation = {
+    readonly op: "setStyle";
+    readonly id: string;
+    readonly styles: Readonly<Record<string, string>>;
+};
+
+export type Operation =
+    | AddOperation
+    | UpdateOperation
+    | RemoveOperation
+    | MoveOperation
+    | SetStyleOperation;
 
 export type JsonPatch =
     | { readonly op: "add"; readonly path: string; readonly value: unknown }
@@ -88,6 +106,69 @@ export function compileRemove(
 }
 
 /**
+ * Removes `id` from its current parent and inserts it under `parentId`.
+ * `index` is the position after the Node has left its old parent.
+ * The same parent and the same index produce no patches.
+ */
+export function compileMove(
+    document: MutableDocument,
+    id: string,
+    parentId: string,
+    index: number,
+): readonly JsonPatch[] {
+    const oldParent = parentOf(document, id) as string;
+    const parent = document.nodes[oldParent] as MutableNode;
+    const oldIndex = parent.children.indexOf(id);
+    if (oldParent === parentId && oldIndex === index) return [];
+    return [
+        {
+            op: "remove",
+            path: `/nodes/${oldParent}/children/${oldIndex}`,
+        },
+        {
+            op: "add",
+            path: `/nodes/${parentId}/children/${index}`,
+            value: id,
+        },
+    ];
+}
+
+/**
+ * Writes Token names onto `style`. The first write adds the object.
+ * A later write replaces it, so undo can put the old object back.
+ */
+export function compileSetStyle(
+    document: MutableDocument,
+    id: string,
+    styles: Readonly<Record<string, string>>,
+): readonly JsonPatch[] {
+    const node = document.nodes[id] as MutableNode;
+    const next = { ...node.style, ...styles };
+    if (node.style === undefined) {
+        return [{ op: "add", path: `/nodes/${id}/style`, value: next }];
+    }
+    return [{ op: "replace", path: `/nodes/${id}/style`, value: next }];
+}
+
+/**
+ * The inverse of `patches`, to be applied in order to the document
+ * those patches produced. Each step is read from the document as it
+ * stood before that patch.
+ */
+export function inversePatches(
+    document: MutableDocument,
+    patches: readonly JsonPatch[],
+): JsonPatch[] {
+    const copy = structuredClone(document) as MutableDocument;
+    const inverse: JsonPatch[] = [];
+    for (const patch of patches) {
+        inverse.push(invertOne(copy, patch));
+        applyOne(copy, patch);
+    }
+    return inverse.reverse();
+}
+
+/**
  * Applies RFC 6902 add, remove and replace. Paths use `~0` and `~1`
  * escapes. The target is the working copy, never the caller’s document.
  *
@@ -121,6 +202,23 @@ function subtree(
         ids.push(...subtree(document, child, seen));
     }
     return ids;
+}
+
+function invertOne(target: MutableDocument, patch: JsonPatch): JsonPatch {
+    if (patch.op === "add") return { op: "remove", path: patch.path };
+    const tokens = pointer(patch.path);
+    let parent: unknown = target;
+    for (let index = 0; index < tokens.length - 1; index += 1) {
+        parent = step(parent, tokens[index] as string, false, patch.path);
+    }
+    const key = tokens[tokens.length - 1] as string;
+    const current = Array.isArray(parent)
+        ? parent[Number(key)]
+        : (parent as Record<string, unknown>)[key];
+    if (patch.op === "remove") {
+        return { op: "add", path: patch.path, value: structuredClone(current) };
+    }
+    return { op: "replace", path: patch.path, value: structuredClone(current) };
 }
 
 function applyOne(target: MutableDocument, patch: JsonPatch): void {

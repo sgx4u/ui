@@ -19,6 +19,7 @@ export type PageNode = {
     readonly type: string;
     readonly props: Readonly<Record<string, unknown>>;
     readonly children: readonly string[];
+    readonly style?: Readonly<Record<string, string>>;
 };
 
 export type PageDocument = {
@@ -36,6 +37,7 @@ export type PageComponent = {
     readonly pattern: string;
     readonly parts: readonly { readonly nameRequired?: boolean }[];
     readonly schema: JsonSchema;
+    readonly styles?: readonly string[];
 };
 
 export type PageCatalog = {
@@ -118,6 +120,9 @@ export function pageDocumentProblem(
         if (!Array.isArray(node.children)) {
             return "the Page document is not valid";
         }
+        if (Object.hasOwn(node, "style") && !stringMap(node.style)) {
+            return "the Page document is not valid";
+        }
         for (const child of node.children) {
             if (typeof child !== "string" || !Object.hasOwn(nodes, child)) {
                 return "the Page document is not valid";
@@ -132,6 +137,7 @@ export type MutableNode = {
     type: string;
     props: Record<string, unknown>;
     children: string[];
+    style?: Record<string, string>;
 };
 
 export type MutableDocument = {
@@ -218,6 +224,13 @@ export function withDefaults(
         next[key] = structuredClone(property.default);
     }
     return next;
+}
+
+function stringMap(value: unknown): value is Record<string, string> {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
+        return false;
+    }
+    return Object.values(value).every((item) => typeof item === "string");
 }
 
 function copyProps(

@@ -487,11 +487,11 @@ test("indexes, ids, parents, and containers are checked before anything changes"
     const cases = [
         {
             batch: [null],
-            reason: "operation is not add, update, or remove",
+            reason: "operation is not add, update, remove, move, or setStyle",
         },
         {
-            batch: [{ op: "move", id: "n1" }],
-            reason: "operation is not add, update, or remove",
+            batch: [{ op: "paint", id: "n1" }],
+            reason: "operation is not add, update, remove, move, or setStyle",
         },
         {
             batch: [{ op: "add", index: 0, type: "Button" }],
