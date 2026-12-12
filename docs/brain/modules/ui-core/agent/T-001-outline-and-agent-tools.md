@@ -10,7 +10,7 @@ links:
     - brain/product.md
 graph: []
 branch: task/ui-core-agent-T-001
-pr: null
+pr: https://github.com/sgx4u/ui/pull/26
 created: 2026-12-06
 updated: 2026-12-12
 ---
