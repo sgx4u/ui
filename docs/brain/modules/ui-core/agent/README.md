@@ -3,7 +3,7 @@ id: ui-core/agent
 type: module
 code: [packages/ui-core/src/agent/]
 graph: [dir:packages/ui-core/src/agent]
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -35,10 +35,11 @@ updated: 2026-12-10
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/src/agent/    planned
-├── outline        the Outline of a page or subtree         agent/T-001
-├── cards          Agent card lookup and the type index     agent/T-001
-└── tools          the three tools and their JSON Schemas   agent/T-001
+packages/ui-core/src/agent/
+├── outline.ts       one line per Node, indented by depth
+├── cards.ts         the type index and generated Agent cards
+├── tools.ts         read_outline, read_cards, and apply_batch
+└── count-tokens.ts  the fixed tokenizer
 
 An Outline, as in the Pricing example:
 s1 PricingSection heading="Simple pricing" columns=3
@@ -76,5 +77,5 @@ s1 PricingSection heading="Simple pricing" columns=3
 
 - Up: [brain](../../../README.md) · [product](../../../product.md)
 - Parent module: [`ui-core`](../README.md)
-- Manual: [`ui-core` manual](../../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [`ui-core` manual](../../../../project/ui-core/README.md), [Agent tools](../../../../project/ui-core/05-agent-tools.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../../repo/T-007-adopt-codemap.md) creates the graph

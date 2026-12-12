@@ -20,8 +20,8 @@
 
 - **Accessibility pattern** — The WAI-ARIA Authoring Practices pattern a Component follows, with the roles, names, states and keys it requires. Not: a11y config, ARIA spec.
 - **Agent action** — Something an agent may ask a running Component to do on a live page, such as `press` or `open`, declared in its Definition. The live-page bridge that calls it is a later spec. Not: method, command.
-- **Agent card** — A short, generated one-line text description of one Component's Props and children, given to an AI agent instead of the Component's source. For example `PricingTier: props name:text price:text period:text features:text[] cta:text highlighted:bool`. Not: manifest, docs, schema (for the text form).
-- **Agent tools** — The three tools an AI agent uses to work on a Page document: read the Outline, read Agent cards and apply a Batch. Not: API, functions, MCP server.
+- **Agent card** — A short, generated one-line text description of one Component's Props and children, given to an AI agent instead of the Component's source. Props are listed in the same order as the Outline. For example `PricingTier: props name:text price:text period:text cta:text features:text[] highlighted:bool`. Not: manifest, docs, schema (for the text form).
+- **Agent tools** — The three tools an AI agent uses to work on a Page document: `read_outline`, `read_cards`, and `apply_batch`. Not: API, functions, MCP server.
 - **Batch** — A list of Operations applied together, either all or none. Not: transaction, step list, changeset.
 - **Behavior** — A framework-free unit of interaction, such as Press, Dismiss or Focus trap, written once and shared by every Component that needs it. See [ui-core/behaviors](./brain/modules/ui-core/behaviors/README.md). Not: hook, engine, controller, machine.
 - **Block** — A Component made of other Components, defined as a saved tree of Nodes that exposes its own Props, such as the Pricing section. Inner Nodes change only through the Props the Block exposes. Not: section, module, template, composite.
@@ -43,7 +43,7 @@
 - **Node id** — The stable identifier of a Node. It never changes while the Node exists, including when it moves. Not: key, ref, path.
 - **Operation** — One named change to a Page document: `add`, `update`, `move`, `remove` or `setStyle`. Operations are plain data. Not: command, action, patch, edit.
 - **Origin** — Who caused a Change, an Operation, or a recorded Batch: `user`, `agent` or `editor`. A history entry keeps that Origin. Not: source, actor, author.
-- **Outline** — A compact text view of a Page document: each Node's id, type and key Prop values, without markup or styles. Not: snapshot, summary, tree dump.
+- **Outline** — A compact text view of a Page document. Each Node is one line, indented one space per depth, with its id, type and key Prop values, and never markup or styles. Not: snapshot, summary, tree dump.
 - **Page document** — A tree of Nodes that describes one page as data. Pages built by agents or visual editors are stored as Page documents, and code is generated from them. Not: spec, page JSON, layout, tree (alone).
 - **Part** — A named piece of a Component's markup, such as a Dialog's trigger, content and close button, with its element and role. Not: slot (when meaning markup), anatomy item, subcomponent.
 - **Press** — The Behavior that turns a pointer press, a click, Enter or Space into one activation, and handles disabled and pending states. Not: click handler, activation.

@@ -49,4 +49,4 @@ Inside, each Operation becomes a JSON Patch. You do not write those patches.
 
 <br />
 
-<p align="center"><b><a href="./03-definitions.md">← Chapter 3: Definitions</a> · <a href="./README.md">The core manual</a></b></p>
+<p align="center"><b><a href="./03-definitions.md">← Chapter 3: Definitions</a> · <a href="./README.md">The core manual</a> · <a href="./05-agent-tools.md">Chapter 5: Agent tools →</a></b></p>
