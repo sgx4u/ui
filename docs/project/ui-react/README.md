@@ -5,21 +5,21 @@
 
 <p align="center">
     <img src="https://img.shields.io/badge/START_HERE-2563eb?style=for-the-badge&labelColor=353535" alt="Start here" />
-    <img src="https://img.shields.io/badge/NO_CHAPTERS_YET-6b7280?style=for-the-badge&labelColor=353535" alt="No chapters yet" />
+    <img src="https://img.shields.io/badge/ONE_CHAPTER-16a34a?style=for-the-badge&labelColor=353535" alt="One chapter" />
 </p>
 </div>
 
 <br />
 
 > [!NOTE]
-> **Not written yet.** The package is not built, so there is nothing to explain as it is today. The first chapters are written by the tasks that build it, and any task that changes something a reader sees updates the chapter that tells it, in a friendly voice. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
+> **One chapter so far.** `Button` is ordinary JSX, with Press behind it and Recipe classes that follow the theme. Later chapters are written by the tasks that build Dialog, the Page document renderer, and the Pricing Block. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
 > The agent-facing description of the same package is the module [`ui-react`](../../brain/modules/ui-react/README.md).
 
 <br />
 
 <h2 id="reading-order">🎋 Reading order</h2>
 
-No chapters yet.
+1. [Button](./01-button.md) — `<Button variant="outline" size="lg" onPress={save}>Save</Button>`, including `asChild` and the server render.
 
 <br />
 

@@ -1,7 +1,11 @@
 /**
  * Public entry for `@sgx4u/ui-react`.
  *
- * The entry is empty on purpose. Button, Dialog, and the Page document
- * renderer are later tasks. Nothing here runs at import.
+ * `Button` is the styled button. `buttonDefinition` is its Definition.
+ * Dialog and the Page document renderer are later tasks.
+ * Importing this module does not touch the DOM.
  */
-export {};
+export { Button } from "./button/button.js";
+export type { ButtonProps } from "./button/button.js";
+export { buttonDefinition } from "./button/button-definition.js";
+export type { ButtonSize, ButtonVariant } from "./button/button-definition.js";

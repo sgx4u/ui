@@ -33,6 +33,8 @@ catalog:
     publint: ^0.3.25
     react: ^19.3.1
     react-dom: ^19.3.1
+    "@types/react": 19.3.3
+    "@types/react-dom": 19.3.0
     sherif: ^1.13.0
     size-limit: ^14.3.0
     tsdown: ^0.23.10

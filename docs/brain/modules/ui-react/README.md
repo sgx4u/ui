@@ -43,16 +43,12 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-react/       @sgx4u/ui-react exists (repo/T-002). The public entry is empty.
-├── src/index.ts   the one public entry
-├── package.json   private, MIT, types-first exports; React is a peer dependency only
-├── tsconfig.json  library.json then react.json
-├── tsdown.config.ts
-└── eslint.config.js   layer react
+packages/ui-react/       @sgx4u/ui-react. React is a peer dependency. `@sgx4u/ui` is the runtime dependency.
+├── src/index.ts                 Button and buttonDefinition
+├── src/layer/render-part.ts     one Part, with Behavior attributes, listeners, and asChild
+└── src/button/                  the styled Button, its Definition, and its Recipe
 
 Later tasks add these under src/:
-├── layer/        render a Definition's Parts with Behavior attributes and listeners, asChild, server rendering   T-001
-├── button/       the styled Button, with its Definition and Recipe   T-001
 ├── dialog/       the styled Dialog                                   T-002
 ├── renderer/     Page document to React elements                     T-003
 ├── blocks/       PricingSection, PricingTier and the layout Components   T-004
@@ -94,5 +90,5 @@ Copied-in source stays thin: markup, Recipe and wiring only.
 <h2 id="zoom">🔭 Zoom</h2>
 
 - Up: [brain](../../README.md) · [product](../../product.md)
-- Manual: [`ui-react` manual](../../../project/ui-react/README.md) (no chapters yet)
+- Manual: [`ui-react` manual](../../../project/ui-react/README.md), [Button](../../../project/ui-react/01-button.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../repo/T-007-adopt-codemap.md) creates the graph
