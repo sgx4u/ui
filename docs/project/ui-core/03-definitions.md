@@ -51,4 +51,4 @@ const button = defineComponent({
 
 <br />
 
-<p align="center"><b><a href="./02-behaviors.md">← Chapter 2: Behaviors</a> · <a href="./README.md">The core manual</a></b></p>
+<p align="center"><b><a href="./02-behaviors.md">← Chapter 2: Behaviors</a> · <a href="./04-page-document.md">Chapter 4: Page document →</a></b></p>

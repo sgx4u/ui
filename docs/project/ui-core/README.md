@@ -5,14 +5,14 @@
 
 <p align="center">
     <img src="https://img.shields.io/badge/START_HERE-2563eb?style=for-the-badge&labelColor=353535" alt="Start here" />
-    <img src="https://img.shields.io/badge/THREE_CHAPTERS-16a34a?style=for-the-badge&labelColor=353535" alt="Three chapters" />
+    <img src="https://img.shields.io/badge/FOUR_CHAPTERS-16a34a?style=for-the-badge&labelColor=353535" alt="Four chapters" />
 </p>
 </div>
 
 <br />
 
 > [!NOTE]
-> **Three chapters so far.** Tokens compile to CSS. Press, Dismiss, and Focus trap share one change pipeline. `defineComponent` generates a Props schema, an Agent card, and the button checks. Later chapters are written by the tasks that build the rest of the package, and any task that changes something a reader sees updates the chapter that tells it, in a friendly voice. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
+> **Four chapters so far.** Tokens compile to CSS. Press, Dismiss, and Focus trap share one change pipeline. `defineComponent` generates a Props schema, an Agent card, and the button and dialog checks. A Page document changes through add, update, and remove. Later chapters are written by the tasks that build the rest of the package, and any task that changes something a reader sees updates the chapter that tells it, in a friendly voice. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
 > The agent-facing description of the same package is the module [`ui-core`](../../brain/modules/ui-core/README.md).
 
 <br />
@@ -21,7 +21,8 @@
 
 1. [Tokens](./01-tokens.md) — a DTCG file with a light and a dark Theme, compiled to CSS.
 2. [Behaviors](./02-behaviors.md) — `defineBehavior`, the change pipeline, Press, Dismiss, and Focus trap.
-3. [Definitions](./03-definitions.md) — `defineComponent`, the Props schema, the Agent card, and the button checks.
+3. [Definitions](./03-definitions.md) — `defineComponent`, the Props schema, the Agent card, and the button and dialog checks.
+4. [Page document](./04-page-document.md) — add, update, and remove, in an atomic Batch.
 
 <br />
 

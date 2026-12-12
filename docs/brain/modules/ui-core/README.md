@@ -46,7 +46,7 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/        @sgx4u/ui exists (repo/T-002). The public entry exports compileTokens, defineBehavior, press, dismiss, focusTrap, and defineComponent.
+packages/ui-core/        @sgx4u/ui exists (repo/T-002). The public entry exports compileTokens, defineBehavior, press, dismiss, focusTrap, defineComponent, createPageDocument, and applyBatch.
 ├── src/index.ts   the one public entry
 ├── package.json   private, MIT, types-first exports, no React dependency
 ├── tsconfig.json  library.json then browser.json
@@ -89,5 +89,5 @@ Later tasks add these under src/:
 <h2 id="zoom">🔭 Zoom</h2>
 
 - Up: [brain](../../README.md) · [product](../../product.md)
-- Manual: [`ui-core` manual](../../../project/ui-core/README.md) (no chapters yet)
+- Manual: [`ui-core` manual](../../../project/ui-core/README.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../repo/T-007-adopt-codemap.md) creates the graph
