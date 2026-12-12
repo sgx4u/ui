@@ -33,7 +33,7 @@ test("workspace tooling is not on the npm publish list", () => {
     }
 });
 
-test("private presets keep version 0.0.0 so a library can pack", () => {
+test("private presets keep version 1.0.0 so a library can pack", () => {
     const configDirectory = path.join(repositoryRoot, "packages", "config");
 
     for (const entry of readdirSync(configDirectory, { withFileTypes: true })) {
@@ -47,7 +47,7 @@ test("private presets keep version 0.0.0 so a library can pack", () => {
             ),
         );
         assert.equal(packageManifest.private, true, entry.name);
-        assert.equal(packageManifest.version, "0.0.0", entry.name);
+        assert.equal(packageManifest.version, "1.0.0", entry.name);
     }
 });
 

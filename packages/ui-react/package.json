@@ -1,6 +1,6 @@
 {
     "name": "@sgx4u/ui-react",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "private": true,
     "description": "React layer of the SGX4U UI library. Button renders a Definition through Press, Dialog through Dismiss and Focus trap, renderPage turns a Page document into those Components, and the Pricing Block is a section of tiers. Recipe classes follow the light and dark Themes. Next.js Export is a later task.",
     "license": "MIT",
