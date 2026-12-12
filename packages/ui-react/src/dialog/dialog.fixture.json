@@ -1,0 +1,15 @@
+{
+    "agentCard": "Dialog: props title:text open:bool defaultOpen:bool modal:bool",
+    "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+            "title": { "type": "string" },
+            "open": { "type": "boolean" },
+            "defaultOpen": { "type": "boolean", "default": false },
+            "modal": { "type": "boolean", "default": true }
+        },
+        "required": ["title"],
+        "additionalProperties": false
+    }
+}
