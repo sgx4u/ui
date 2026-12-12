@@ -41,4 +41,4 @@ The Props schema and the Agent card are generated from the Dialog's Definition. 
 
 <br />
 
-<p align="center"><b><a href="./01-button.md">Button</a> · <a href="./README.md">The React manual</a></b></p>
+<p align="center"><b><a href="./01-button.md">Button</a> · <a href="./README.md">The React manual</a> · <a href="./03-page.md">A page</a></b></p>

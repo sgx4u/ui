@@ -45,6 +45,7 @@ test("built exports resolve types and code", async () => {
         "Dialog",
         "buttonDefinition",
         "dialogDefinition",
+        "renderPage",
     ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui-react");

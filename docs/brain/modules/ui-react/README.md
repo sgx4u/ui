@@ -44,13 +44,13 @@ In this order, after the module's own tasks:
 
 ```text
 packages/ui-react/       @sgx4u/ui-react. React is a peer dependency. `@sgx4u/ui` is the runtime dependency.
-├── src/index.ts                 Button, Dialog, and their Definitions
+├── src/index.ts                 Button, Dialog, renderPage, and the Definitions
 ├── src/layer/render-part.ts     one Part, with Behavior attributes, listeners, and asChild
 ├── src/button/                  the styled Button, its Definition, and its Recipe
-└── src/dialog/                  the styled Dialog, its Definition, and its Recipe
+├── src/dialog/                  the styled Dialog, its Definition, and its Recipe
+└── src/renderer/                Page document to React elements              T-003
 
 Later tasks add these under src/:
-├── renderer/     Page document to React elements                     T-003
 ├── blocks/       PricingSection, PricingTier and the layout Components   T-004
 └── export/       Next.js Export                                      ui-react/export
 
@@ -90,5 +90,5 @@ Copied-in source stays thin: markup, Recipe and wiring only.
 <h2 id="zoom">🔭 Zoom</h2>
 
 - Up: [brain](../../README.md) · [product](../../product.md)
-- Manual: [`ui-react` manual](../../../project/ui-react/README.md), [Button](../../../project/ui-react/01-button.md), [Dialog](../../../project/ui-react/02-dialog.md)
+- Manual: [`ui-react` manual](../../../project/ui-react/README.md), [Button](../../../project/ui-react/01-button.md), [Dialog](../../../project/ui-react/02-dialog.md), [a page](../../../project/ui-react/03-page.md)
 - Graph: the `dir:` node of this module's folder in `docs/graph/`, once [repo/T-007](../repo/T-007-adopt-codemap.md) creates the graph
