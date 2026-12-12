@@ -62,7 +62,8 @@ packages/config/              private presets built for this library on the tool
 packages/ui-core              `@sgx4u/ui`, private, MIT, Vitest in Node and Chromium,
                               publint, attw, size-limit, and the module-load boundary check   repo/T-003
                               compileTokens                                                 ui-core/tokens/T-001
-packages/ui-react             `@sgx4u/ui-react`, private, MIT, React as a peer only, empty public entry,
+packages/ui-react             `@sgx4u/ui-react`, private, MIT, React as a peer only,
+                              Button, Dialog, the Pricing Block, and renderPage,
                               the same runners and package checks   repo/T-003
 .github/                      ci, security, release and protected-files workflows; templates  repo/T-004
                               Chromium is installed in the test jobs   repo/T-003

@@ -36,7 +36,7 @@
 - **Eval** — A fixed set of 20 edit prompts run against the Agent tools and against plain code editing of the same page, scored on first-try validity and tokens per edit. See [repo/eval](./brain/modules/repo/eval/README.md). Not: benchmark, test suite (for this).
 - **Export** — Turning a Page document into a runnable Next.js app: pages, the Components they use, and the Theme CSS. Export goes one way; a Page document is never rebuilt from exported code. Not: compile, codegen, eject.
 - **Focus trap** — The Behavior that keeps focus inside a modal layer while it is open, and returns focus to the opener when it closes. Not: focus lock.
-- **Framework layer** — The package that renders Definitions in one UI framework. It puts each Part on the page with the Behavior's attributes and listeners. React (`@sgx4u/ui-react`) is the first, and it includes the styled Button. Not: adapter (in user-facing text), binding, wrapper.
+- **Framework layer** — The package that renders Definitions in one UI framework. It puts each Part on the page with the Behavior's attributes and listeners. React (`@sgx4u/ui-react`) is the first, and it includes the styled Button, Dialog, and Pricing Block, plus `renderPage`. Not: adapter (in user-facing text), binding, wrapper.
 - **Golden test** — A test that compares generated files with committed files byte for byte. Export uses them.
 - **Library ready** — The state declared by [repo/T-008](./brain/modules/repo/T-008-declare-library-ready.md): the first milestone's buildable stories pass, the manuals tell the truth, and the Owner has said "ready". It unlocks the public-entry tests and the Eval.
 - **Node** — One placed Component in a Page document, with a Node id, a type, Prop values and children. Not: element, instance, item.

@@ -41,7 +41,7 @@ SGX4U UI is a UI library for people and AI agents. Each Component is defined onc
 
 It exists because a UI library built only for developers makes an agent expensive and unreliable: to change one thing it must read the page source and the Component source and write code back, thousands of tokens per edit, checked only by building. Libraries that put behavior inside each Component also behave unevenly, because every Component re-implements keyboard handling, focus and dismissal. Here a Behavior is written once and shared, and the agent only ever sees an Outline and short Agent cards.
 
-Where it stands (2026-12-12): the first milestone is planned in full. [repo/T-002](./modules/repo/T-002-reshape-the-starter.md) has added the two packages with empty public entries. None of the library behavior is built. The next step is [repo/T-003](./modules/repo/T-003-checks-and-boundary.md).
+Where it stands (2026-12-12): stories 1 to 4 and 6 to 15 of the [first milestone](#first-milestone) are built, and each one has a passing test. Stories 5, 16 and 17 wait for the toolkit or for the Owner to declare the library ready. The public-entry tests wait for that declaration. Nothing is published to npm.
 
 The human version of this story is the [manual](../project/README.md). The words used here are defined in the [glossary](../glossary.md).
 
@@ -51,9 +51,9 @@ The human version of this story is the [manual](../project/README.md). The words
 
 ```text
 name        SGX4U UI: Components defined once, used as JSX and as a Page document
-today       a pnpm 12 + Turborepo 2 workspace: Node 22.22.1+ · TypeScript 7 · two private library packages with empty public entries · presets in packages/config
+today       a pnpm 12 + Turborepo 2 workspace: Node 22.22.1+ · TypeScript 7 · Vitest in Node and Chromium · @sgx4u/ui and @sgx4u/ui-react, private packages under MIT · Tokens, Behaviors, Definitions, the Page document, Agent tools, Button, Dialog, the Pricing Block and renderPage
 tooling     Prettier · commitlint · Lefthook · lint-staged · sherif · Changesets · tsdown · CI, release and security workflows (toolkit conventions, copied by hand, repo/T-004 and repo/T-002)
-planned     Vitest in Node and Chromium · Tailwind CSS 4 · DTCG Tokens · library behavior inside the two packages
+planned     contrast gate, provider tool formats and Next.js Export after the toolkit is published · public-entry tests and the Eval after the Owner says the library is ready · the first npm publish in repo/T-009
 packages    @sgx4u/ui (packages/ui-core, framework-free) · @sgx4u/ui-react (packages/ui-react, React layer)   → repo/T-002
 modules     repo (eval) · ui-core (tokens · behaviors · definitions · page · agent) · ui-react (export)   → README.md#modules
 branches    develop (default, PR only) · beta · production · release/** (README Releases) · work on task/<module path with - for />-T-nnn

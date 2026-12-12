@@ -20,7 +20,7 @@
 
 This manual is written for someone who has never seen SGX4U UI. Read the chapters from top to bottom. Each one ends with a link to the next, so you never have to decide where to go.
 
-You do not need to read any code to follow it. The core can compile Tokens. The rest of the library is still ahead, and the chapters say plainly what exists and what is planned.
+You do not need to read any code to follow it. The core compiles Tokens, ships Press, Dismiss, and Focus trap, and holds the Page document and the Agent tools. The React layer renders Button, Dialog, the Pricing Block, and a Page document. Contrast, Next.js export, and the Eval are still ahead, and the chapters say plainly what exists and what is planned.
 
 <br />
 
