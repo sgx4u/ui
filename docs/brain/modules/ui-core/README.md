@@ -46,7 +46,7 @@ In this order, after the module's own tasks:
 <h2 id="code">🧩 Code</h2>
 
 ```text
-packages/ui-core/        @sgx4u/ui exists (repo/T-002). The public entry exports compileTokens, defineBehavior, press, dismiss, focusTrap, defineComponent, createPageDocument, applyBatch, createPageHistory, undoBatch, and redoBatch.
+packages/ui-core/        @sgx4u/ui exists (repo/T-002). The public entry exports compileTokens, defineBehavior, press, dismiss, focusTrap, defineComponent, expandBlock, changeBlock, createPageDocument, applyBatch, createPageHistory, undoBatch, and redoBatch.
 ├── src/index.ts   the one public entry
 ├── package.json   private, MIT, types-first exports, no React dependency
 ├── tsconfig.json  library.json then browser.json

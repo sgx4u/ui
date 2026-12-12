@@ -4,6 +4,7 @@
  */
 
 import type { ChangePipeline } from "../behaviors/change-pipeline.js";
+import type { BlockMarkup } from "./blocks/block-markup.js";
 
 export type PartInput = {
     readonly name: string;
@@ -41,6 +42,7 @@ export type ComponentInput = {
     readonly variants: readonly VariantInput[];
     readonly recipe: RecipeInput;
     readonly behaviors: readonly string[];
+    readonly markup?: unknown;
 };
 
 export type ValidProp =
@@ -115,7 +117,7 @@ export type DialogRun = {
 };
 
 export type ConformanceSuite = {
-    readonly pattern: "button" | "dialog";
+    readonly pattern: "button" | "dialog" | "block";
     readonly keys: readonly string[];
     run(root: ParentNode, dialog?: DialogRun): readonly ConformanceFinding[];
 };
@@ -123,12 +125,13 @@ export type ConformanceSuite = {
 export type ComponentDefinition = {
     readonly name: string;
     readonly description: string;
-    readonly pattern: "button" | "dialog";
+    readonly pattern: "button" | "dialog" | "block";
     readonly parts: readonly PartInput[];
     readonly props: readonly ValidProp[];
     readonly variants: readonly VariantInput[];
     readonly recipe: RecipeInput;
     readonly behaviors: readonly string[];
+    readonly markup?: BlockMarkup;
     readonly actions: readonly AgentAction[];
     readonly schema: JsonSchema;
     readonly agentCard: string;

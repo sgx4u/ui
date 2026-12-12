@@ -38,7 +38,7 @@ packages/ui-core/src/definitions/
 ├── schema.ts             Props to JSON Schema              definitions/T-001
 ├── agent-card.ts         the one-line card generator       definitions/T-001
 ├── conformance/          generated checks per pattern      definitions/T-001 (button), definitions/T-002 (dialog)
-└── blocks                Blocks: markup as a tree of Nodes definitions/T-003
+└── blocks/               Block markup, expand, and edits   definitions/T-003
 
 The Agent card format is one line per type, for example
 PricingTier: props name:text price:text period:text features:text[] cta:text highlighted:bool

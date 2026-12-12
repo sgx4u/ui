@@ -25,6 +25,8 @@ A boolean is `bool`. A list of text is `text[]`. An enum is its values joined wi
 
 The dialog pattern generates `open` and `close` actions. Its Part has role `dialog` or `alertdialog` and a required title, and it includes the dismiss and focus-trap Behaviors. The suite checks that title, `aria-modal`, and Escape. Escape carries the `user` Origin. A cancelled close leaves the dialog open. A close that sticks returns focus to the opener.
 
+A Block is a Definition with `pattern: "block"` and markup: a saved tree of Nodes. A Node prop is either a fixed value or the name of one of the Block's Props. `expandBlock` fills that tree from the Props. `changeBlock` writes a Prop, or an inner Node the markup marks as exposed. It rejects adding, removing, or writing a Node the Block does not expose. The schema and the Agent card are generated the same way as for any other Definition. A Block has no Agent actions. The concrete Pricing Block lives with the React layer.
+
 The styled Button and Dialog live with the React layer. This package holds the generator and the checks.
 
 ```ts

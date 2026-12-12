@@ -24,7 +24,7 @@
 - **Agent tools** — The three tools an AI agent uses to work on a Page document: read the Outline, read Agent cards and apply a Batch. Not: API, functions, MCP server.
 - **Batch** — A list of Operations applied together, either all or none. Not: transaction, step list, changeset.
 - **Behavior** — A framework-free unit of interaction, such as Press, Dismiss or Focus trap, written once and shared by every Component that needs it. See [ui-core/behaviors](./brain/modules/ui-core/behaviors/README.md). Not: hook, engine, controller, machine.
-- **Block** — A Component made of other Components, defined as a saved tree of Nodes that exposes its own Props, such as the Pricing section. Not: section, module, template, composite.
+- **Block** — A Component made of other Components, defined as a saved tree of Nodes that exposes its own Props, such as the Pricing section. Inner Nodes change only through the Props the Block exposes. Not: section, module, template, composite.
 - **Change** — One state update that goes through the single change pipeline, carrying its Origin, which callbacks can see and cancel. A value identical to the current one is not a Change. Not: event, mutation, update (for state).
 - **Code baseline** — The plain code-editing side of the Eval: the agent reads and edits the exported page source. Not: control, old way.
 - **Component** — A reusable piece of interface, such as a Button or a Dialog, that has one Definition. Not: element, widget, primitive.
