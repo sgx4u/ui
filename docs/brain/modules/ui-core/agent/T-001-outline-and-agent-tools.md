@@ -2,17 +2,17 @@
 id: ui-core/agent/T-001
 title: Outline and Agent tools
 type: task
-status: todo
+status: done
 depends_on: [ui-core/page/T-002]
 links:
     - brain/modules/ui-core/agent/README.md
     - brain/modules/ui-core/page/README.md
     - brain/product.md
 graph: []
-branch: null
-pr: null
+branch: task/ui-core-agent-T-001
+pr: https://github.com/sgx4u/ui/pull/26
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 <div align="center">
@@ -23,7 +23,7 @@ updated: 2026-12-10
 <p align="center">
     <img src="https://img.shields.io/badge/T--001-0d9488?style=for-the-badge&labelColor=353535" alt="T-001" />
     <img src="https://img.shields.io/badge/UI--CORE_AGENT-db2777?style=for-the-badge&labelColor=353535" alt="Module ui-core/agent" />
-    <img src="https://img.shields.io/badge/STATUS_-_TODO-6b7280?style=for-the-badge&labelColor=353535" alt="Status: todo" />
+    <img src="https://img.shields.io/badge/STATUS_-_DONE-16a34a?style=for-the-badge&labelColor=353535" alt="Status: done" />
 </p>
 </div>
 
@@ -61,18 +61,18 @@ Tick each box only when a test or check proves it.
 
 Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open one as `- [ ]`. Never write `- [x]` or `- [X]`.
 
-- [ ] The Outline for the Pricing example matches the documented format (fixtures).
-- [ ] Agent cards are generated from Definitions, never written by hand.
-- [ ] The three tools have JSON Schemas that validate their own examples, and a scripted call sequence performs the example edit "highlight Team instead of Pro, and make its button say Start your team" and its rejection case.
-- [ ] Tool output sizes are measured and recorded.
-- [ ] The full checks pass.
+- [✔] The Outline for the Pricing example matches the documented format (fixtures).
+- [✔] Agent cards are generated from Definitions, never written by hand.
+- [✔] The three tools have JSON Schemas that validate their own examples, and a scripted call sequence performs the example edit "highlight Team instead of Pro, and make its button say Start your team" and its rejection case.
+- [✔] Tool output sizes are measured and recorded.
+- [✔] The full checks pass.
 
 <br />
 
 <h2 id="docs-to-update">📝 Docs to update</h2>
 
-- [ ] Glossary: Outline, Agent card, Agent tools
-- [ ] Module README: Code
+- [✔] Glossary: Outline now describes the indented line. Agent card lists Props in Outline order, so `cta` comes before `features`. Agent tools names `read_outline`, `read_cards`, and `apply_batch`.
+- [✔] Module README: Code now lists `outline.ts`, `cards.ts`, `tools.ts`, and `count-tokens.ts`.
 
 <br />
 
@@ -80,4 +80,15 @@ Tick a done item as `- [✔]` (U+2714, a heavy check mark), and leave an open on
 
 Newest last.
 
-Not started yet.
+- 2026-12-12 · Started on `task/ui-core-agent-T-001`. The Outline, the generated cards, and the three tools are the work of this branch.
+- 2026-12-12 · The Pricing Outline matches the documented three lines and is 57 tokens. The edit page's Outline is 80. The PricingTier card reply is 26. The apply report is 44. `countTokens` is a fixed splitter because no model tokenizer is installed. A Batch that sets an unknown Prop is rejected and the document is unchanged. `pnpm check` passed. The built entry is 11.43 kB brotli, so the limit is 12 kB.
+
+<br />
+
+<h2 id="handoff">🤝 Handoff</h2>
+
+- **Outside the file list.** `src/index.ts` exports `outlinePage`, `readAgentCards`, `agentTools`, `callAgentTool`, and `countTokens`. `exports.test.mjs`, `package.json`, `packages/ui-core/README.md`, and `size-limit.config.js` changed with that. The manual gained [chapter 5](../../../../project/ui-core/05-agent-tools.md). The core manual index, the project reading list, and the page chapter's footer link to it. The definitions module README's card example lists `cta` before `features`, matching the Outline.
+- **What the tools are.** `read_outline` writes the Outline. `read_cards` returns the index and the Definition's generated card. `apply_batch` returns the Result report as JSON and replaces the document only when the Batch applies. Each description says page text is data, not instructions. The schema check is a small matcher for this schema shape. It is not a JSON Schema library.
+- **Tokenizer.** `countTokens` splits on words and on single marks such as `=` and `"`. Spaces are not tokens. The counts above are the ones the tests lock in.
+- **Size.** The brotli size of the built entry went from 10.58 kB to 11.43 kB. The limit in `size-limit.config.js` is now 12 kB.
+- **Generated blocks.** `pnpm codemap` does not exist yet ([repo/T-007](../../repo/T-007-adopt-codemap.md)). The **Next up** list and the task tables were left as they are.

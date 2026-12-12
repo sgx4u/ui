@@ -9,7 +9,8 @@
  * `createPageDocument` and `applyBatch` change a Page document through
  * add, update, remove, move, and setStyle. `createPageHistory`,
  * `undoBatch`, and `redoBatch` undo and redo those Batches.
- * The Agent tools are a later task.
+ * `outlinePage`, `readAgentCards`, and `callAgentTool` are the three
+ * Agent tools. `countTokens` measures their text.
  * Importing this module does no work.
  */
 export { TokenCompileError, compileTokens } from "./tokens/compile-tokens.js";
@@ -79,3 +80,14 @@ export type {
     SetStyleOperation,
     UpdateOperation,
 } from "./page/operations.js";
+export { readAgentCards } from "./agent/cards.js";
+export { countTokens } from "./agent/count-tokens.js";
+export { outlinePage } from "./agent/outline.js";
+export { agentTools, callAgentTool } from "./agent/tools.js";
+export type {
+    AgentSession,
+    AgentTool,
+    AgentToolResult,
+    ToolSchema,
+    ToolSchemaProperty,
+} from "./agent/tools.js";
