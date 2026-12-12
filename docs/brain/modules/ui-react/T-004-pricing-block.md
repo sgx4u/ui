@@ -11,7 +11,7 @@ links:
     - brain/product.md
 graph: []
 branch: task/ui-react-T-004
-pr: null
+pr: https://github.com/sgx4u/ui/pull/30
 created: 2026-12-06
 updated: 2026-12-12
 ---
