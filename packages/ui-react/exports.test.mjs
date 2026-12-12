@@ -31,7 +31,7 @@ test("takes React only as a peer dependency", () => {
         "react",
         "react-dom",
     ]);
-    assert.equal(manifest.dependencies, undefined);
+    assert.deepEqual(manifest.dependencies, { "@sgx4u/ui": "workspace:*" });
     assert.equal(Object.hasOwn(manifest.devDependencies, "react"), false);
     assert.equal(Object.hasOwn(manifest.devDependencies, "react-dom"), false);
 });
@@ -40,7 +40,10 @@ test("built exports resolve types and code", async () => {
     const resolvedImport = import.meta.resolve("@sgx4u/ui-react");
     assert.match(resolvedImport, /\/dist\/index\.js$/);
     const imported = await import(resolvedImport);
-    assert.deepEqual(Object.keys(imported), []);
+    assert.deepEqual(Object.keys(imported).sort(), [
+        "Button",
+        "buttonDefinition",
+    ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui-react");
     assert.match(resolvedRequire, /[/\\]dist[/\\]index\.cjs$/);

@@ -1,0 +1,23 @@
+{
+    "agentCard": "Button: props label:text disabled:bool variant:primary|outline|ghost size:sm|md|lg",
+    "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+            "label": { "type": "string" },
+            "disabled": { "type": "boolean", "default": false },
+            "variant": {
+                "type": "string",
+                "enum": ["primary", "outline", "ghost"],
+                "default": "primary"
+            },
+            "size": {
+                "type": "string",
+                "enum": ["sm", "md", "lg"],
+                "default": "md"
+            }
+        },
+        "required": ["label"],
+        "additionalProperties": false
+    }
+}

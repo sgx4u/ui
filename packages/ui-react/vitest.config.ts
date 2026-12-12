@@ -5,8 +5,8 @@ import { defineConfig, type ViteUserConfig } from "vitest/config";
 const coverage = {
     provider: "v8" as const,
     reporter: ["text"],
-    include: ["src/**/*.ts"],
-    exclude: ["src/**/*.test.ts"],
+    include: ["src/**/*.ts", "src/**/*.tsx"],
+    exclude: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     thresholds: {
         lines: 100,
         branches: 100,

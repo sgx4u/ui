@@ -2,7 +2,7 @@
     "name": "@sgx4u/ui-react",
     "version": "0.0.0",
     "private": true,
-    "description": "React layer of the SGX4U UI library. The public entry is empty until later tasks add Button, Dialog, and the Page document renderer.",
+    "description": "React layer of the SGX4U UI library. Button renders a Definition through Press, with Recipe classes for the light and dark Themes. Dialog and the Page document renderer are later tasks.",
     "license": "MIT",
     "author": "Subhajit Ghosh",
     "type": "module",
@@ -46,6 +46,8 @@
         "@repo/tsdown-config": "workspace:*",
         "@repo/vitest-config": "workspace:*",
         "@size-limit/preset-small-lib": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
         "@vitest/browser-playwright": "catalog:",
         "@vitest/coverage-v8": "catalog:",
         "eslint": "catalog:",
@@ -55,6 +57,9 @@
         "tsdown": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:"
+    },
+    "dependencies": {
+        "@sgx4u/ui": "workspace:*"
     },
     "peerDependencies": {
         "react": "catalog:",
