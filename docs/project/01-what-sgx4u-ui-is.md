@@ -5,7 +5,7 @@
 
 <p align="center">
     <img src="https://img.shields.io/badge/CHAPTER_1-2563eb?style=for-the-badge&labelColor=353535" alt="Chapter 1" />
-    <img src="https://img.shields.io/badge/NOT_BUILT_YET-ea580c?style=for-the-badge&labelColor=353535" alt="Not built yet" />
+    <img src="https://img.shields.io/badge/BUILT_SO_FAR-16a34a?style=for-the-badge&labelColor=353535" alt="Built so far" />
 </p>
 </div>
 
@@ -38,7 +38,7 @@ SGX4U UI is the owner's own library, for his apps and sites. The first milestone
 
 <h2 id="where-it-stands">📍 Where it stands</h2>
 
-As of 2026-12-12 the repository holds the two packages, plus these docs. `@sgx4u/ui` compiles a Token file into CSS for a light and a dark Theme. Press, Dismiss, and Focus trap share one change pipeline. `defineComponent` generates a Props schema, an Agent card, and the button checks. `@sgx4u/ui-react` still has an empty public entry. Styled Components and the Page document are not written yet. The plan is complete and cut into small tasks, listed in [the brain](../brain/README.md#next-up). Some work is deliberately waiting: anything that needs the owner's separate `@sgx4u` toolkit has to wait until the toolkit is published, and the final tests and the Eval wait until the library is ready. The repository is private, and the earlier public npm package of the same name will be deleted by the owner before the new one is published.
+As of 2026-12-12 the two packages hold the buildable part of the first milestone. `@sgx4u/ui` compiles a Token file into CSS for a light and a dark Theme. Press, Dismiss, and Focus trap share one change pipeline. `defineComponent` generates a Props schema, an Agent card, and the button, dialog, and block checks. A Page document changes through add, update, remove, move, and setStyle, and those Batches can be undone. An agent reads an Outline and Agent cards and applies a Batch. `@sgx4u/ui-react` renders Button, Dialog, and the Pricing Block, and `renderPage` draws a Page document with those same Components. The repository is public under MIT ([D-009](../brain/product.md#d-009)). The packages stay private until the first publish, and the earlier public npm package of the same name will be deleted by the owner before that. Contrast, Next.js export, the public-entry tests, and the Eval are still waiting, as the [brain](../brain/README.md#next-up) lists.
 
 <br />
 

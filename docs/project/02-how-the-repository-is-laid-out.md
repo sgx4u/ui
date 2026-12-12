@@ -16,19 +16,19 @@
 The repository is a pnpm workspace run by Turborepo. It began as a starter whose apps and example package are now removed. It needs Node 22.22.1 or newer; Node 24 is the version for development. Its default branch is `develop`, and all changes arrive through pull requests.
 
 ```text
-packages/ui-core          @sgx4u/ui, the framework-free core, compiling Tokens to CSS
-packages/ui-react         @sgx4u/ui-react, the React layer, with an empty public entry
+packages/ui-core          @sgx4u/ui, the framework-free core: Tokens, Behaviors, Definitions, the Page document, and the Agent tools
+packages/ui-react         @sgx4u/ui-react, the React layer: Button, Dialog, the Pricing Block, and renderPage
 packages/config           shared lint, format, TypeScript, tsdown and Vitest settings
 scripts/                  the checks and the release scripts, copied from the toolkit
 .github/                  CI, security scans, the release workflow and the issue templates
 docs/                     these docs
 ```
 
-The two library packages build, and Vitest runs in Node and in Chromium. `@sgx4u/ui` compiles Tokens, ships Press, Dismiss, and Focus trap, and `defineComponent` generates a schema, an Agent card, and the button checks. It fails its boundary check when source imports React or touches the DOM while a module is loading. Styled Components are not written yet. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches.
+The two library packages build, and Vitest runs in Node and in Chromium. `@sgx4u/ui` compiles Tokens, ships Press, Dismiss, and Focus trap, and `defineComponent` generates a schema, an Agent card, and the button, dialog, and block checks. A Page document and the Agent tools live there too. It fails its boundary check when source imports React or touches the DOM while a module is loading. `@sgx4u/ui-react` renders Button, Dialog, and the Pricing Block, and turns a Page document into those Components. The repository is set up like the public `@sgx4u` toolkit ([D-009](../brain/product.md#d-009)): every pull request runs lint, type checks, tests, builds and package checks, commits follow Conventional Commits, and Prettier keeps every file in one format. The README's **Releases** section explains the `develop`, `beta`, `production` and `release/**` branches.
 
 <br />
 
-<h2 id="tomorrow">🔭 What it becomes</h2>
+<h2 id="tomorrow">🔭 The two packages</h2>
 
 The two packages ([repo/T-002](../brain/modules/repo/T-002-reshape-the-starter.md)) are:
 
