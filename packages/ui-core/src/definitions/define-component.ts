@@ -5,6 +5,8 @@
  */
 
 import { agentCard } from "./agent-card.js";
+import { validateMarkup } from "./blocks/block-markup.js";
+import { blockConformance } from "./blocks/block-conformance.js";
 import { buttonConformance } from "./conformance/button.js";
 import { dialogConformance } from "./conformance/dialog.js";
 import { DefinitionError } from "./definition-error.js";
@@ -46,13 +48,13 @@ export function defineComponent(input: ComponentInput): ComponentDefinition {
             "description must not be empty.",
         );
     }
-    if (input.pattern !== "button" && input.pattern !== "dialog") {
+    const pattern = componentPattern(input.pattern);
+    if (pattern === undefined) {
         throw new DefinitionError(
             componentName,
             `Accessibility pattern "${input.pattern}" is not supported.`,
         );
     }
-    const pattern = input.pattern === "dialog" ? "dialog" : "button";
     const parts = validateParts(componentName, input.parts, pattern);
     const props = validateProps(componentName, input.props);
     const variants = validateVariants(componentName, props, input.variants);
@@ -62,7 +64,10 @@ export function defineComponent(input: ComponentInput): ComponentDefinition {
         input.behaviors,
         pattern,
     );
-    return {
+    if (pattern !== "block" && input.markup !== undefined) {
+        throw new DefinitionError(componentName, "markup is only for a Block.");
+    }
+    const defined = {
         name: input.name,
         description: input.description,
         pattern,
@@ -77,14 +82,38 @@ export function defineComponent(input: ComponentInput): ComponentDefinition {
         conformance:
             pattern === "dialog"
                 ? dialogConformance(input.name)
-                : buttonConformance(input.name),
+                : pattern === "block"
+                  ? blockConformance()
+                  : buttonConformance(input.name),
     };
+    if (pattern !== "block") return defined;
+    if (input.markup === undefined) {
+        throw new DefinitionError(componentName, "a Block needs markup.");
+    }
+    return {
+        ...defined,
+        markup: validateMarkup(
+            componentName,
+            new Set(props.map((prop) => prop.name)),
+            input.markup,
+        ),
+    };
+}
+
+function componentPattern(
+    pattern: string,
+): "button" | "dialog" | "block" | undefined {
+    if (pattern === "button" || pattern === "dialog" || pattern === "block") {
+        return pattern;
+    }
+    return undefined;
 }
 
 function actionsFor(
     componentName: string,
-    pattern: "button" | "dialog",
+    pattern: "button" | "dialog" | "block",
 ): readonly AgentAction[] {
+    if (pattern === "block") return [];
     if (pattern === "dialog") {
         return [
             {
@@ -108,9 +137,10 @@ function actionsFor(
 function validateParts(
     componentName: string,
     parts: readonly PartInput[],
-    pattern: "button" | "dialog",
+    pattern: "button" | "dialog" | "block",
 ): readonly PartInput[] {
     if (parts.length === 0) {
+        if (pattern === "block") return [];
         throw new DefinitionError(componentName, "needs at least one Part.");
     }
     const names = new Set<string>();
@@ -138,7 +168,7 @@ function validateParts(
         if (pattern === "button" && isButtonPart(part)) matchesPattern = true;
         if (pattern === "dialog" && isDialogPart(part)) matchesPattern = true;
     }
-    if (!matchesPattern) {
+    if (pattern !== "block" && !matchesPattern) {
         throw new DefinitionError(componentName, patternPartMessage(pattern));
     }
     return parts.map((part) => ({ ...part }));
@@ -422,7 +452,7 @@ function validateRecipe(
 function validateBehaviors(
     componentName: string,
     names: readonly string[],
-    pattern: "button" | "dialog",
+    pattern: "button" | "dialog" | "block",
 ): readonly string[] {
     const seen = new Set<string>();
     for (const name of names) {

@@ -1,6 +1,6 @@
 # @sgx4u/ui
 
-Framework-free core of the SGX4U UI library. `compileTokens` turns a DTCG Token file into CSS for a light Theme and a dark Theme. `defineBehavior`, `press`, `dismiss`, and `focusTrap` bind interaction to a Part. `defineComponent` generates a Props schema, an Agent card, and conformance checks for the button and dialog patterns. `createPageDocument` and `applyBatch` change a Page document through add, update, remove, move, and setStyle. `createPageHistory`, `undoBatch`, and `redoBatch` undo and redo those Batches. The Agent tools arrive in a later task.
+Framework-free core of the SGX4U UI library. `compileTokens` turns a DTCG Token file into CSS for a light Theme and a dark Theme. `defineBehavior`, `press`, `dismiss`, and `focusTrap` bind interaction to a Part. `defineComponent` generates a Props schema, an Agent card, and conformance checks for the button, dialog, and block patterns. `expandBlock` and `changeBlock` expand a Block and edit only the Props it exposes. `createPageDocument` and `applyBatch` change a Page document through add, update, remove, move, and setStyle. `createPageHistory`, `undoBatch`, and `redoBatch` undo and redo those Batches. The Agent tools arrive in a later task.
 
 It does not depend on React. The package is private and MIT until the first publish.
 
