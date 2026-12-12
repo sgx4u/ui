@@ -1,6 +1,6 @@
 {
     "name": "@repo/tsdown-config",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "private": true,
     "description": "tsdown preset for dual ESM and CommonJS libraries in the @sgx4u/ui workspace.",
     "type": "module",
