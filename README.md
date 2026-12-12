@@ -114,13 +114,13 @@ Changesets start with the first public release. Until then, pull requests do not
 | Branch                       | Role                                                                 | npm dist-tag                                       |
 | ---------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- |
 | `develop`                    | Default branch. Stable integration. Pull requests squash-merge here. | Integration only.                                  |
-| `beta`                       | Experimental line. It can move ahead of `develop`.                   | `beta`, snapshots `1.0.0-beta-<ddmmyy>`.           |
+| `beta`                       | Experimental line. It can move ahead of `develop`.                   | `beta`, snapshots `1.0.0-beta-<timestamp>`.        |
 | `production`                 | Stable releases. Promote `develop` with a rebase merge.              | `latest`, after the Version Packages pull request. |
 | `release/<package>/v<major>` | Patch and minor fixes for an older major.                            | `previous`.                                        |
 
 Pushes to `beta`, `production`, and `release/**` run [`.github/workflows/release.yml`](./.github/workflows/release.yml). Only packages under `packages/<name>` without `"private": true` publish, so the workflow publishes nothing until a package is made public on purpose ([repo/T-009](./docs/brain/modules/repo/T-009-prepare-first-publish.md)).
 
-- `beta` publishes with `changeset version --snapshot beta`, then replaces that version with the committed package version, `beta`, and the UTC date as `ddmmyy`. A package at `1.0.0` on 12 December 2026 is `1.0.0-beta-121226`. The version stays uncommitted. `scripts/publish-beta-snapshot.mjs` builds after it writes the snapshot versions, then restores the checkout, so a prerelease version never reaches `develop` or `production`.
+- `beta` publishes with `changeset version --snapshot beta`, then replaces that version with the committed package version, `beta`, and the publish time in milliseconds since 1970. A package at `1.0.0` published on 12 December 2026 at midnight UTC is `1.0.0-beta-1797033600000`. The version stays uncommitted. `scripts/publish-beta-snapshot.mjs` builds after it writes the snapshot versions, then restores the checkout, so a prerelease version never reaches `develop` or `production`.
 - `production` opens a **Version Packages** pull request through the release GitHub App. Merging it publishes `latest` from the `release` environment with npm trusted publishing and provenance, and creates GitHub releases. The workflow then opens `sync/consumed-changesets-*` into `develop`. Squash-merge that pull request before the next promotion.
 - `release/**` publishes the `previous` dist-tag.
 
