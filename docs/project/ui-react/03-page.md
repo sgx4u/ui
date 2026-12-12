@@ -42,4 +42,4 @@ A Dialog rendered from a document still passes the dialog conformance check: Esc
 
 <br />
 
-<p align="center"><b><a href="./02-dialog.md">Dialog</a> · <a href="./README.md">The React manual</a></b></p>
+<p align="center"><b><a href="./02-dialog.md">Dialog</a> · <a href="./README.md">The React manual</a> · <a href="./04-pricing.md">The Pricing Block</a></b></p>

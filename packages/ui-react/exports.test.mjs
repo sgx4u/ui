@@ -43,8 +43,12 @@ test("built exports resolve types and code", async () => {
     assert.deepEqual(Object.keys(imported).sort(), [
         "Button",
         "Dialog",
+        "PricingSection",
+        "PricingTier",
         "buttonDefinition",
         "dialogDefinition",
+        "pricingSectionDefinition",
+        "pricingTierDefinition",
         "renderPage",
     ]);
 

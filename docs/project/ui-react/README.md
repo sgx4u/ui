@@ -5,14 +5,14 @@
 
 <p align="center">
     <img src="https://img.shields.io/badge/START_HERE-2563eb?style=for-the-badge&labelColor=353535" alt="Start here" />
-    <img src="https://img.shields.io/badge/THREE_CHAPTERS-16a34a?style=for-the-badge&labelColor=353535" alt="Three chapters" />
+    <img src="https://img.shields.io/badge/FOUR_CHAPTERS-16a34a?style=for-the-badge&labelColor=353535" alt="Four chapters" />
 </p>
 </div>
 
 <br />
 
 > [!NOTE]
-> **Three chapters so far.** `Button` is ordinary JSX, with Press behind it. `Dialog` is a native dialog with Dismiss and Focus trap behind it. `renderPage` turns a Page document into those same Components. Later chapters are written by the tasks that build the Pricing Block. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
+> **Four chapters so far.** `Button` is ordinary JSX, with Press behind it. `Dialog` is a native dialog with Dismiss and Focus trap behind it. `renderPage` turns a Page document into those same Components. The Pricing Block is one section Node whose tiers are child Nodes. Number the chapters `01-….md`, `02-….md` without gaps and list each one below, in reading order.
 > The agent-facing description of the same package is the module [`ui-react`](../../brain/modules/ui-react/README.md).
 
 <br />
@@ -22,6 +22,7 @@
 1. [Button](./01-button.md) — `<Button variant="outline" size="lg" onPress={save}>Save</Button>`, including `asChild` and the server render.
 2. [Dialog](./02-dialog.md) — `<Dialog title="Confirm">`, including nested dialogs, Escape, and the server render.
 3. [A page](./03-page.md) — `renderPage(document, registry)`, including undo, an unknown type, and the server render.
+4. [The Pricing Block](./04-pricing.md) — one `PricingSection` and its `PricingTier` children, including the documented Outline, the example edit, and both Themes.
 
 <br />
 
