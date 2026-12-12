@@ -42,7 +42,9 @@ test("built exports resolve types and code", async () => {
     const imported = await import(resolvedImport);
     assert.deepEqual(Object.keys(imported).sort(), [
         "Button",
+        "Dialog",
         "buttonDefinition",
+        "dialogDefinition",
     ]);
 
     const resolvedRequire = require.resolve("@sgx4u/ui-react");

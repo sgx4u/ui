@@ -2,7 +2,7 @@
     "name": "@sgx4u/ui-react",
     "version": "0.0.0",
     "private": true,
-    "description": "React layer of the SGX4U UI library. Button renders a Definition through Press, with Recipe classes for the light and dark Themes. Dialog and the Page document renderer are later tasks.",
+    "description": "React layer of the SGX4U UI library. Button renders a Definition through Press, and Dialog through Dismiss and Focus trap, with Recipe classes for the light and dark Themes. The Page document renderer is a later task.",
     "license": "MIT",
     "author": "Subhajit Ghosh",
     "type": "module",
