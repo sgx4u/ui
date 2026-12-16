@@ -1,0 +1,17 @@
+# Dependencies
+node_modules
+
+# Turbo
+.turbo
+
+# Build and test outputs
+.next/
+out/
+build
+dist
+coverage
+.vitest
+*.tgz
+
+# Local-only work, never pushed
+temp/

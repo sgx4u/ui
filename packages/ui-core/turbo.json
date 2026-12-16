@@ -1,0 +1,9 @@
+{
+    "extends": ["//"],
+    "tags": ["layer:core"],
+    "tasks": {
+        "test": {
+            "dependsOn": ["^build", "build"]
+        }
+    }
+}

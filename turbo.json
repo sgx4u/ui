@@ -1,0 +1,48 @@
+{
+    "$schema": "https://turborepo.dev/schema.json",
+    "ui": "stream",
+    "remoteCache": {
+        "signature": true
+    },
+    "globalPassThroughEnv": ["CI"],
+    "tasks": {
+        "build": {
+            "dependsOn": ["^build"],
+            "inputs": ["$TURBO_DEFAULT$", ".env*"],
+            "outputs": [
+                "dist/**",
+                ".next/**",
+                "!.next/cache/**",
+                "!.next/dev/**"
+            ]
+        },
+        "typecheck": {
+            "dependsOn": ["^build"]
+        },
+        "test": {
+            "dependsOn": ["^build"]
+        },
+        "lint": {},
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "check:package": {
+            "dependsOn": ["build"]
+        }
+    },
+    "boundaries": {
+        "tags": {
+            "layout:config": {
+                "dependencies": {
+                    "deny": ["layer:core", "layer:react"]
+                }
+            },
+            "layer:core": {
+                "dependencies": {
+                    "deny": ["layer:react"]
+                }
+            }
+        }
+    }
+}

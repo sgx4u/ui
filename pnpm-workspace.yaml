@@ -1,0 +1,78 @@
+# Libraries live at packages/<name>. Tooling presets live at config/<name>.
+# The Next.js playgrounds live at apps/<name>.
+# Every folder each glob matches is a package.
+packages:
+    - "apps/*"
+    - "packages/*"
+    - "config/*"
+
+# Every third-party version lives here. Packages opt in with "catalog:".
+# pnpm rewrites catalog: to a real range when a package is packed or published.
+catalog:
+    "@arethetypeswrong/cli": ^0.18.5
+    "@babel/core": 8.1.5
+    "@babel/eslint-parser": 8.1.5
+    "@babel/parser": 8.1.6
+    "@changesets/cli": ^3.1.0
+    "@commitlint/cli": ^21.3.0
+    "@commitlint/config-conventional": ^21.3.0
+    "@eslint/js": 10.0.1
+    "@size-limit/preset-small-lib": ^14.3.0
+    "@types/node": 26.6.12
+    "@vitest/browser-playwright": ^5.1.2
+    "@vitest/coverage-v8": ^5.1.2
+    eslint: 10.16.0
+    eslint-config-prettier: 10.2.0
+    eslint-plugin-react-hooks: 7.1.1
+    eslint-plugin-turbo: 2.11.14
+    globals: 17.15.0
+    lefthook: ^2.3.2
+    lint-staged: ^17.7.0
+    pkg-pr-new: ^0.0.95
+    playwright: ^1.66.0
+    prettier: 3.10.2
+    publint: ^0.3.25
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    "@types/react": 19.3.3
+    "@types/react-dom": 19.3.0
+    sherif: ^1.13.0
+    size-limit: ^14.3.0
+    tsdown: ^0.23.10
+    turbo: ^2.11.14
+    typescript: 7.0.2
+    vitest: ^5.1.2
+
+# These pinned Turborepo binaries are newer than pnpm's release-age window.
+# The exclusion is these exact versions, so the next pin waits out the window.
+minimumReleaseAgeExclude:
+    - "@turbo/darwin-64@2.11.14"
+    - "@turbo/darwin-arm64@2.11.14"
+    - "@turbo/linux-64@2.11.14"
+    - "@turbo/linux-arm64@2.11.14"
+    - "@turbo/windows-64@2.11.14"
+    - "@turbo/windows-arm64@2.11.14"
+    - turbo@2.11.14
+
+# Security floors for transitive dependencies that Dependabot flagged.
+# cross-spawn below 7.1.1 allows command and argument injection on Windows;
+# zod below 4.6.6 can exhaust memory on oversized constrained collections.
+# The caret keeps each on its current major. Remove an entry once every
+# package that pulls it in requires a fixed version on its own.
+overrides:
+    cross-spawn: ^7.1.1
+    zod: ^4.6.6
+
+# pnpm 11 reads only auth and registry settings from .npmrc, so install
+# behavior lives here. engineStrict rejects a Node version outside the root
+# engines range.
+engineStrict: true
+autoInstallPeers: true
+strictPeerDependencies: true
+preferWorkspacePackages: true
+linkWorkspacePackages: true
+
+# pnpm 11 runs dependency lifecycle scripts only when allowBuilds says so.
+# lefthook installs its hook binary.
+allowBuilds:
+    lefthook: true
