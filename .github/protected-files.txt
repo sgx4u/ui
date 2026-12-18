@@ -8,7 +8,7 @@
 # Pattern syntax, one pattern per line:
 #   path/to/file     that exact file, from the repository root
 #   folder/**        that folder and everything under it
-#   packages/*/file  * matches one path segment, so packages/array/file
+#   packages/*/file  * matches one path segment, so packages/ui-core/file
 #                    matches but packages/ui-core/src/file does not
 # Blank lines and lines that start with # are ignored.
 
@@ -55,7 +55,7 @@ SECURITY.md
 # Shared config presets
 config/**
 
-# Build and setup files of every package and app
+# Build and setup files of every package
 packages/*/package.json
 packages/*/tsconfig.json
 packages/*/tsdown.config.ts
@@ -63,7 +63,7 @@ packages/*/turbo.json
 packages/*/eslint.config.js
 packages/*/eslint.config.mjs
 packages/*/vitest.config.ts
-apps/*/package.json
-apps/*/tsconfig.json
-apps/*/next.config.js
-apps/*/eslint.config.js
+packages/*/size-limit.config.js
+packages/*/exports.test.mjs
+packages/*/entry-graph.test.mjs
+packages/*/scripts/**

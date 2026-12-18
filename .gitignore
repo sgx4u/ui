@@ -5,13 +5,12 @@ node_modules
 .turbo
 
 # Build and test outputs
-.next/
-out/
-build
 dist
 coverage
-.vitest
 *.tgz
+
+# The registry a release publishes, built from the sources
+registry/
 
 # Local-only work, never pushed
 temp/

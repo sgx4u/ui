@@ -1,7 +1,11 @@
 version: 2
 updates:
     - package-ecosystem: github-actions
-      directory: /
+      # "/" covers .github/workflows. The composite action has its own
+      # folder, which Dependabot reads only when it is listed.
+      directories:
+          - /
+          - /.github/actions/setup
       # develop only. beta receives these updates when develop is merged into beta.
       target-branch: develop
       schedule:

@@ -1,15 +1,16 @@
 # production publishes stable versions (dist-tag latest) after a Version Packages pull request.
 # beta publishes Changesets snapshots to dist-tag beta and does not commit those versions.
-#   Versions look like 1.0.0-beta-<timestamp>. Snapshot mode forces commit off, the job
-#   has contents: read, and scripts/publish-beta-snapshot.mjs restores the checkout.
-#   That script also builds, after it writes the snapshot versions and before it publishes.
+#   Versions look like 1.1.0-beta-<timestamp>. The job has contents: read, so the
+#   snapshot versions written into the checkout cannot be pushed.
 #   Pre mode is the wrong tool: changeset pre enter commits .changeset/pre.json and
 #   prerelease versions on beta. A graduation pull request, or a mistaken merge of beta
 #   into develop, would carry that file into develop and then into production, and
 #   production would publish prereleases as latest.
 # develop does not publish. It is the stable integration branch and is promoted to production.
 # release/** publishes older majors with dist-tag previous.
-# Only libraries under packages/<name> are published. Presets under config/<name> are not.
+# One package is published: @sgx4u/ui, built from packages/ui-core, with the React layer
+# from packages/ui-react as its @sgx4u/ui/react entry. packages/ui-react is private and never
+# published on its own. Presets under config/<name> are not published.
 # Do not rename this file: trusted publishers are bound to release.yml.
 # This workflow stays separate from ci.yml. Pull requests must not receive
 # id-token: write or the release environment, and a publish must not be
@@ -93,7 +94,7 @@ jobs:
               uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
               with:
                   github-token: ${{ steps.app-token.outputs.token }}
-                  script: node scripts/version-packages.mjs
+                  script: pnpm exec changeset version
                   commit-message: "chore: version packages"
                   pr-title: "Version Packages"
               env:
@@ -126,21 +127,33 @@ jobs:
             - name: Review packed files
               run: node scripts/check-pack.mjs
 
-            # production -> latest, release/** -> previous, inside the publish script.
+            # production -> latest, release/** -> previous.
             # beta does not use this job. It publishes uncommitted snapshots from the publish-snapshot job.
             # develop is not a trigger. It does not publish.
             # No NPM_TOKEN and no registry-url: setup-node writes an empty auth token
             # when registry-url is set, and that token skips trusted publishing.
-            # Libraries under packages/<name> are published. Presets under config/<name> are not.
-            # Zero libraries is a successful run: the script logs and exits 0.
+            # Changesets publishes every public package whose version is not on npm yet.
+            # Only @sgx4u/ui can be public: packages/ui-react and packages/ui-cli are
+            # private and ship inside it, and the presets under config/<name> are private.
             - name: Publish to npm
               uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
               with:
-                  script: node scripts/publish-packages.mjs
+                  script: pnpm exec changeset publish --tag ${{ github.ref == 'refs/heads/production' && 'latest' || 'previous' }}
                   create-github-releases: true
                   push-git-tags: true
               env:
                   LEFTHOOK: "0"
+
+            # The Components of this version, for `npx @sgx4u/ui add`. The script
+            # builds the registry from the released commit and uploads it under
+            # the version. A version that is already there is never replaced, and
+            # a private package uploads nothing. The token is limited to the one
+            # bucket and lives in the release environment.
+            - name: Publish the registry
+              run: node scripts/upload-registry.mjs
+              env:
+                  CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
     sync-develop:
         name: sync-develop
@@ -263,11 +276,25 @@ jobs:
               with:
                   cache: "false"
 
-            # contents: read on this job, plus the script restoring the worktree,
-            # keeps 1.0.0-beta-<timestamp> versions from being committed.
-            # The script builds after it writes the snapshot versions. A build here,
-            # before the script, would inline the pre-snapshot version into dist.
-            - name: Build and publish beta snapshots
-              run: node scripts/publish-beta-snapshot.mjs
+            # Version first, then build: a build before the snapshot versions are
+            # written would inline the old version into dist.
+            - name: Write snapshot versions
+              run: pnpm exec changeset version --snapshot beta
+
+            - name: Build packages
+              run: pnpm exec turbo run build
+
+            - name: Review packed files
+              run: node scripts/check-pack.mjs
+
+            # --no-git-tag: a snapshot is not a release, so it gets no git tag.
+            - name: Publish beta snapshots
+              run: pnpm exec changeset publish --tag beta --no-git-tag
+
+            # The registry of the snapshot version, while that version is still
+            # written in the manifests of this checkout.
+            - name: Publish the registry
+              run: node scripts/upload-registry.mjs
               env:
-                  LEFTHOOK: "0"
+                  CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

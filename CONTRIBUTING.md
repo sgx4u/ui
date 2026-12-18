@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. Install Node 22.22.1 or newer (`^22.22.1 || ^24.11.0 || >=26`). `.nvmrc` names Node 24, the version for development; `engineStrict` is on, so another Node fails the install. CI also installs, tests and builds on Node 22.
+1. Install Node 22.22.1 or newer (`^22.22.1 || ^24.11.0 || >=26`). `.nvmrc` names Node 24, the version for development; `engineStrict` is on, so another Node fails the install.
 2. Enable Corepack, or install pnpm 12.28.0. The `packageManager` field is the pin.
 3. Run `pnpm install`.
 4. Run `pnpm test`.
@@ -44,19 +44,19 @@ A security fix follows [SECURITY.md](./SECURITY.md).
 
 This rule holds the library together. A pull request that breaks it is not merged.
 
-- `@sgx4u/ui` (folder `packages/ui-core`) is framework-free: no React, no DOM work at module load, no import of `@sgx4u/ui-react`, and no third-party runtime dependency. React is a peer dependency of `@sgx4u/ui-react` only.
+- `@sgx4u/ui` (folder `packages/ui-core`) is framework-free: the core source imports no React, does no DOM work at module load, never imports `@sgx4u/ui/react` or the folder `packages/ui-react`, and has no third-party runtime dependency. React is an optional peer dependency of `@sgx4u/ui`, used only by the `@sgx4u/ui/react` entry.
 
 ## Checks
 
 Pull requests into `develop`, `beta`, `production`, and `release/**` run [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
-| Check                           | What it runs                                                                                                                                                    |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci / lint-and-typecheck`       | Affected package lint, then `pnpm lint:repo` (root ESLint, Prettier, `turbo boundaries`, sherif, `scripts/check-links.mjs`), then affected package typecheck.   |
-| `ci / test`                     | `pnpm test`.                                                                                                                                                    |
-| `ci / build-and-check-packages` | Affected `check:package` (the task depends on `build`) and `scripts/check-pack.mjs`. The pull request changeset check is paused until the first public release. |
+| Check                           | What it runs                                                                                                                       |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `ci / lint-and-typecheck`       | Affected package lint, then `pnpm lint:repo` (root ESLint, Prettier, `turbo boundaries`, sherif), then affected package typecheck. |
+| `ci / test`                     | `pnpm test`.                                                                                                                       |
+| `ci / build-and-check-packages` | Affected `check:package` (the task depends on `build`) and `scripts/check-pack.mjs`.                                               |
 
-`scripts/check-links.mjs` requires every `link:` and `file:` dependency to resolve inside this repository. Keep package names and imports on the public `@sgx4u` scope.
+Keep package names and imports on the public `@sgx4u` scope.
 
 ### Protected core files
 
@@ -65,16 +65,16 @@ Pull requests into `develop` and `production` also run [`protected-files`](./.gi
 - root build and workspace setup: `turbo.json`, `tsconfig.json`, `pnpm-workspace.yaml`, `package.json`, `eslint.config.js`, and `.vscode/`
 - automation, dependencies, and releases: `.github/`, `pnpm-lock.yaml`, `.npmrc`, `.nvmrc`, and `.changeset/config.json`
 - hooks, commit rules, and formatting: `lefthook.yml`, `commitlint.config.js`, `.editorconfig`, `.prettierignore`, `.gitattributes`, and `scripts/`
-- agent rules and legal files: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `LICENSE`, and `SECURITY.md`
-- the shared presets in `config/`, and the build and setup files of every package and app
+- agent rules, the product definition and legal files: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/brain/product.md`, `LICENSE`, and `SECURITY.md`
+- the shared presets in `config/`, and the build and setup files of every package
 
 The full list, with the exempt authors, is in [`.github/protected-files.txt`](./.github/protected-files.txt). If your change needs one of these files, say why in the pull request description.
 
-Optional checks: `ci / test-node-22`, `ci / review-dependencies`, `ci / preview-packages`, `security / codeql`, `security / secrets-scan`. The `security` workflow is CodeQL and gitleaks, including a weekly run.
+Optional checks: `ci / review-dependencies`, `ci / preview-packages`, `security / codeql`, `security / secrets-scan`. The `security` workflow is CodeQL and gitleaks, including a weekly run.
 
 ## Dependencies
 
-Third-party versions live in the pnpm catalog in `pnpm-workspace.yaml`, and packages use `catalog:`. A dependency on another workspace package uses `workspace:*`. The core has no third-party runtime dependency; React is a peer dependency of the React layer.
+Third-party versions live in the pnpm catalog in `pnpm-workspace.yaml`, and packages use `catalog:`. The one exception is the peer range of `react` and `react-dom` in `packages/ui-core/package.json`, written out as `^19.0.0`: it is published, and says which React a consumer may have. A dependency on another workspace package uses `workspace:*`. The core has no third-party runtime dependency; React is an optional peer dependency of `@sgx4u/ui`, used only by its `@sgx4u/ui/react` entry. `packages/ui-react` is a private source folder: it is built into `@sgx4u/ui` and is never published on its own. The command in `packages/ui-cli` uses Node built-ins only, has no third-party dependency, is shipped inside `@sgx4u/ui` as its `bin`, and is never imported by a library entry.
 
 ## Questions
 

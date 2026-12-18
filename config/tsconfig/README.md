@@ -1,6 +1,6 @@
 # @repo/tsconfig
 
-Shared TypeScript presets for the `@sgx4u/ui` workspace. Each preset is a JSON file on the export map. The layout follows the toolkit's `@sgx4u/tsconfig`: a strict baseline, a library preset, and environment presets that a package combines with it.
+Shared TypeScript presets for the `@sgx4u/ui` workspace. Each preset is a JSON file on the export map. A strict baseline, a library preset, and environment presets that a package combines with it.
 
 This preset is a workspace dev dependency. It is not published.
 
@@ -12,14 +12,14 @@ The core, `@sgx4u/ui`:
 {
     "extends": ["@repo/tsconfig/library.json", "@repo/tsconfig/browser.json"],
     "compilerOptions": {
-        "rootDir": "src",
-        "outDir": "dist"
+        "outDir": "dist",
+        "noEmit": true
     },
-    "include": ["src/**/*.ts"]
+    "include": ["src/**/*.ts", "*.config.ts"]
 }
 ```
 
-The React layer, `@sgx4u/ui-react`, extends `library.json` then `react.json`, and includes `src/**/*.tsx` as well.
+The React layer, the folder `packages/ui-react`, extends `library.json` then `react.json`, and includes `src/**/*.tsx` as well. The build is tsdown, so `tsc` only checks (`noEmit`).
 
 ## API
 
@@ -39,4 +39,4 @@ Besides `strict`, `base.json` turns on `noUncheckedIndexedAccess`, `noImplicitOv
 
 `customConditions` includes `@sgx4u/source`, so workspace builds can resolve TypeScript source through that export condition.
 
-The tests compile small probe projects with the installed `tsc`, because TypeScript 7 has no JavaScript compiler API.
+The tests compile small probe projects with the installed `tsc`.

@@ -2,7 +2,7 @@
 
 tsdown preset for the `@sgx4u/ui` workspace. `defineLibraryConfig` builds a library as ESM and CommonJS, with declaration files and sourcemaps, and leaves dependencies external.
 
-Its design follows the toolkit's `@sgx4u/tsdown-config`. This preset is a workspace dev dependency. It is not published. The peer is `tsdown` at the catalog range.
+This preset is a workspace dev dependency. It is not published. The peer is `tsdown` at the catalog range.
 
 ## Usage
 
@@ -31,6 +31,6 @@ export default libraryConfig;
 
 - **Required:** no
 - **Default:** `{}`
-- **Meaning:** fields that replace the preset. Arrays and nested objects are replaced, not merged. `null`, an array, a function, or a promise throws `TypeError`.
+- **Meaning:** fields that replace the preset. Arrays and nested objects are replaced, not merged.
 
-The preset sets `entry` to `["src/index.ts"]`, `format` to `["esm", "cjs"]`, `dts`, `sourcemap`, and `clean` to true, `platform` to `"neutral"`, and `fixedExtension` to false. `deps` stays unset, so `dependencies`, `peerDependencies`, and `optionalDependencies` stay external. The caller writes the package `exports` map. `options` is left unchanged.
+The preset sets `entry` to `["src/index.ts"]`, `format` to `["esm", "cjs"]`, `dts`, `sourcemap`, and `clean` to true, `platform` to `"neutral"`, and `fixedExtension` to false. `deps` stays unset, so `dependencies`, `peerDependencies`, and `optionalDependencies` stay external. The caller writes the package `exports` map.
