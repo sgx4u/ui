@@ -1,8 +1,0 @@
-{
-    "extends": ["@repo/tsconfig/library.json", "@repo/tsconfig/react.json"],
-    "compilerOptions": {
-        "outDir": "dist",
-        "noEmit": true
-    },
-    "include": ["src/**/*.ts", "src/**/*.tsx", "*.config.ts"]
-}
