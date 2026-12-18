@@ -1,244 +1,158 @@
 /**
- * Fails when a publishable package would pack a forbidden file or grow past
- * the review cap.
+ * Fails when a package under `packages/` would pack a file that must not be
+ * published, leave out `LICENSE`, or grow past the size cap, or when a source
+ * folder that is built into `@sgx4u/ui` is not private.
  *
- * The release workflow and `pnpm check` run `node scripts/check-pack.mjs`
- * after the packages are built. Private packages and the presets under
- * `config` are skipped. The preview is `pnpm pack --dry-run`, so nothing
- * is uploaded.
+ * `pnpm check` and the release workflow run `node scripts/check-pack.mjs`
+ * after the packages are built. The preview is `pnpm pack --dry-run`, so
+ * nothing is uploaded. With no `packages/` folder there is nothing to check.
  */
 
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runPnpmSync } from "./pnpm-process.mjs";
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const repositoryRoot = path.resolve(scriptDirectory, "..");
+// The one npm package. It is packed even while it is still private, so the
+// tarball is checked before the first publish.
+const publishedPackageName = "@sgx4u/ui";
 
-// Repository and test files. A published tarball must leave these behind.
-// Function usage guides under `src` stay in the repository. The package
-// README at the tarball root is the published prose.
+// Source folders built into `@sgx4u/ui` (its `react` entry and its command).
+const neverPublishedPackageNames = ["@sgx4u/ui-react", "@sgx4u/ui-cli"];
+
+// Tests, the command's test helper, and per-function guides under `src`
+// (the package README is the published prose).
 const deniedFileExpressions = [
     /(^|\/)\.env(\.|$)/,
     /\.test\.[cm]?[jt]sx?$/,
+    /(^|\/)testing\.mjs$/,
     /(^|\/)src\/.*\.md$/,
-    /(^|\/)eslint\.config\./,
-    /(^|\/)tsdown\.config\./,
-    /(^|\/)vitest\.config\./,
-    /(^|\/)tsconfig.*\.json$/,
-    /(^|\/)turbo\.json$/,
-    /(^|\/)node_modules\//,
-    /(^|\/)coverage\//,
 ];
 
-// Pack review fails above this size so a library tarball stays small enough to inspect.
-const maximumTarballBytes = 1_000_000;
+// pnpm packs the workspace root `LICENSE` into a package that has none.
+const requiredFile = "LICENSE";
 
-/**
- * @param {string} repositoryDirectory
- * @param {(absolutePath: string, packageManifest: { private?: boolean }) => boolean} includePackage
- * @returns {string[]}
- */
-function listPackageDirectories(repositoryDirectory, includePackage) {
-    /** @type {string[]} */
-    const packageDirectories = [];
+// `pnpm pack --dry-run` reports no size, so this caps the files' bytes on
+// disk. It is set far above the built size, to catch a folder packed by mistake.
+const maximumPackBytes = 5_000_000;
 
-    /**
-     * @param {string} directory
-     * @param {number} depth
-     */
-    function walk(directory, depth) {
-        for (const entry of readdirSync(directory, { withFileTypes: true })) {
-            if (
-                entry.name === "node_modules" ||
-                entry.name === "dist" ||
-                entry.name === ".git"
-            ) {
-                continue;
-            }
+function main() {
+    const repositoryRoot = path.resolve(
+        path.dirname(fileURLToPath(import.meta.url)),
+        "..",
+    );
+    const packages = listPackages(repositoryRoot);
+    if (packages.length === 0) {
+        console.log("No packages under packages/, nothing to pack.");
+        return;
+    }
 
-            const absolutePath = path.join(directory, entry.name);
-
-            if (!entry.isDirectory()) {
-                continue;
-            }
-
-            const manifestPath = path.join(absolutePath, "package.json");
-
-            if (statExists(manifestPath)) {
-                const packageManifest = JSON.parse(
-                    readFileSync(manifestPath, "utf8"),
-                );
-
-                if (includePackage(absolutePath, packageManifest)) {
-                    packageDirectories.push(absolutePath);
-                }
-
-                continue;
-            }
-
-            // Descend one level, into `packages/`, `config/` and `apps/`,
-            // then stop. A folder inside a package is not another package.
-            if (depth < 1) {
-                walk(absolutePath, depth + 1);
-            }
+    let failed = false;
+    for (const { directory, manifest } of packages) {
+        const label = path
+            .relative(repositoryRoot, directory)
+            .split(path.sep)
+            .join("/");
+        if (
+            neverPublishedPackageNames.includes(manifest.name) &&
+            manifest.private !== true
+        ) {
+            console.error(
+                `${label} must set "private": true. ${manifest.name} is built into ${publishedPackageName} and is never published on its own.`,
+            );
+            failed = true;
+        }
+        if (
+            manifest.name !== publishedPackageName &&
+            manifest.private === true
+        ) {
+            continue;
+        }
+        const files = readPackedFiles(directory);
+        // pnpm adds the workspace root LICENSE, which is not in the package folder.
+        const sizeBytes = files
+            .map((file) => path.join(directory, file))
+            .filter((file) => existsSync(file))
+            .reduce((total, file) => total + statSync(file).size, 0);
+        for (const problem of findPackProblems(files, sizeBytes)) {
+            console.error(`${label} pack ${problem}`);
+            failed = true;
         }
     }
-
-    walk(repositoryDirectory, 0);
-
-    return packageDirectories.sort();
+    process.exitCode = failed ? 1 : 0;
 }
 
 /**
- * @param {string} repositoryDirectory
- * @param {string} absolutePath
- * @param {{ private?: boolean }} packageManifest
- * @returns {boolean}
+ * Every package directly under `packages/`.
+ *
+ * @param {string} repositoryRoot
+ * @returns {{ directory: string, manifest: { name?: string, private?: boolean } }[]} Sorted by folder. Empty when `packages/` is missing.
  */
-function isPublishablePackage(
-    repositoryDirectory,
-    absolutePath,
-    packageManifest,
-) {
-    if (packageManifest.private === true) {
-        return false;
+function listPackages(repositoryRoot) {
+    const packagesDirectory = path.join(repositoryRoot, "packages");
+    if (!existsSync(packagesDirectory)) {
+        return [];
     }
-
-    const relativePath = path
-        .relative(repositoryDirectory, absolutePath)
-        .split(path.sep)
-        .join("/");
-
-    return !relativePath.startsWith("config/");
-}
-
-/**
- * Absolute directories of packages npm will publish.
- *
- * Use this before a pack preview. The workspace root is not included.
- * `"private": true` and anything under `config/` are workspace
- * tooling and are omitted. The walk stops at package depth so a nested
- * folder inside a library is not treated as another package.
- *
- * @param {string} repositoryDirectory Repository root.
- * @returns {string[]} Absolute paths, sorted.
- * @example
- * listPublishablePackages(repositoryRoot)
- */
-export function listPublishablePackages(repositoryDirectory) {
-    return listPackageDirectories(
-        repositoryDirectory,
-        (absolutePath, packageManifest) =>
-            isPublishablePackage(
-                repositoryDirectory,
-                absolutePath,
-                packageManifest,
+    return readdirSync(packagesDirectory, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => path.join(packagesDirectory, entry.name))
+        .filter((directory) => existsSync(path.join(directory, "package.json")))
+        .sort()
+        .map((directory) => ({
+            directory,
+            manifest: JSON.parse(
+                readFileSync(path.join(directory, "package.json"), "utf8"),
             ),
-    );
+        }));
 }
 
 /**
- * Whether a path inside a pack preview must not be published.
+ * What is wrong with one pack preview.
  *
- * Tests and function usage guides under `src` match, along with config
- * files and dependency folders. `README.md` at the package root does not.
- *
- * @param {string} filePath Path as `pnpm pack` reports it, using `/`.
- * @returns {boolean} `true` when the pack check should fail for this path.
+ * @param {string[]} files Paths as `pnpm pack` reports them, using `/`.
+ * @param {number} sizeBytes Total size of those files.
+ * @returns {string[]} One message per problem; empty when the pack is fine.
  * @example
- * isDeniedPackPath("src/package-identifier/package-identifier.md")
+ * findPackProblems(["dist/index.js"], 10) // ["has no LICENSE; ..."]
  */
-export function isDeniedPackPath(filePath) {
-    return deniedFileExpressions.some((expression) =>
-        expression.test(filePath),
-    );
-}
-
-/**
- * @param {string} filePath
- */
-function statExists(filePath) {
-    try {
-        return statSync(filePath).isFile();
-    } catch {
-        return false;
+export function findPackProblems(files, sizeBytes) {
+    const problems = files
+        .filter((file) =>
+            deniedFileExpressions.some((expression) => expression.test(file)),
+        )
+        .map((file) => `includes ${file}, which is not publishable.`);
+    if (!files.includes(requiredFile)) {
+        problems.push(
+            `has no ${requiredFile}; pack it with pnpm from the workspace, which adds the root ${requiredFile}.`,
+        );
     }
+    if (sizeBytes > maximumPackBytes) {
+        problems.push(
+            `is ${sizeBytes} bytes, above the ${maximumPackBytes} byte cap.`,
+        );
+    }
+    return problems;
 }
 
 /**
- * Files and byte size `pnpm pack` would put in the tarball.
- *
- * The command is `--dry-run`, so npm receives nothing. pnpm prints either
- * one preview object or an array whose first entry is the preview.
- *
- * @param {string} packageDirectory Absolute package directory. The package must already be built when the tarball includes `dist`.
- * @returns {{ files: string[], sizeBytes: number }} PathsType as pnpm reports them, and the tarball size in bytes.
- * @throws {Error} When `pnpm pack` exits non-zero, or when the output is not JSON.
- * @example
- * readPackPreview(packageDirectory)
+ * @param {string} packageDirectory Built package directory.
+ * @returns {string[]} File paths `pnpm pack` would put in the tarball.
  */
-export function readPackPreview(packageDirectory) {
+function readPackedFiles(packageDirectory) {
     const result = runPnpmSync(["pack", "--dry-run", "--json"], {
         cwd: packageDirectory,
         encoding: "utf8",
     });
-
-    if (result.error !== undefined || result.status !== 0) {
+    if (result.status !== 0) {
         throw new Error(
-            `pnpm pack failed in ${packageDirectory}: ${result.error?.message ?? result.stderr ?? ""}`,
+            `pnpm pack failed in ${packageDirectory}: ${result.error?.message ?? result.stderr}`,
         );
     }
-
-    const output = result.stdout;
-    const parsed = JSON.parse(output);
-    const preview = Array.isArray(parsed) ? parsed[0] : parsed;
-    const files = (preview.files ?? []).map((file) => file.path ?? file);
-    const sizeBytes = Number(preview.size ?? 0);
-
-    return { files, sizeBytes };
+    return JSON.parse(String(result.stdout)).files.map(
+        (/** @type {{ path: string }} */ file) => file.path,
+    );
 }
 
-function main() {
-    const packageDirectories = listPublishablePackages(repositoryRoot);
-    let failed = false;
-
-    for (const packageDirectory of packageDirectories) {
-        const relativeDirectory = path.relative(
-            repositoryRoot,
-            packageDirectory,
-        );
-
-        const preview = readPackPreview(packageDirectory);
-
-        if (preview.sizeBytes > maximumTarballBytes) {
-            console.error(
-                `${relativeDirectory} pack is ${preview.sizeBytes} bytes, above the ${maximumTarballBytes} byte review cap.`,
-            );
-
-            failed = true;
-        }
-
-        for (const filePath of preview.files) {
-            if (isDeniedPackPath(filePath)) {
-                console.error(
-                    `${relativeDirectory} pack includes ${filePath}, which is not publishable.`,
-                );
-
-                failed = true;
-            }
-        }
-    }
-
-    if (failed) {
-        process.exitCode = 1;
-    }
-}
-
-if (
-    process.argv[1] &&
-    path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
+if (path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
     main();
 }

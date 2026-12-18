@@ -135,7 +135,6 @@ export function matchingPattern(filePath, protectedPatterns) {
  */
 export function evaluatePullRequest({ author, files, rules }) {
     const normalizedAuthor = author.toLowerCase();
-
     const isExempt = rules.exemptAuthors.some(
         (exemptAuthor) => exemptAuthor.toLowerCase() === normalizedAuthor,
     );
@@ -163,7 +162,6 @@ export function evaluatePullRequest({ author, files, rules }) {
 
             if (pattern !== undefined && !seen.has(candidate.path)) {
                 seen.add(candidate.path);
-
                 touched.push({
                     path: candidate.path,
                     pattern,
@@ -280,11 +278,9 @@ function main() {
 
     if (result.status === "failed") {
         const list = result.touched.map((entry) => entry.path).join(", ");
-
         process.stdout.write(
             `::error title=Protected core files changed::${author} changed protected core files: ${list}. The owner must review these core changes.\n`,
         );
-
         process.exitCode = 1;
     }
 }

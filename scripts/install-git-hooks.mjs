@@ -17,17 +17,17 @@ const repositoryRoot = path.resolve(
     "..",
 );
 
-// Windows runs the `.cmd` shim, and spawn needs a shell to launch it.
+// Windows runs the `.cmd` shim, and spawn needs a shell to launch it. The
+// path is quoted because the shell splits a checkout path with a space in it.
 const lefthookExecutable =
     process.platform === "win32"
-        ? path.join(repositoryRoot, "node_modules", ".bin", "lefthook.cmd")
+        ? `"${path.join(repositoryRoot, "node_modules", ".bin", "lefthook.cmd")}"`
         : "lefthook";
 
 const lefthook = spawnSync(lefthookExecutable, ["install"], {
     stdio: "inherit",
     shell: process.platform === "win32",
 });
-
 if (lefthook.status === 0) {
     process.exit(0);
 }
@@ -35,12 +35,10 @@ if (lefthook.status === 0) {
 const hooksPath = spawnSync("git", ["config", "--get", "core.hooksPath"], {
     encoding: "utf8",
 });
-
 if ((hooksPath.stdout ?? "").trim().length > 0) {
     console.log(
         "core.hooksPath is already set, so lefthook did not replace it. Commit hooks stay with the existing hook path.",
     );
-
     process.exit(0);
 }
 

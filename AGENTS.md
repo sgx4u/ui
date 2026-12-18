@@ -12,7 +12,7 @@
 <br />
 
 > [!NOTE]
-> **Scope.** These rules apply to every change in this repository. The repository is a shell for now: the workspace, its tooling, and the two packages `packages/ui-core` (`@sgx4u/ui`) and `packages/ui-react` (`@sgx4u/ui-react`), each with its setup and an empty public entry.
+> **Scope.** These rules apply to every change in this repository. The repository holds the workspace, its tooling, and the library `@sgx4u/ui`, which is the only npm package. The folder `packages/ui-core` holds the framework-free core and builds the package. The folder `packages/ui-react` is the folder of the React entry `@sgx4u/ui/react`, a shell for now because the React layer is not in the repository yet; it is private and never published on its own. The folder `packages/ui-cli` holds the command and the registry build; it is private, ships inside `@sgx4u/ui` as its `bin`, and is never published on its own.
 
 <br />
 
@@ -31,7 +31,7 @@
 
 <h2 id="start-here">🚪 Start here</h2>
 
-1. Read [`docs/README.md`](./docs/README.md) for the core structure, then [`docs/project/README.md`](./docs/project/README.md) for how the repository is laid out.
+1. Read [`docs/README.md`](./docs/README.md) for the core structure, then [`docs/brain/README.md`](./docs/brain/README.md) for the modules, the rules and the **Next up** list. The [glossary](./docs/glossary.md) defines the project's words, and [`docs/project/README.md`](./docs/project/README.md) holds the manuals.
 2. Do not read the whole codebase. Zoom in only on the files the change needs.
 3. Start a change only after the Owner has asked for it.
 
@@ -51,7 +51,7 @@ All markdown follows [`docs/GUIDE.md`](./docs/GUIDE.md): the centred header with
 1. **Check what is in flight.** Run `git fetch`, then look for open pull requests (`gh pr list --state open`). Work another pull request already covers belongs to someone else.
 2. **Branch** from `develop`, one change per branch.
 3. **Build** exactly the scope the Owner asked for. Write the tests first where you can. Anything outside scope is raised with the Owner, not added as extra code.
-4. **Update the docs** a reader would otherwise be misled by: the package README, and the chapter in `docs/project/` that describes what changed.
+4. **Update the docs** a reader would otherwise be misled by: the package README, the chapter in `docs/project/` that describes what changed, and the module README and task file in `docs/brain/modules/`.
 5. **Check.** `pnpm check` must pass (see [Commands](#commands)).
 6. **Hand back.** Push the branch, open a ready-for-review pull request, then stop and report the PR link and whether checks passed.
 
@@ -94,9 +94,11 @@ You have many skills; check them before each step and use every one that fits. R
 
 **The library**
 
-- `@sgx4u/ui` (folder `packages/ui-core`) is framework-free: no React, no DOM work at module load, no import of `@sgx4u/ui-react`, and no third-party runtime dependency. React is a peer dependency of `@sgx4u/ui-react` only.
+- `@sgx4u/ui` (folder `packages/ui-core`) is framework-free: the core source imports no React, does no DOM work at module load, never imports `@sgx4u/ui/react` or the folder `packages/ui-react`, and has no third-party runtime dependency. React is an optional peer dependency of `@sgx4u/ui`, used only by the `@sgx4u/ui/react` entry.
+- A Page document changes only through the five named Operations (add, update, remove, move and setStyle), in atomic Batches. Raw colours and class names never reach `setStyle`.
+- The command in `packages/ui-cli` uses Node built-ins only and has no third-party dependency, and no library entry imports it.
 - Do not install unpublished toolkit packages (`@sgx4u/contrast`, `@sgx4u/tool-schema`, the config packages), and do not copy or imitate their code. Copy the toolkit's conventions by hand into `config/`.
-- Every third-party version goes in the pnpm catalog in `pnpm-workspace.yaml`, and packages use `catalog:`.
+- Every third-party version goes in the pnpm catalog in `pnpm-workspace.yaml`, and packages use `catalog:`. One exception: the peer range of `react` and `react-dom` in `packages/ui-core/package.json` is written out as `^19.0.0`, because it is published and says which React a consumer may have, not which one the workspace installs.
 - Every change writes focused unit tests. Never lower a coverage threshold.
 - The repository is public under MIT. **Do not publish, tag, push to `beta`, `production` or `release/**`, or remove `"private": true`** until the Owner says so: those branches run the release workflow. Never delete or unpublish anything on npm; the Owner deletes the unrelated `@sgx4u/ui` 1.1.1 already on npm.
 
@@ -111,7 +113,7 @@ Run from the repository root. They work in PowerShell, cmd and bash.
 | `pnpm install`   | Install dependencies and the Lefthook commit hooks                                                                 |
 | `pnpm dev`       | Run each package's watch task (Turborepo `dev`)                                                                    |
 | `pnpm build`     | Build everything                                                                                                   |
-| `pnpm lint`      | Package lint tasks, then `pnpm lint:repo` (root ESLint, Prettier over every file, boundaries, sherif, link check)  |
+| `pnpm lint`      | Package lint tasks, then `pnpm lint:repo` (root ESLint, Prettier over every file, boundaries, sherif)              |
 | `pnpm typecheck` | Type-check every workspace                                                                                         |
 | `pnpm test`      | Vitest in Node and Chromium for the two libraries, then the `node:test` tests of `scripts/` and the package guards |
 | `pnpm check`     | Everything CI runs: lint, typecheck, test, then `check:package` (publint, attw, size limits) and the pack check    |
