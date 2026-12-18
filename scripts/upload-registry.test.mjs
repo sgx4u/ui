@@ -48,7 +48,8 @@ function fakeFetch(registryStatus, uploadStatus = 200) {
     const fetcher = /** @type {typeof fetch} */ (
         async (url) => {
             requests += 1;
-            const isUpload = String(url).includes("api.cloudflare.com");
+            const isUpload =
+                new URL(String(url)).hostname === "api.cloudflare.com";
             if (isUpload) uploaded.push(String(url));
             const status = isUpload ? uploadStatus : registryStatus;
 
