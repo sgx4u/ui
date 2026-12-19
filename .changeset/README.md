@@ -4,7 +4,7 @@
 
 The presets under `config/` are private workspace tooling. They are not published, get no changelog, and keep a fixed `version` of `1.0.0`. `privatePackages.version` and `privatePackages.tag` are both false, so Changesets leaves them alone.
 
-The two private source folders `@sgx4u/ui-react` and `@sgx4u/ui-cli` are listed under `ignore` in `.changeset/config.json`, because their sources ship inside `@sgx4u/ui`. A change in them needs a changeset for `@sgx4u/ui`, not for the folder itself.
+Two private source folders, `@sgx4u/ui-react` and `@sgx4u/ui-cli`, are listed under `ignore` in `.changeset/config.json`, because their sources ship inside `@sgx4u/ui`. A change in them needs a changeset for `@sgx4u/ui`, not for the folder itself.
 
 Changesets start with the first public release. Until then, pull requests do not add one.
 

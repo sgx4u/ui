@@ -61,6 +61,8 @@ function fakeFetch(registryStatus, uploadStatus = 200) {
 }
 
 /**
+ * Runs `publishRegistry` for version 1.4.2 against the fake bucket.
+ *
  * @param {string} root
  * @param {ReturnType<typeof fakeFetch>} fake
  * @param {boolean} [dryRun]
@@ -136,6 +138,32 @@ test("a private or missing package has no version to upload", () => {
     writeFileSync(path.join(folder, "package.json"), '{"version":"1.0.0"}');
     assert.equal(readPublicVersion(root), "1.0.0");
     rmSync(root, { recursive: true });
+});
+
+test("an upload that fails with a 5xx answer or a network error is tried once more", async () => {
+    for (const firstAnswer of ["status 500", "network error"]) {
+        const root = repositoryWithRegistry();
+        const fake = fakeFetch(404);
+        let failed = false;
+        const fetcher = /** @type {typeof fetch} */ (
+            async (url, options) => {
+                const isUpload =
+                    new URL(String(url)).hostname === "api.cloudflare.com";
+                if (isUpload && !failed) {
+                    failed = true;
+                    if (firstAnswer === "network error") {
+                        throw new TypeError("fetch failed");
+                    }
+                    return /** @type {Response} */ ({ status: 500, ok: false });
+                }
+                return fake.fetcher(url, options);
+            }
+        );
+
+        await publish(root, { ...fake, fetcher });
+        assert.equal(fake.uploaded.length, 4, firstAnswer);
+        rmSync(root, { recursive: true });
+    }
 });
 
 test("a new version is uploaded, and a failed upload fails the run", async () => {

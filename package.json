@@ -13,10 +13,11 @@
         "build": "turbo run build",
         "dev": "turbo run dev",
         "lint": "turbo run lint && pnpm lint:repo",
-        "lint:repo": "eslint . --max-warnings 0 && prettier --check . && turbo boundaries && sherif",
+        "lint:repo": "eslint . --max-warnings 0 && prettier --check . && turbo boundaries && sherif && node scripts/task-board.mjs --check",
         "typecheck": "turbo run typecheck",
         "test": "turbo run test && node --test \"scripts/*.test.mjs\"",
         "format": "prettier --write .",
+        "tasks": "node scripts/task-board.mjs",
         "check": "pnpm lint && pnpm typecheck && pnpm test && turbo run check:package && node scripts/check-pack.mjs",
         "prepare": "node scripts/install-git-hooks.mjs"
     },

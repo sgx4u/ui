@@ -1,0 +1,12 @@
+{
+    "extends": ["//"],
+    "tags": ["layer:react"],
+    "tasks": {
+        "test": {
+            "dependsOn": ["^build"]
+        },
+        "check:package": {
+            "dependsOn": ["^build", "@sgx4u/ui#check:package"]
+        }
+    }
+}

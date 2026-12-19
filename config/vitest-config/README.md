@@ -2,7 +2,7 @@
 
 Vitest preset for the `@sgx4u/ui` workspace. `definePackageVitestConfig` runs package tests on Node and includes `src/**/*.test.ts`.
 
-Chromium browser mode is configured by each library, not here, so coverage thresholds stay in those two packages. This preset is a workspace dev dependency. It is not published. The peer is `vitest` at the catalog range.
+Chromium browser mode is configured by each library, not here, so coverage thresholds stay in `packages/ui-core` and `packages/ui-react`. This preset is a workspace dev dependency. It is not published. The peer is `vitest` at the catalog range.
 
 ## Usage
 

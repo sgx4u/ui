@@ -38,7 +38,7 @@
 <br />
 
 > [!NOTE]
-> **Under construction.** Nothing is published yet. The repository holds the workspace, its tooling, and the library as one package, `@sgx4u/ui`: the framework-free core, a React entry, `@sgx4u/ui/react` (its folder `packages/ui-react` is a shell for now: the React layer is not in the repository yet), and the command `npx @sgx4u/ui`, whose source is in `packages/ui-cli`. The package stays private until the first publish. npm already holds an unrelated `@sgx4u/ui` 1.1.1, which the Owner deletes before the first publish.
+> **Under construction.** Nothing is published yet. The repository holds the workspace, its tooling, its docs, and the library `@sgx4u/ui` as three package folders. Each folder is a shell with no library code: `packages/ui-core` and `packages/ui-react` have their lint, type, test and size setup and an empty entry, `packages/ui-core` also has the build, and `packages/ui-cli` has its manifest and lint setup and no source. The package stays private until the first publish. npm already holds an unrelated `@sgx4u/ui` 1.1.1, which the Owner deletes before the first publish.
 
 <br />
 
@@ -57,21 +57,21 @@
 
 <h2 id="about">💫 About</h2>
 
-Each Component is defined once and used two ways: by developers as ordinary React JSX, and by AI agents through a typed Page document changed by a few named Operations.
+`@sgx4u/ui` is a UI library for people and AI agents. Each Component is defined once and used two ways: by developers as ordinary React JSX, and by AI agents through a typed Page document changed by a few named Operations.
 
-The library is one npm package, `@sgx4u/ui`. The core is framework-free and has no third-party runtime dependency. The React layer is the entry `@sgx4u/ui/react`. React and React DOM are optional peer dependencies of the package, used only by that entry.
+The library is one npm package, `@sgx4u/ui`. Its core is framework-free and has no third-party runtime dependency. The React layer is the entry `@sgx4u/ui/react`, and React and React DOM are optional peer dependencies used only by that entry.
 
 <br />
 
 <h2 id="packages">📦 Packages</h2>
 
-| Folder              | Module in `@sgx4u/ui`                  | What it holds                                                                                                                                                    |
-| ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/ui-core`  | the core, and the build of the package | The framework-free core: Tokens, Behaviors, Definitions, the Page document and the Agent tools. It builds and publishes `@sgx4u/ui`.                             |
-| `packages/ui-react` | `@sgx4u/ui/react`                      | The folder of the React layer, a shell for now: the entry exports nothing and the React layer is not in the repository yet. Private, never published on its own. |
-| `packages/ui-cli`   | the command `sgx4u-ui`                 | The command (`npx @sgx4u/ui`) and the registry build, as plain modules that use Node built-ins only. Private, shipped inside `@sgx4u/ui` as its `bin`.           |
+One npm package, `@sgx4u/ui`, built from three folders. Each folder is a shell and has its own README.
 
-Only `@sgx4u/ui` is published. `@sgx4u/ui` exports the core, each of its modules as a subpath (`@sgx4u/ui/tokens`, `/behaviors`, `/definitions`, `/page`, `/agent`), and the React layer's shared runtime at `@sgx4u/ui/react` (empty for now). It also ships the default theme as the Token file `@sgx4u/ui/default.tokens.json` and as CSS at `@sgx4u/ui/theme.css`, and the command `sgx4u-ui`, run as `npx @sgx4u/ui`. A styled Component is not imported from the package: the command `npx @sgx4u/ui add` copies it into an app, and the [command's manual](./docs/project/ui-cli/README.md) explains how. The folders of the core and the React layer stay separate so a check can prove that the core never imports React. Tests run in Node and in Chromium. Each folder has its own README: [`packages/ui-core`](./packages/ui-core/README.md) and [`packages/ui-react`](./packages/ui-react/README.md).
+- [`packages/ui-core`](./packages/ui-core/README.md) is `@sgx4u/ui`: the framework-free core, and the build of the whole package.
+- [`packages/ui-react`](./packages/ui-react/README.md) is the source of the React entry, `@sgx4u/ui/react`. Private, never published on its own.
+- [`packages/ui-cli`](./packages/ui-cli/README.md) is the home of the command, `sgx4u-ui`. Private, with no source, so `@sgx4u/ui` has no `bin`.
+
+Five private presets under `config/` hold the shared tooling: `eslint-config`, `prettier-config`, `tsconfig`, `tsdown-config` and `vitest-config`. `scripts/` holds the repository's checks and the registry upload, each with `node:test` tests.
 
 <br />
 
@@ -80,6 +80,7 @@ Only `@sgx4u/ui` is published. `@sgx4u/ui` exports the core, each of its modules
 Everything about the project lives in [docs/](./docs/README.md):
 
 - [docs/project](./docs/project/README.md): the manual, for people.
+- [docs/brain](./docs/brain/README.md): the modules, rules and tasks that work is planned from.
 - [docs/GUIDE.md](./docs/GUIDE.md): how every doc is named, shaped and styled.
 
 Agents start at [AGENTS.md](./AGENTS.md).
@@ -95,15 +96,16 @@ pnpm install
 pnpm check
 ```
 
-| Command          | What it runs                                                                                                                                                                                 |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`       | `turbo run dev`: each package's watch task.                                                                                                                                                  |
-| `pnpm lint`      | Package lint tasks, then `pnpm lint:repo`: root ESLint, Prettier, `turbo boundaries`, and sherif. The root ESLint config ignores `packages/**` and `config/**`, so each file is linted once. |
-| `pnpm typecheck` | `turbo run typecheck`.                                                                                                                                                                       |
-| `pnpm test`      | Package tests, then `node --test` on `scripts/*.test.mjs`.                                                                                                                                   |
-| `pnpm build`     | `turbo run build`.                                                                                                                                                                           |
-| `pnpm check`     | Everything CI runs: `pnpm lint`, `pnpm typecheck`, `pnpm test`, then `turbo run check:package` (publint, attw, size limits) and `scripts/check-pack.mjs`.                                    |
-| `pnpm format`    | Prettier write. `pnpm lint` runs the Prettier check.                                                                                                                                         |
+| Command          | What it runs                                                                                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`       | `turbo run dev`: each package's watch task.                                                                                                                                                                        |
+| `pnpm lint`      | Package lint tasks, then `pnpm lint:repo`: root ESLint, Prettier, `turbo boundaries`, sherif, and the task-board check. The root ESLint config ignores `packages/**` and `config/**`, so each file is linted once. |
+| `pnpm typecheck` | `turbo run typecheck`.                                                                                                                                                                                             |
+| `pnpm test`      | Package tests, then `node --test` on `scripts/*.test.mjs`.                                                                                                                                                         |
+| `pnpm build`     | `turbo run build`.                                                                                                                                                                                                 |
+| `pnpm check`     | Everything CI runs: `pnpm lint`, `pnpm typecheck`, `pnpm test`, then `turbo run check:package` (publint, attw, size limits) and `scripts/check-pack.mjs`.                                                          |
+| `pnpm tasks`     | Writes the **Next up** list and every module's task table in `docs/brain/` from the task files.                                                                                                                    |
+| `pnpm format`    | Prettier write. `pnpm lint` runs the Prettier check.                                                                                                                                                               |
 
 Changesets start with the first public release. Until then, pull requests do not add a release note. The format is in [.changeset/README.md](./.changeset/README.md).
 
@@ -118,12 +120,12 @@ Changesets start with the first public release. Until then, pull requests do not
 | `production`                 | Stable releases. Promote `develop` with a rebase merge.              | `latest`, after the Version Packages pull request. |
 | `release/<package>/v<major>` | Patch and minor fixes for an older major.                            | `previous`.                                        |
 
-Pushes to `beta`, `production`, and `release/**` run [`.github/workflows/release.yml`](./.github/workflows/release.yml). Only `@sgx4u/ui` can publish, and only once `"private": true` is removed from it, so the workflow publishes nothing until then. `@sgx4u/ui-react` and `@sgx4u/ui-cli` are private, Changesets ignores them, and the pack check fails if one of them stops being private. Once changesets start, a change in their sources needs a changeset for `@sgx4u/ui`, because those sources ship inside it.
+Pushes to `beta`, `production`, and `release/**` run [`.github/workflows/release.yml`](./.github/workflows/release.yml). Only `@sgx4u/ui` can publish, and only once `"private": true` is removed from it, so the workflow publishes nothing until then. `@sgx4u/ui-react` and `@sgx4u/ui-cli` are private source folders: Changesets ignores them, and the pack check fails if one of them stops being private. Once changesets start, a change in their sources needs a changeset for `@sgx4u/ui`.
 
 - `beta` runs `changeset version --snapshot beta`, builds, runs `changeset publish --tag beta`, and uploads the registry of that version. The snapshot version is the next version the pending changesets would produce, then `beta` and a timestamp, such as `1.1.0-beta-1797033600000`. The version stays uncommitted: the publish-snapshot job has `contents: read`, so a prerelease version never reaches `develop` or `production`.
 - `production` opens a **Version Packages** pull request through the release GitHub App, written by `changeset version`. Merging it runs `changeset publish`, which publishes `latest` from the `release` environment with npm trusted publishing and provenance, and creates GitHub releases. The workflow then opens `sync/consumed-changesets-*` into `develop`. Squash-merge that pull request before the next promotion.
 - `release/**` publishes the `previous` dist-tag.
-- After each publish, `scripts/upload-registry.mjs` uploads the registry of that version. It never replaces a version that is already there.
+- After each publish, `scripts/upload-registry.mjs` runs. It uploads the registry of that version when `packages/ui-cli` has a registry build, and never replaces a version that is already there. The folder has no registry build, so it uploads nothing.
 
 The first `1.0.0` of a package is published once from a laptop, with npm CLI 11.5.1 or newer, so npm can attach a trusted publisher: `npm trust github --repo sgx4u/ui --file release.yml --env release --allow-publish`. Later versions come from `release.yml`. Leave `registry-url` unset on `actions/setup-node`, and add no `NPM_TOKEN` secret. Either one writes an empty `_authToken`, and npm then skips the trusted publisher.
 
@@ -146,12 +148,13 @@ What shipped is in [CHANGELOG.md](./CHANGELOG.md). Each published package keeps 
 <h2 id="repository">📁 Repository</h2>
 
 ```text
-packages/ui-core     @sgx4u/ui, the one published package: the framework-free core, built together with the React entry
-packages/ui-react    the folder of the React entry @sgx4u/ui/react, a shell for now (private, never published on its own)
-packages/ui-cli      the command and the registry build (private, shipped inside @sgx4u/ui as its bin)
+packages/ui-core     @sgx4u/ui: the core, and the build of the whole package
+packages/ui-react    the source of the entry @sgx4u/ui/react (private)
+packages/ui-cli      the source of the command sgx4u-ui (private)
 config/<name>        private tooling presets: ESLint, Prettier, TypeScript, tsdown, Vitest
 scripts              checks and publish scripts, with node:test tests
-docs                 the manual and the docs Guide
+.github              CI, security scans, the protected-files check, the release workflow
+docs                 the manual and the brain
 ```
 
 <br />

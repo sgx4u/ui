@@ -1,0 +1,19 @@
+{
+    "name": "@sgx4u/ui-cli",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Home of the command of @sgx4u/ui. Never published on its own.",
+    "license": "MIT",
+    "author": "Subhajit Ghosh",
+    "type": "module",
+    "engines": {
+        "node": "^22.22.1 || ^24.11.0 || >=26"
+    },
+    "scripts": {
+        "lint": "eslint . --max-warnings 0"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "eslint": "catalog:"
+    }
+}

@@ -2,10 +2,11 @@
  * Installs Lefthook from the package `prepare` script.
  *
  * `pnpm install` runs this file. A successful Lefthook install exits 0.
- * When `core.hooksPath` is already set, Lefthook's install fails and this
- * script still exits 0, so install succeeds for a checkout that already
- * chose its hook directory. Any other Lefthook failure exits with
- * Lefthook's status.
+ * Lefthook's install fails when `core.hooksPath` is already set. So when
+ * Lefthook fails and `core.hooksPath` is set, this script exits 0 whatever
+ * the cause, and install succeeds for a checkout that already chose its
+ * hook directory. When Lefthook fails and `core.hooksPath` is not set, the
+ * script exits with Lefthook's status.
  */
 
 import { spawnSync } from "node:child_process";
@@ -17,12 +18,18 @@ const repositoryRoot = path.resolve(
     "..",
 );
 
-// Windows runs the `.cmd` shim, and spawn needs a shell to launch it. The
-// path is quoted because the shell splits a checkout path with a space in it.
+// The repository's own Lefthook is run by path, so the result does not depend
+// on what `PATH` holds. Windows runs the `.cmd` shim, and spawn needs a shell
+// to launch it; the path is quoted because the shell splits a checkout path
+// with a space in it.
+const lefthookPath = path.join(
+    repositoryRoot,
+    "node_modules",
+    ".bin",
+    "lefthook",
+);
 const lefthookExecutable =
-    process.platform === "win32"
-        ? `"${path.join(repositoryRoot, "node_modules", ".bin", "lefthook.cmd")}"`
-        : "lefthook";
+    process.platform === "win32" ? `"${lefthookPath}.cmd"` : lefthookPath;
 
 const lefthook = spawnSync(lefthookExecutable, ["install"], {
     stdio: "inherit",

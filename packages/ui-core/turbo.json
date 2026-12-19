@@ -1,0 +1,23 @@
+{
+    "extends": ["//"],
+    "tags": ["layer:core"],
+    "tasks": {
+        "build": {
+            "inputs": [
+                "$TURBO_EXTENDS$",
+                "$TURBO_ROOT$/packages/ui-react/src/**",
+                "$TURBO_ROOT$/packages/ui-react/tsconfig.json"
+            ]
+        },
+        "test": {
+            "dependsOn": ["^build", "build"]
+        },
+        "check:package": {
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/packages/ui-react/src/**",
+                "$TURBO_ROOT$/packages/ui-react/tsconfig.json"
+            ]
+        }
+    }
+}
