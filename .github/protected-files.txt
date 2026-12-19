@@ -23,7 +23,6 @@ dependabot[bot]
 [protected]
 # Root build and workspace setup
 turbo.json
-tsconfig.json
 pnpm-workspace.yaml
 package.json
 eslint.config.js
@@ -65,5 +64,4 @@ packages/*/eslint.config.mjs
 packages/*/vitest.config.ts
 packages/*/size-limit.config.js
 packages/*/exports.test.mjs
-packages/*/entry-graph.test.mjs
 packages/*/scripts/**

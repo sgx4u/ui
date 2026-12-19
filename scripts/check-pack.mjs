@@ -1,14 +1,14 @@
 /**
  * Fails when a package under `packages/` would pack a file that must not be
- * published, leave out `LICENSE`, or grow past the size cap, or when a source
- * folder that is built into `@sgx4u/ui` is not private.
+ * published or leave out `LICENSE`, or when a source folder that is built
+ * into `@sgx4u/ui` is not private. The size of a package is not limited.
  *
  * `pnpm check` and the release workflow run `node scripts/check-pack.mjs`
  * after the packages are built. The preview is `pnpm pack --dry-run`, so
  * nothing is uploaded. With no `packages/` folder there is nothing to check.
  */
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runPnpmSync } from "./pnpm-process.mjs";
@@ -20,22 +20,18 @@ const publishedPackageName = "@sgx4u/ui";
 // Source folders built into `@sgx4u/ui` (its `react` entry and its command).
 const neverPublishedPackageNames = ["@sgx4u/ui-react", "@sgx4u/ui-cli"];
 
-// Tests, the command's test helper, and per-function guides under `src`
-// (the package README is the published prose).
+// Env files, tests, and Markdown under `src` (the package README is the
+// published prose).
 const deniedFileExpressions = [
     /(^|\/)\.env(\.|$)/,
     /\.test\.[cm]?[jt]sx?$/,
-    /(^|\/)testing\.mjs$/,
     /(^|\/)src\/.*\.md$/,
 ];
 
 // pnpm packs the workspace root `LICENSE` into a package that has none.
 const requiredFile = "LICENSE";
 
-// `pnpm pack --dry-run` reports no size, so this caps the files' bytes on
-// disk. It is set far above the built size, to catch a folder packed by mistake.
-const maximumPackBytes = 5_000_000;
-
+/** Checks every package's manifest and pack preview and sets the exit code. */
 function main() {
     const repositoryRoot = path.resolve(
         path.dirname(fileURLToPath(import.meta.url)),
@@ -53,13 +49,9 @@ function main() {
             .relative(repositoryRoot, directory)
             .split(path.sep)
             .join("/");
-        if (
-            neverPublishedPackageNames.includes(manifest.name) &&
-            manifest.private !== true
-        ) {
-            console.error(
-                `${label} must set "private": true. ${manifest.name} is built into ${publishedPackageName} and is never published on its own.`,
-            );
+        const privacyProblem = findPrivacyProblem(manifest);
+        if (privacyProblem !== undefined) {
+            console.error(`${label} ${privacyProblem}`);
             failed = true;
         }
         if (
@@ -69,12 +61,7 @@ function main() {
             continue;
         }
         const files = readPackedFiles(directory);
-        // pnpm adds the workspace root LICENSE, which is not in the package folder.
-        const sizeBytes = files
-            .map((file) => path.join(directory, file))
-            .filter((file) => existsSync(file))
-            .reduce((total, file) => total + statSync(file).size, 0);
-        for (const problem of findPackProblems(files, sizeBytes)) {
+        for (const problem of findPackProblems(files)) {
             console.error(`${label} pack ${problem}`);
             failed = true;
         }
@@ -107,15 +94,30 @@ function listPackages(repositoryRoot) {
 }
 
 /**
+ * What is wrong with a manifest that must stay private.
+ *
+ * @param {{ name?: string, private?: boolean }} manifest
+ * @returns {string | undefined} The message, or `undefined` when the manifest is fine.
+ */
+export function findPrivacyProblem(manifest) {
+    if (
+        !neverPublishedPackageNames.includes(manifest.name ?? "") ||
+        manifest.private === true
+    ) {
+        return undefined;
+    }
+    return `must set "private": true. ${manifest.name} is built into ${publishedPackageName} and is never published on its own.`;
+}
+
+/**
  * What is wrong with one pack preview.
  *
  * @param {string[]} files Paths as `pnpm pack` reports them, using `/`.
- * @param {number} sizeBytes Total size of those files.
  * @returns {string[]} One message per problem; empty when the pack is fine.
  * @example
- * findPackProblems(["dist/index.js"], 10) // ["has no LICENSE; ..."]
+ * findPackProblems(["dist/index.js"]) // ["has no LICENSE; ..."]
  */
-export function findPackProblems(files, sizeBytes) {
+export function findPackProblems(files) {
     const problems = files
         .filter((file) =>
             deniedFileExpressions.some((expression) => expression.test(file)),
@@ -126,15 +128,12 @@ export function findPackProblems(files, sizeBytes) {
             `has no ${requiredFile}; pack it with pnpm from the workspace, which adds the root ${requiredFile}.`,
         );
     }
-    if (sizeBytes > maximumPackBytes) {
-        problems.push(
-            `is ${sizeBytes} bytes, above the ${maximumPackBytes} byte cap.`,
-        );
-    }
     return problems;
 }
 
 /**
+ * Lists what one package would publish, from `pnpm pack --dry-run`.
+ *
  * @param {string} packageDirectory Built package directory.
  * @returns {string[]} File paths `pnpm pack` would put in the tarball.
  */

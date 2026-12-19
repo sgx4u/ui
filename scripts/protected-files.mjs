@@ -221,7 +221,7 @@ export function formatSummary(result, author) {
         "| -------------- | --------------- |",
         ...rows,
         "",
-        "Contributors can change package source, package READMEs, and function guides freely. The protected list is in `.github/protected-files.txt`.",
+        "Contributors can change package source, package READMEs, and the docs freely. The protected list is in `.github/protected-files.txt`.",
         "",
     ].join("\n");
 }
@@ -233,8 +233,12 @@ export function formatSummary(result, author) {
  * With --slurp, gh wraps each page in an outer array, so both a flat array
  * and an array of pages are accepted.
  *
+ * An entry without a string `filename` is rejected: skipping it would let a
+ * changed file pass the check unread.
+ *
  * @param {string} text JSON text.
  * @returns {{ filename: string, previous_filename?: string }[]}
+ * @throws {TypeError} When the JSON is not an array, or an entry has no string `filename`.
  */
 export function parseFilesJson(text) {
     const parsed = JSON.parse(text);
@@ -243,15 +247,30 @@ export function parseFilesJson(text) {
         throw new TypeError("The changed files JSON must be an array.");
     }
 
-    return parsed.flat();
+    const files = parsed.flat();
+    for (const file of files) {
+        if (typeof file?.filename !== "string") {
+            throw new TypeError(
+                "Every changed file must have a string filename.",
+            );
+        }
+    }
+    return files;
 }
 
+/**
+ * Reads the value after a command-line flag.
+ *
+ * @param {string} name Flag such as `--rules`.
+ * @returns {string | undefined} Undefined when the flag is absent.
+ */
 function readArgument(name) {
     const index = process.argv.indexOf(name);
 
     return index === -1 ? undefined : process.argv[index + 1];
 }
 
+/** Evaluates the pull request, writes the summary and sets exit code 1 when a protected file changed. */
 function main() {
     const rulesPath = readArgument("--rules") ?? ".github/protected-files.txt";
     const filesPath = readArgument("--files");

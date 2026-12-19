@@ -23,12 +23,20 @@ const nodeBuiltinBan = {
         "Library code runs in the browser and on the server, so Node built-ins are not allowed. Use web-standard APIs.",
 };
 
-// The core is framework-free (I-1). The React layer depends on it, never the
+// The core is framework-free. The React layer depends on it, never the
 // other way round.
 const frameworkBan = {
     regex: "^(?:react|react-dom|next|@sgx4u/ui-react|@sgx4u/ui/react)(?:/.+)?$",
     message:
-        "@sgx4u/ui is framework-free (I-1): it imports no React, React DOM, Next.js or Framework layer. Put framework code in packages/ui-react, which is built as @sgx4u/ui/react.",
+        "@sgx4u/ui is framework-free: it imports no React, React DOM, Next.js or Framework layer. Put framework code in packages/ui-react, which is built as @sgx4u/ui/react.",
+};
+
+// A relative path into a sibling package folder would let the core reach the
+// React layer, or the React layer reach the core's files, past the bans above.
+const siblingFolderBan = {
+    regex: "^(?:\\.\\./)+(?:ui-core|ui-react|ui-cli)(?:/|$)",
+    message:
+        "Import another package by its name, not by a relative path into its folder.",
 };
 
 const interfaceBan = {
@@ -119,7 +127,7 @@ export function defineRootConfig() {
  * @returns {import("eslint").Linter.RulesRecord}
  */
 function layerRules(layer) {
-    const bans = [deepImportBan];
+    const bans = [deepImportBan, siblingFolderBan];
     if (layer !== "node") bans.push(nodeBuiltinBan);
     if (layer === "core") bans.push(frameworkBan);
 
@@ -160,7 +168,11 @@ function babelLanguageOptions(plugins) {
     };
 }
 
-/** @returns {import("eslint").Linter.Config} */
+/**
+ * The React Hooks rules for the source files of the React layer.
+ *
+ * @returns {import("eslint").Linter.Config}
+ */
 function reactHooksConfig() {
     return {
         files: [sourceFiles],

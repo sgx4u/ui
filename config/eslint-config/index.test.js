@@ -8,6 +8,8 @@ import { definePackageConfig, defineRootConfig } from "./index.js";
 const packageDirectory = path.dirname(fileURLToPath(import.meta.url));
 
 /**
+ * Lints one source text with a config and returns the ids of the rules it broke.
+ *
  * @param {import("eslint").Linter.Config[]} config
  * @param {string} fileName Path inside the package that the text stands for.
  * @param {string} sourceText
@@ -26,6 +28,8 @@ async function lintRuleIds(config, fileName, sourceText) {
 }
 
 /**
+ * Lints one source text with the config of a package layer.
+ *
  * @param {import("./types.d.ts").PackageLayerType} layer
  * @param {string} sourceText
  * @param {string} [fileName]
@@ -35,7 +39,13 @@ function lintLayer(layer, sourceText, fileName = "src/probe.ts") {
 }
 
 test("the core rejects React and Next.js, the React layer allows React", async () => {
-    for (const specifier of ["react-dom/client", "next/link"]) {
+    for (const specifier of [
+        "react",
+        "react-dom/client",
+        "next/link",
+        "@sgx4u/ui-react",
+        "@sgx4u/ui/react",
+    ]) {
         assert.deepEqual(
             await lintLayer("core", `import "${specifier}";\n`),
             ["no-restricted-imports"],
@@ -56,6 +66,24 @@ test("both library layers reject Node built-ins, the node layer allows them", as
         }
     }
     assert.deepEqual(await lintLayer("node", 'import "node:fs";\n'), []);
+});
+
+test("every layer rejects a relative import into a sibling package folder", async () => {
+    assert.deepEqual(
+        await lintLayer("core", 'import "../../ui-react/src/index.ts";\n'),
+        ["no-restricted-imports"],
+    );
+    assert.deepEqual(
+        await lintLayer(
+            "react",
+            'await import("../../ui-core/src/index.ts");\n',
+        ),
+        ["no-restricted-syntax"],
+    );
+    assert.deepEqual(
+        await lintLayer("core", 'import "../tokens/index.js";\n'),
+        [],
+    );
 });
 
 test("every layer rejects deep imports into another package", async () => {

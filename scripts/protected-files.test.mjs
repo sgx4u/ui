@@ -21,7 +21,6 @@ const rules = parseRules(
 
 const protectedPaths = [
     "turbo.json",
-    "tsconfig.json",
     "pnpm-workspace.yaml",
     "package.json",
     "eslint.config.js",
@@ -54,7 +53,7 @@ const protectedPaths = [
     "packages/ui-core/turbo.json",
     "packages/ui-core/eslint.config.js",
     "packages/ui-core/vitest.config.ts",
-    "packages/ui/eslint.config.mjs",
+    "packages/ui-core/eslint.config.mjs",
 ];
 
 const openPaths = [
@@ -62,7 +61,6 @@ const openPaths = [
     "packages/ui-core/src/chunk/chunk.ts",
     "packages/ui-core/src/chunk/chunk.test.ts",
     "packages/ui-core/README.md",
-    "packages/ui-core/FUNCTIONS.md",
     "packages/ui-core/CHANGELOG.md",
     "README.md",
     "CONTRIBUTING.md",
@@ -150,7 +148,6 @@ test("an outside pull request that changes only package source passes", () => {
         files: [
             { filename: "packages/ui-core/src/chunk/chunk.ts" },
             { filename: "packages/ui-core/README.md" },
-            { filename: "packages/ui-core/FUNCTIONS.md" },
         ],
         rules,
     });
@@ -204,6 +201,10 @@ test("the files JSON may be flat or split into pages", () => {
 
     assert.deepEqual(parseFilesJson(JSON.stringify(flat)), flat);
     assert.deepEqual(parseFilesJson(JSON.stringify(paged)), flat);
+    assert.throws(
+        () => parseFilesJson(JSON.stringify([{ name: "turbo.json" }])),
+        /string filename/,
+    );
 });
 
 test("a rules file with an unknown section or no patterns is rejected", () => {

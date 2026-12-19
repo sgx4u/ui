@@ -7,6 +7,9 @@
  * `node scripts/upload-registry.mjs`. `--dry-run` lists what it would send
  * and sends nothing. It reads `CLOUDFLARE_ACCOUNT_ID` and
  * `CLOUDFLARE_API_TOKEN` from the environment, and prints neither.
+ *
+ * Nothing is uploaded while `@sgx4u/ui` is private, or while
+ * `packages/ui-cli` has no registry build (`scripts/build-registry.mjs`).
  */
 
 import { spawnSync } from "node:child_process";
@@ -29,6 +32,7 @@ if (
     await main();
 }
 
+/** Builds the registry of this checkout's version and uploads it, or lists it with `--dry-run`. */
 async function main() {
     const repositoryRoot = path.join(import.meta.dirname, "..");
     const version = readPublicVersion(repositoryRoot);
@@ -37,19 +41,21 @@ async function main() {
         return;
     }
 
-    const built = spawnSync(
-        process.execPath,
-        [
-            path.join(
-                repositoryRoot,
-                "packages",
-                "ui-cli",
-                "scripts",
-                "build-registry.mjs",
-            ),
-        ],
-        { stdio: "inherit" },
+    const registryBuild = path.join(
+        repositoryRoot,
+        "packages",
+        "ui-cli",
+        "scripts",
+        "build-registry.mjs",
     );
+    if (!existsSync(registryBuild)) {
+        console.log("No registry build in packages/ui-cli. Nothing uploaded.");
+        return;
+    }
+
+    const built = spawnSync(process.execPath, [registryBuild], {
+        stdio: "inherit",
+    });
     if (built.status !== 0) {
         console.error("The registry could not be built.");
         process.exitCode = 1;
@@ -108,8 +114,9 @@ function distributionTagForBranch(branchName = "") {
 
 /**
  * What a release uploads: the version's JSON files and, for the newest
- * stable release only, the two JSON Schemas at the root. `index.json` is the
- * last upload, so a version is seen only when it is complete.
+ * stable release only, the two JSON Schemas at the root. A built registry
+ * always holds `index.json`, and it is the last upload, so a version is seen
+ * only when it is complete.
  *
  * @param {string} repositoryRoot
  * @param {string} version

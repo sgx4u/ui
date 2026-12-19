@@ -1,6 +1,6 @@
 ## What changed
 
-<!-- One short paragraph. Include why this changed. Name the task id (such as repo/T-004) in the first sentence when there is one. -->
+<!-- One short paragraph. Include why this changed. -->
 
 ## Checklist
 

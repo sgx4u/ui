@@ -14,13 +14,11 @@ The repository root uses `defineRootConfig()`. It is the `node` layer and ignore
 
 ## Layers
 
-| Layer   | For                                         | Imports under `src`                                                                                     | Globals |
-| ------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------- |
-| `core`  | `@sgx4u/ui`                                 | Rejects Node built-ins, and `react`, `react-dom`, `next`, `@sgx4u/ui-react` and `@sgx4u/ui/react` (I-1) | Browser |
-| `react` | `packages/ui-react`                         | Rejects Node built-ins. Adds the React Hooks rules                                                      | Browser |
-| `node`  | presets, scripts, config, `packages/ui-cli` | Allows Node built-ins                                                                                   | Node    |
+- **`core`**, for `@sgx4u/ui`: browser globals. Imports under `src` reject Node built-ins, and `react`, `react-dom`, `next`, `@sgx4u/ui-react` and `@sgx4u/ui/react`.
+- **`react`**, for `packages/ui-react`: browser globals. Imports under `src` reject Node built-ins, and the React Hooks rules are added.
+- **`node`**, for presets, scripts, config and `packages/ui-cli`: Node globals. Imports under `src` may use Node built-ins.
 
-Every layer rejects a deep import of another `@sgx4u` package's `src/` or `dist/`. Root files and `scripts` always use the `node` layer. A static `import` and `import()` with a string specifier are checked. Which package may depend on which is checked by `turbo boundaries`.
+Every layer rejects a deep import of another `@sgx4u` package's `src/` or `dist/`. Every layer also rejects a relative import into a sibling package folder (`../../ui-core/…`, `ui-react`, `ui-cli`), so one package reaches another only by its name. Root files and `scripts` always use the `node` layer. A static `import` and `import()` with a string specifier are checked. Which package may depend on which is checked by `turbo boundaries`.
 
 ## TypeScript
 

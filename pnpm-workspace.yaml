@@ -26,7 +26,6 @@ catalog:
     globals: 17.15.0
     lefthook: ^2.3.2
     lint-staged: ^17.7.0
-    lucide-react: 1.93.0
     pkg-pr-new: ^0.0.95
     playwright: ^1.66.0
     prettier: 3.10.2
