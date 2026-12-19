@@ -80,7 +80,7 @@ Five private packages under `config/` hold the shared tooling. Each has its own 
 
 <h2 id="ci">🤖 CI</h2>
 
-A pull request into `develop`, `beta`, `production` or `release/**` runs `.github/workflows/ci.yml`. Three jobs are required: `lint-and-typecheck`, `test` and `build-and-check-packages`. The `test` job installs Chromium before it runs the tests. Two jobs are optional: `review-dependencies` and `preview-packages`, which publishes a preview tarball of each public package.
+A pull request into `develop`, `beta`, `production` or `release/**` runs `.github/workflows/ci.yml`, and so does every push to `production` and to a `release/**` branch, the branches a release publishes from. A push checks every package and skips the two optional jobs. Three jobs are required: `lint-and-typecheck`, `test` and `build-and-check-packages`. The `test` job installs Chromium before it runs the tests. Two jobs are optional: `review-dependencies` and `preview-packages`, which publishes a preview tarball of each public package.
 
 The `security` workflow runs CodeQL and gitleaks. The `protected-files` workflow fails a pull request from an outside contributor that changes a core file; the list is in `.github/protected-files.txt`.
 

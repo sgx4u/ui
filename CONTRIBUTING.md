@@ -15,11 +15,11 @@ The project's docs are in [docs/](./docs/README.md). Read [docs/project](./docs/
 
 Open a pull request from a fork.
 
-| Target                       | When                                                     |
-| ---------------------------- | -------------------------------------------------------- |
-| `develop`                    | The change is ready for the stable line. Default branch. |
-| `beta`                       | The change is an experiment.                             |
-| `release/<package>/v<major>` | A patch or minor fix for that older major.               |
+| Target             | When                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `develop`          | The change is ready for the stable line. Default branch.                                                                  |
+| `beta`             | The change is an experiment.                                                                                              |
+| `release/v<major>` | A patch or minor fix for that older major. The branch of the newest major follows `production` and takes no pull request. |
 
 Pull requests are squash-merged. Promote `develop` into `production` with a rebase merge when a stable release is ready. Publishing runs from `beta`, `production`, and `release/**`. Merge settings are in [Releases](./README.md#releases).
 
@@ -84,7 +84,7 @@ The types are the contract. A function takes what its types say, does the work a
 
 ## Checks
 
-Pull requests into `develop`, `beta`, `production`, and `release/**` run [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
+Pull requests into `develop`, `beta`, `production`, and `release/**` run [`.github/workflows/ci.yml`](./.github/workflows/ci.yml). It runs again on every push to `production` and to a `release/**` branch, so the commit that publishes carries its own results.
 
 | Check                           | What it runs                                                                                                                                             |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
