@@ -1,0 +1,41 @@
+{
+    "name": "@sgx4u/ui-react",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Home of the React entry of @sgx4u/ui, built as @sgx4u/ui/react. Never published on its own.",
+    "license": "MIT",
+    "author": "Subhajit Ghosh",
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": "^22.22.1 || ^24.11.0 || >=26"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint . --max-warnings 0",
+        "test": "vitest run --coverage",
+        "check:package": "size-limit --config ./size-limit.config.js"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/tsconfig": "workspace:*",
+        "@repo/vitest-config": "workspace:*",
+        "@size-limit/preset-small-lib": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "playwright": "catalog:",
+        "size-limit": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "dependencies": {
+        "@sgx4u/ui": "workspace:*"
+    },
+    "peerDependencies": {
+        "react": "catalog:",
+        "react-dom": "catalog:"
+    }
+}

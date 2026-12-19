@@ -1,0 +1,90 @@
+{
+    "name": "@sgx4u/ui",
+    "version": "1.0.0",
+    "private": true,
+    "description": "UI library for people and AI agents: a framework-free core, plus a React entry at @sgx4u/ui/react.",
+    "license": "MIT",
+    "author": "Subhajit Ghosh",
+    "homepage": "https://github.com/sgx4u/ui#readme",
+    "bugs": "https://github.com/sgx4u/ui/issues",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sgx4u/ui.git",
+        "directory": "packages/ui-core"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": "^22.22.1 || ^24.11.0 || >=26"
+    },
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.cts",
+    "exports": {
+        ".": {
+            "@sgx4u/source": "./src/index.ts",
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
+        },
+        "./react": {
+            "import": {
+                "types": "./dist/react.d.ts",
+                "default": "./dist/react.js"
+            },
+            "require": {
+                "types": "./dist/react.d.cts",
+                "default": "./dist/react.cjs"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "!dist/**/*.d.ts.map",
+        "!dist/**/*.d.cts.map",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint . --max-warnings 0",
+        "test": "vitest run --coverage && node --test exports.test.mjs",
+        "check:package": "publint && attw --pack . --profile node16 && size-limit --config ./size-limit.config.js"
+    },
+    "devDependencies": {
+        "@arethetypeswrong/cli": "catalog:",
+        "@repo/eslint-config": "workspace:*",
+        "@repo/tsconfig": "workspace:*",
+        "@repo/tsdown-config": "workspace:*",
+        "@repo/vitest-config": "workspace:*",
+        "@size-limit/preset-small-lib": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "playwright": "catalog:",
+        "publint": "catalog:",
+        "size-limit": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        },
+        "react-dom": {
+            "optional": true
+        }
+    }
+}
