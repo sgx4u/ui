@@ -67,6 +67,7 @@ Rules no change may break. Each links the module or file that owns it.
 - **I-4** The Command uses Node built-ins only, has no third-party dependency, and no library entry imports it. → [ui-cli](./modules/ui-cli/README.md#rules)
 - **I-5** Only `@sgx4u/ui` is published. `@sgx4u/ui-react` and `@sgx4u/ui-cli` stay private, and `scripts/check-pack.mjs` fails when one is not. → [the repository chapter](../project/01-the-repository.md#releases)
 - **I-6** No doc holds a secret or anything sensitive; every doc is safe to make public. → [Public-safe docs](../GUIDE.md#public-safe-docs)
+- **I-7** The release branch of the package's newest major follows `production`: it takes no pull request and no changeset. → [D-001](#d-001)
 
 <br />
 
@@ -85,7 +86,28 @@ docs         task files → pnpm tasks → Next up list and module task tables b
 
 Repo-wide decisions. A decision only one module cares about lives in that module's README. Only the Owner accepts a decision; one the Owner already agreed to is written `accepted`, with the date and a short quote.
 
-None recorded.
+<h3 id="d-001">⚖️ D-001 · Each major has a release branch, `release/v<major>`, that follows production</h3>
+
+<img src="https://img.shields.io/badge/STATUS_-_ACCEPTED-16a34a?style=for-the-badge&labelColor=353535" alt="Status: accepted" /> decided 2026-12-19, accepted by the Owner: "Now apply the same release setup to the ui repo" and "it should be like release/v1"
+
+**Source.** The Owner chose this release setup for the `@sgx4u` toolkit and asked for the same one here, with the branch named `release/v1`, because here "all the modules are connected instead of separate releases".
+
+**Context.** npm takes any unused version at any time, so an older major can still get fixes after a newer one is out. Those fixes need a branch that starts at the last release of that major.
+
+**Decision.** The repository publishes one package, `@sgx4u/ui`, so it has one branch per major, `release/v<major>`, with no package name in it. While that major is the newest, `production` publishes it, and after each publish `release.yml` moves the branch to the published commit; a first version of a new major creates its branch. Once a newer major is out, the branch stops following and takes fixes for its own major, published with the dist-tag `latest-v<major>`. CI runs on every pull request, and on every push to `production` and to a release branch. `scripts/release-line.mjs` holds the names.
+
+**Options.**
+
+- **A release branch from the first release, synced by the workflow** — chosen. The branch is at the right commit the day an older major needs a fix.
+- **Create the release branch by hand when a newer major ships** — rejected: a step to remember at the moment a major ships.
+- **One `previous` dist-tag for every older major** — rejected: two older majors would share one tag.
+- **A package name in the branch, `release/ui/v1`** — rejected: the repository publishes one package.
+
+**Consequences.**
+
+- A release branch that follows `production` never versions or publishes; the `select-mode` job of `release.yml` fails a push that brings it a changeset ([I-7](#invariants)).
+- The release GitHub App is a bypass actor of the `protect-releases` ruleset and has the Workflows permission, so the sync can push without a pull request.
+- The first release branch is pushed by the Owner with the `1.0.0` tag.
 
 <br />
 

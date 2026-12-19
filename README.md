@@ -8,7 +8,7 @@
 <h3 align="center">A UI library for people and AI agents. Each Component is defined once and used two ways: as ordinary React JSX, and as a typed Page document that agents change through a few named Operations.</h3>
 
 <p align="center">
-    <a href="./.github/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sgx4u/ui/ci.yml?branch=develop&style=for-the-badge&label=ci&labelColor=353535" alt="ci" /></a>
+    <a href="./.github/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sgx4u/ui/ci.yml?branch=production&style=for-the-badge&label=ci&labelColor=353535" alt="ci" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/github/license/sgx4u/ui?style=for-the-badge&labelColor=353535&color=4f46e5" alt="License: MIT" /></a>
     <a href="./package.json"><img src="https://img.shields.io/badge/node-22.22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=353535" alt="Node 22.22 or newer" /></a>
 </p>
@@ -113,21 +113,21 @@ Changesets start with the first public release. Until then, pull requests do not
 
 <h2 id="releases">🚀 Releases</h2>
 
-| Branch                       | Role                                                                 | npm dist-tag                                       |
-| ---------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- |
-| `develop`                    | Default branch. Stable integration. Pull requests squash-merge here. | Integration only.                                  |
-| `beta`                       | Experimental line. It can move ahead of `develop`.                   | `beta`, snapshots `1.1.0-beta-<timestamp>`.        |
-| `production`                 | Stable releases. Promote `develop` with a rebase merge.              | `latest`, after the Version Packages pull request. |
-| `release/<package>/v<major>` | Patch and minor fixes for an older major.                            | `previous`.                                        |
+| Branch             | Role                                                                                                                       | npm dist-tag                                       |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `develop`          | Default branch. Stable integration. Pull requests squash-merge here.                                                       | Integration only.                                  |
+| `beta`             | Experimental line. It can move ahead of `develop`.                                                                         | `beta`, snapshots `1.1.0-beta-<timestamp>`.        |
+| `production`       | Stable releases. Promote `develop` with a rebase merge.                                                                    | `latest`, after the Version Packages pull request. |
+| `release/v<major>` | One major of `@sgx4u/ui`, such as `release/v1`. Follows `production` while that major is the newest, then takes its fixes. | `latest-v<major>`, for fixes to an older major.    |
 
 Pushes to `beta`, `production`, and `release/**` run [`.github/workflows/release.yml`](./.github/workflows/release.yml). Only `@sgx4u/ui` can publish, and only once `"private": true` is removed from it, so the workflow publishes nothing until then. `@sgx4u/ui-react` and `@sgx4u/ui-cli` are private source folders: Changesets ignores them, and the pack check fails if one of them stops being private. Once changesets start, a change in their sources needs a changeset for `@sgx4u/ui`.
 
 - `beta` runs `changeset version --snapshot beta`, builds, runs `changeset publish --tag beta`, and uploads the registry of that version. The snapshot version is the next version the pending changesets would produce, then `beta` and a timestamp, such as `1.1.0-beta-1797033600000`. The version stays uncommitted: the publish-snapshot job has `contents: read`, so a prerelease version never reaches `develop` or `production`.
-- `production` opens a **Version Packages** pull request through the release GitHub App, written by `changeset version`. Merging it runs `changeset publish`, which publishes `latest` from the `release` environment with npm trusted publishing and provenance, and creates GitHub releases. The workflow then opens `sync/consumed-changesets-*` into `develop`. Squash-merge that pull request before the next promotion.
-- `release/**` publishes the `previous` dist-tag.
+- `production` opens a **Version Packages** pull request through the release GitHub App, written by `changeset version`. Merging it runs `changeset publish`, which publishes `latest` from the `release` environment with npm trusted publishing and provenance, and creates GitHub releases. The workflow then opens `sync/consumed-changesets-*` into `develop`. Squash-merge that pull request before the next promotion. The `sync-release-branches` job then moves `release/v<major>` to the published commit with a fast-forward push by the release GitHub App, and creates the branch of a new major.
+- `release/v<major>` of an older major works like `production`: a pull request with a changeset lands, the Version Packages pull request follows, and merging it publishes with the dist-tag `latest-v<major>`, such as `latest-v1`. npm allows any unused version at any time, so a `1.x` fix can ship after `2.0.0`. A dist-tag cannot be a version range, and `v1` is one. The release branch of the newest major follows `production`: it never versions or publishes, and the `select-mode` job fails a push that brings it a changeset. `scripts/release-line.mjs` holds the branch and tag names.
 - After each publish, `scripts/upload-registry.mjs` runs. It uploads the registry of that version when `packages/ui-cli` has a registry build, and never replaces a version that is already there. The folder has no registry build, so it uploads nothing.
 
-The first `1.0.0` of a package is published once from a laptop, with npm CLI 11.5.1 or newer, so npm can attach a trusted publisher: `npm trust github --repo sgx4u/ui --file release.yml --env release --allow-publish`. Later versions come from `release.yml`. Leave `registry-url` unset on `actions/setup-node`, and add no `NPM_TOKEN` secret. Either one writes an empty `_authToken`, and npm then skips the trusted publisher.
+The first `1.0.0` of a package is published once from a laptop, with npm CLI 11.5.1 or newer, so npm can attach a trusted publisher: `npm trust github --repo sgx4u/ui --file release.yml --env release --allow-publish`. The owner then pushes its tag, `@sgx4u/ui@1.0.0`, and creates `production` and `release/v1` at the published commit. Later versions come from `release.yml`. Leave `registry-url` unset on `actions/setup-node`, and add no `NPM_TOKEN` secret. Either one writes an empty `_authToken`, and npm then skips the trusted publisher.
 
 <h3 id="keeping-beta-in-sync">Keeping beta in sync</h3>
 
